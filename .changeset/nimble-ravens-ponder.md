@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+On Windows, answers typed at HermitCrab's questions in the plain terminal show again, and Enter answers at once. Every time the TUI closed, even after an ordinary quit with q, it left the console with line input and echo off, and PowerShell (Windows PowerShell 5.1 and PowerShell 7 alike) doesn't turn them back on, so anyone who ran HermitCrab twice in one PowerShell window got an "Install chezmoi now? [y/N]" that showed nothing typed and needed Enter twice, and looked frozen. HermitCrab now puts the console's modes back after the TUI however it ends, and turns them on when it starts, which also mends a window an older version already left that way. It also no longer offers to install chezmoi, git or the GitHub CLI again in a window opened before WinGet installed them: when one isn't found, it reads the PATH again as a new window would and looks again, and status and fix do the same when they can't find chezmoi. When setup has installed something that only a new PATH finds, it says to open a new PowerShell window to use it there, and install.ps1 brings the window it ran in up to date after setup.

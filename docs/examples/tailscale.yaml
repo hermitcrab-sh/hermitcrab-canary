@@ -1,0 +1,17 @@
+# Copy the entry for each OS you use. List the package too:
+#   Brewfile:               cask "tailscale-app"
+#   configuration.dsc.yaml: Tailscale.Tailscale
+# The recipe from HermitCrab's library checks that Tailscale is signed in, even while it's turned off.
+# If later setup needs your tailnet, add a stage and setup-wait: true.
+items:
+  - id: tailscale-app
+    kind: package
+    backend: brew
+    os: macos
+    recipe: tailscale@1
+
+  - id: Tailscale.Tailscale
+    kind: package
+    backend: winget
+    os: windows
+    recipe: tailscale@1

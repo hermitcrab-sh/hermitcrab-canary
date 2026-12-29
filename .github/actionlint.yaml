@@ -1,0 +1,5 @@
+# GitHub-hosted runner labels newer than some actionlint releases know about. Listed here so an older actionlint
+# doesn't reject them; they are not self-hosted.
+self-hosted-runner:
+  labels:
+    - windows-11-arm

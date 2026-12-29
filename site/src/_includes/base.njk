@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and title != site.name %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.origin }}{{ page.url }}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/crab-icon-small-win.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site.origin }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.origin }}/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The HermitCrab app icon, a hermit crab holding a wrench, beside the name.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | assetUrl }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | assetUrl }}">
+  <script src="{{ '/assets/js/site.js' | assetUrl }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img class="brand-icon" src="/assets/img/crab-icon-small-win.svg" width="28" height="28" alt=""><span>hermitcrab<span class="tld">.sh</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}><span class="num" aria-hidden="true">1</span>Home</a></li>
+          <li><a href="/docs/"{% if "/docs/" in page.url and page.url != "/docs/install/" %} class="active"{% endif %}{% if page.url == "/docs/" %} aria-current="page"{% elif "/docs/" in page.url and page.url != "/docs/install/" %} aria-current="location"{% endif %}><span class="num" aria-hidden="true">2</span>Docs</a></li>
+          <li><a href="/docs/install/"{% if page.url == "/docs/install/" %} aria-current="page"{% endif %}><span class="num" aria-hidden="true">3</span>Install</a></li>
+          {% if site.repoUrl %}<li><a href="{{ site.repoUrl }}"><span class="num" aria-hidden="true">4</span>GitHub</a></li>{% endif %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="badge">LOCAL</span>
+      <span class="grow">HermitCrab · checks with each tool, fixes through chezmoi</span>
+      {% if site.repoUrl %}<a href="{{ site.repoUrl }}">Source</a>{% endif %}
+      {% if site.license %}<span>{{ site.license }} license</span>{% endif %}
+      <span class="dim">No tracking, no cookies</span>
+    </div>
+  </footer>
+</body>
+</html>

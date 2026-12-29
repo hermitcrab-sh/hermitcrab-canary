@@ -1,0 +1,3 @@
+DA .gitconfig
+ A .newfile
+MM .zshrc

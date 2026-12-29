@@ -1,0 +1,7 @@
+1password                     vfox:mise-plugins/vfox-1password aqua:1password/cli
+dotnet                        core:dotnet vfox:mise-plugins/vfox-dotnet asdf:mise-plugins/mise-dotnet
+node                          core:node
+python                        core:python
+ripgrep                       aqua:BurntSushi/ripgrep asdf:https://gitlab.com/wt0f/asdf-ripgrep cargo:ripgrep
+shfmt                         aqua:mvdan/sh asdf:luizm/asdf-shfmt go:mvdan.cc/sh/v3/cmd/shfmt
+usage                         packslip:github.com/jdx/usage aqua:jdx/usage asdf:mise-plugins/mise-usage cargo:usage-cli

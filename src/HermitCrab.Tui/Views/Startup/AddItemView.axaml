@@ -1,0 +1,583 @@
+<!-- The Add item screen (AddItemViewModel), a box of its own over the status screen: the kind as RadioButtons, then
+     the fields, each TextBox in a frame lit while it has the keys. Check and Set show for a setting only, and Open in
+     Set's place once it has a stage; a toolchain's
+     runtime is a row of RadioButtons too, its installer a list of them beside what tells them apart, then its version; a folder item's folder is
+     a row of them too, then its path; a font has only the path it's copied from. A package is picked from a search that takes
+     the form's place, as the settings library's picker does; the form then says what it writes where. A list of packages
+     takes its place too. The window takes the keys
+     (ShellWindow.AddItemKey). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:local="clr-namespace:HermitCrab.Tui.Views.Startup"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             xmlns:se="clr-namespace:HermitCrab.Engine.Setup;assembly=HermitCrab.Engine"
+             xmlns:ss="clr-namespace:HermitCrab.Engine.Search;assembly=HermitCrab.Engine"
+             xmlns:sl="clr-namespace:HermitCrab.Engine.Library;assembly=HermitCrab.Engine"
+             x:Class="HermitCrab.Tui.Views.Startup.AddItemView"
+             x:DataType="su:AddItemViewModel"
+             Focusable="True"
+             Background="{DynamicResource Hc.Bg}">
+  <UserControl.Resources>
+    <!-- As in Settings: the design's radios. -->
+    <x:String x:Key="ThemeRadioButtonNotSelectedSymbol">( )</x:String>
+    <x:String x:Key="ThemeRadioButtonSelectedSymbol">(•)</x:String>
+    <x:String x:Key="ThemeCheckBoxNotSelectedSymbol">[ ]</x:String>
+    <x:String x:Key="ThemeCheckBoxSelectedSymbol">[x]</x:String>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="RadioButton.kind">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral500}" />
+      <Setter Property="Margin" Value="0,0,2,0" />
+    </Style>
+    <Style Selector="RadioButton.kind:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="CheckBox.kind">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+    </Style>
+    <Style Selector="CheckBox.kind:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="Border.field">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral800}" />
+    </Style>
+    <Style Selector="Border.field.editing">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent}" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="TextBlock.label.editing">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <!-- A list row's state: ready, trouble (refused, not found), open (needs a choice, not searched), or the rest. -->
+    <Style Selector="TextBlock.state">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="TextBlock.state.ok">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.OkFg}" />
+    </Style>
+    <Style Selector="TextBlock.state.trouble">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.MissingFg}" />
+    </Style>
+    <Style Selector="TextBlock.state.open">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <!-- Consolonia's template draws the placeholder in BorderBrush (docs/consolonia-findings.md, finding 12). -->
+    <Style Selector="TextBox.field">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="1" />
+    </Style>
+  </UserControl.Styles>
+
+  <hc:Pane Name="Box" IsActive="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+           Background="{DynamicResource Hc.Surface}" Title="{Binding Title}">
+    <Panel>
+    <local:WindowsSettingsView Name="WindowsLibrary" IsVisible="False" />
+    <!-- The picker: the search, the matches, and what the highlighted one will run. -->
+    <Grid Margin="1,0" RowDefinitions="3,1,*,9" IsVisible="{Binding ShowsClassicLibrary}">
+      <Border Classes="field editing" BorderThickness="1">
+        <TextBox Name="QueryBox" Classes="field" Margin="1,0" Text="{Binding Query, Mode=TwoWay}" PlaceholderText="{Binding LibraryPlaceholder}" />
+      </Border>
+      <TextBlock Grid.Row="1" Classes="dim" Text="↑↓ move · ↵ use this · esc back" />
+      <ListBox Grid.Row="2" ItemsSource="{Binding Matches}" SelectedItem="{Binding SelectedTweak, Mode=TwoWay}" Focusable="False">
+        <!-- Not the default VirtualizingStackPanel, for the same reason as the Items list (ItemsListScrollTests). -->
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="se:Tweak">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="dim" Width="20" TextTrimming="CharacterEllipsis" Text="{Binding Category}" />
+              <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Grid.Row="3" Margin="0,1,0,0" IsVisible="{Binding HasSelectedTweak}">
+        <TextBlock Foreground="{DynamicResource Hc.Accent200}" Text="{Binding SelectionFacts}" Height="1" />
+        <TextBlock Classes="wrap" Text="{Binding SelectionAdvice}" Height="2" />
+        <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.Accent100}" Height="2" Text="{Binding SelectionSet}" />
+        <TextBlock Classes="wrap dim" Height="2" Text="{Binding SelectedTweak.Check, FallbackValue=''}" />
+      </StackPanel>
+      <TextBlock Grid.Row="2" Classes="muted" Text="Nothing matches that."
+                 IsVisible="{Binding !Matches.Count}" />
+    </Grid>
+
+    <!-- The package search: the query, where each source stands, the results, and the highlighted one in full under them
+         (PackageDetailsView), as a list's choices show theirs. -->
+    <Grid Margin="1,0" RowDefinitions="3,1,2,*,5,1" IsVisible="{Binding IsSearchingPackages}">
+      <Border Classes="field" Classes.editing="{Binding !ResultsFocused}" BorderThickness="1">
+        <TextBox Name="PackageQueryBox" Classes="field" Margin="1,0" Text="{Binding PackageQuery, Mode=TwoWay}" PlaceholderText="search: ripgrep, firefox, json…" />
+      </Border>
+      <TextBlock Grid.Row="1" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding SearchStatus}" />
+      <TextBlock Grid.Row="2" Classes="wrap muted" Text="{Binding SearchNote}" />
+      <ListBox Grid.Row="3" ItemsSource="{Binding PackageResults}" SelectedItem="{Binding SelectedResult, Mode=TwoWay}" Focusable="False">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="ss:PackageHit">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Width="24" TextTrimming="CharacterEllipsis" Text="{Binding Id}" />
+              <TextBlock Classes="dim" Width="8" Text="{Binding Ref.KindLabel}" />
+              <TextBlock Width="11" TextTrimming="CharacterEllipsis" Text="{Binding Version, FallbackValue=''}" />
+              <TextBlock Width="19" Foreground="{DynamicResource Hc.Accent200}" TextTrimming="CharacterEllipsis" Text="{Binding State, FallbackValue=''}" />
+              <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Description, FallbackValue=''}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <Panel Grid.Row="4" IsVisible="{Binding HasSelectedResult}">
+        <local:PackageDetailsView DataContext="{Binding SelectedDetails}" />
+      </Panel>
+      <TextBlock Grid.Row="5" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding SearchHint}" />
+    </Grid>
+
+    <!-- The stage picker: each stage's number, what it's suggested for, and what the repo has in it. -->
+    <Grid Margin="1,0" RowDefinitions="1,1,*" IsVisible="{Binding IsPickingStage}">
+      <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="↑↓ move · ↵ use this · esc back, to type any other number" />
+      <Grid Grid.Row="1" ColumnDefinitions="7,37,*">
+        <TextBlock Classes="label" Text="Stage" />
+        <TextBlock Grid.Column="1" Classes="label" Text="Suggested for" />
+        <TextBlock Grid.Column="2" Classes="label" Text="In your repo" />
+      </Grid>
+      <ListBox Grid.Row="2" ItemsSource="{Binding Stages}" SelectedItem="{Binding SelectedStage, Mode=TwoWay}" Focusable="False">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="su:StageRow">
+            <Grid ColumnDefinitions="7,37,*">
+              <TextBlock Text="{Binding Number}" />
+              <TextBlock Grid.Column="1" TextTrimming="CharacterEllipsis" Text="{Binding Purpose}" />
+              <TextBlock Grid.Column="2" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding InUse}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+
+    <!-- What a package's recipe runs, in the form's place: for each OS, the package, what counts as set up, what opens
+         it to finish, and what the person does then. All of it is the library's text, shown as plain text. -->
+    <Grid Margin="1,0" RowDefinitions="1,*" IsVisible="{Binding IsShowingRecipe}">
+      <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="↑↓ scroll · i or esc back to the form" />
+      <ScrollViewer Name="RecipeScroll" Grid.Row="1" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding RecipeLines}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="sl:LibraryLine">
+              <Grid ColumnDefinitions="11,*">
+                <TextBlock Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding Key}" />
+                <TextBlock Grid.Column="1" Classes="wrap" Text="{Binding Value}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- A list of packages (PackageListViewModel): first the names, typed or pasted into a box that takes line breaks;
+         then the review, a row per name with its match, source and state, the highlighted one in full under them (or
+         its name being edited), who they're for, and what a adds. Choosing a row's match shows its results in the
+         rows' place, as the search lists them. -->
+    <Panel IsVisible="{Binding IsListing}">
+      <Grid DataContext="{Binding List}" x:DataType="su:PackageListViewModel">
+        <Grid Margin="1,0" RowDefinitions="1,*,1,Auto,1" IsVisible="{Binding IsEditing}">
+          <TextBlock Classes="label editing" TextTrimming="CharacterEllipsis" Text="Names, by commas or new lines (&quot;a, b and c&quot;); a name may have spaces" />
+          <Border Grid.Row="1" Classes="field editing" BorderThickness="1">
+            <TextBox Name="ListTextBox" Classes="field" Margin="1,0" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                     Text="{Binding Text, Mode=TwoWay}" PlaceholderText="chrome, vscode, ripgrep, node" />
+          </Border>
+          <TextBlock Grid.Row="2" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding NameCount}" />
+          <TextBlock Grid.Row="3" Classes="wrap" Foreground="{DynamicResource Hc.DriftedFg}" Text="{Binding Unused}"
+                     IsVisible="{Binding Unused, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Grid.Row="4" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Hint}" />
+        </Grid>
+
+        <Grid Margin="1,0" RowDefinitions="1,1,*,Auto,Auto,1,Auto,2" IsVisible="{Binding IsReviewing}">
+          <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Progress}" />
+          <!-- Over the rows' columns: a list item starts a cell in. -->
+          <StackPanel Grid.Row="1" Margin="1,0,0,0" Orientation="Horizontal" IsVisible="{Binding ShowsRows}">
+            <TextBlock Classes="label" Width="17" Text="Name" />
+            <TextBlock Classes="label" Width="24" Text="Match" />
+            <TextBlock Classes="label" Width="17" Text="Source" />
+            <TextBlock Classes="label" Text="State" />
+          </StackPanel>
+          <TextBlock Grid.Row="1" Classes="label editing" TextTrimming="CharacterEllipsis" Text="{Binding ChoiceTitle}" IsVisible="{Binding IsChoosing}" />
+          <ListBox Grid.Row="2" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow, Mode=TwoWay}" Focusable="False" IsVisible="{Binding ShowsRows}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="su:PackageListRow">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Width="16" Margin="0,0,1,0" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                  <TextBlock Width="23" Margin="0,0,1,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding MatchText}" />
+                  <TextBlock Width="16" Margin="0,0,1,0" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding SourceText}" />
+                  <TextBlock Classes="state" Classes.ok="{Binding IsReady}" Classes.trouble="{Binding IsTrouble}" Classes.open="{Binding IsOpen}"
+                             TextTrimming="CharacterEllipsis" Text="{Binding StateText}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <ListBox Grid.Row="2" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice, Mode=TwoWay}" Focusable="False" IsVisible="{Binding IsChoosing}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="ss:PackageHit">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Width="24" TextTrimming="CharacterEllipsis" Text="{Binding Id}" />
+                  <TextBlock Classes="dim" Width="8" Text="{Binding Ref.KindLabel}" />
+                  <TextBlock Width="11" TextTrimming="CharacterEllipsis" Text="{Binding Version, FallbackValue=''}" />
+                  <TextBlock Width="12" Foreground="{DynamicResource Hc.Accent200}" TextTrimming="CharacterEllipsis" Text="{Binding State, FallbackValue=''}" />
+                  <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Description, FallbackValue=''}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Panel Grid.Row="3">
+            <!-- Then its pair, when it has one: on or off with its name, its publisher and homepage, and its reason. -->
+            <StackPanel Height="5" IsVisible="{Binding ShowsRowDetails}">
+              <TextBlock Height="1" Foreground="{DynamicResource Hc.Accent100}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedTitle, FallbackValue=''}" />
+              <TextBlock Height="1" Classes="dim" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedDetail, FallbackValue=''}" />
+              <TextBlock Height="1" Foreground="{DynamicResource Hc.Accent200}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedPair, FallbackValue=''}" />
+              <TextBlock Height="1" Classes="dim" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedPairDetail, FallbackValue=''}" />
+              <Panel Height="1">
+                <TextBlock Foreground="{DynamicResource Hc.Accent100}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedPairReason, FallbackValue=''}" IsVisible="{Binding !SelectedPairBlocked}" />
+                <TextBlock Foreground="{DynamicResource Hc.DriftedFg}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding SelectedPairReason, FallbackValue=''}" IsVisible="{Binding SelectedPairBlocked}" />
+              </Panel>
+            </StackPanel>
+            <Border Classes="field editing" BorderThickness="1" IsVisible="{Binding IsRenaming}">
+              <TextBox Name="RenameBox" Classes="field" Margin="1,0" Text="{Binding RenameText, Mode=TwoWay}" PlaceholderText="the name to search for" />
+            </Border>
+            <Panel IsVisible="{Binding IsChoosing}">
+              <local:PackageDetailsView DataContext="{Binding ChoiceDetails}" />
+            </Panel>
+          </Panel>
+          <StackPanel Grid.Row="4" Orientation="Horizontal" IsVisible="{Binding ShowsDestinations}">
+            <TextBlock Classes="label" Width="5" Text="For" />
+            <ItemsControl ItemsSource="{Binding Destinations}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="su:AddItemOption">
+                  <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                    <TextBlock Text="{Binding Label}" />
+                  </RadioButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          <TextBlock Grid.Row="5" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Writes}" />
+          <TextBlock Grid.Row="6" Classes="wrap" Foreground="{DynamicResource Hc.DriftedFg}" Text="{Binding Unused}"
+                     IsVisible="{Binding Unused, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <Panel Grid.Row="7">
+            <TextBlock Classes="wrap dim" TextTrimming="CharacterEllipsis" Text="{Binding Hint}" IsVisible="{Binding ShowsHint}" />
+            <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Problem}"
+                       IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </Panel>
+        </Grid>
+      </Grid>
+    </Panel>
+
+    <StackPanel Margin="1,0" IsVisible="{Binding ShowsForm}">
+      <!-- An edit (AddItemViewModel.ForEdit) names what it edits and the files it may write in place of the kinds, which
+           it doesn't change; under the hint, what saving would change where, or why it can't. -->
+      <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding EditWhat}" IsVisible="{Binding IsEditing}" />
+      <StackPanel IsVisible="{Binding ShowsKinds}">
+      <!-- The label beside the kinds, not over them: seven don't fit on one line, and a second one would push a setting's
+           Check off a 24-line terminal. -->
+      <Grid ColumnDefinitions="11,*">
+        <TextBlock Name="KindLabel" Classes="label" Text="Kind" />
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding Kinds}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="su:AddItemKind">
+              <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                <TextBlock Text="{Binding Label}" />
+              </RadioButton>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Grid>
+      <TextBlock Classes="dim" Text="{Binding Kind.Help}" />
+      </StackPanel>
+
+      <!-- Up here so a short terminal, which cuts the box off at the bottom, still shows it. -->
+      <Panel Height="2">
+        <TextBlock Classes="dim" Text="{Binding Hint}" IsVisible="{Binding ShowsHint}" />
+        <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Problem}"
+                   IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </Panel>
+      <StackPanel IsVisible="{Binding IsEditing}">
+        <Panel Height="2">
+          <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding EditChanges}" />
+          <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.DriftedFg}" Text="{Binding EditBlocked}" />
+        </Panel>
+        <TextBlock Classes="wrap dim" MaxHeight="2" Text="{Binding EditNote}"
+                   IsVisible="{Binding EditNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+
+      <!-- The runtime on one line; then who installs it, a list with the recommended one first, beside the facts that
+           tell the choices apart (below it when the box is narrow: AddItemView.Arrange), and why to choose it. -->
+      <StackPanel IsVisible="{Binding IsToolchain}">
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding ShowsKinds}">
+          <TextBlock Name="RuntimeLabel" Classes="label" Width="11" Text="Runtime" />
+          <ItemsControl ItemsSource="{Binding Runtimes}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="su:AddItemOption">
+                <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                  <TextBlock Text="{Binding Label}" />
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding ShowsInstallers}">
+        <Grid Name="InstallerGrid" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+          <StackPanel>
+            <TextBlock Name="InstallerLabel" Classes="label" Text="Installed by" />
+            <ItemsControl ItemsSource="{Binding Installers}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="su:AddItemOption">
+                  <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBlock Text="{Binding Label}" />
+                      <TextBlock Foreground="{DynamicResource Hc.OkFg}" Text=" (recommended)" IsVisible="{Binding IsRecommended}" />
+                    </StackPanel>
+                  </RadioButton>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+          <ItemsControl Name="FactsPanel" Grid.Column="1" Margin="3,0,0,0" ItemsSource="{Binding InstallerFacts}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="su:InstallerFact">
+                <Grid ColumnDefinitions="10,*">
+                  <TextBlock Classes="dim" Text="{Binding Label}" />
+                  <TextBlock Grid.Column="1" TextTrimming="CharacterEllipsis" Text="{Binding Value}" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+        <TextBlock Foreground="{DynamicResource Hc.Accent100}" TextTrimming="CharacterEllipsis" Text="{Binding InstallerHelp}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding IsFnm}">
+          <TextBlock Name="FnmDefaultLabel" Classes="label" Width="11" Text="Default" />
+          <CheckBox Classes="kind" Focusable="False" IsChecked="{Binding FnmDefault, Mode=TwoWay}">
+            <TextBlock Text="fnm's default Node, where a machine has several" />
+          </CheckBox>
+        </StackPanel>
+      </StackPanel>
+
+      <!-- A folder: which one, its RadioButtons wrapping onto a second line (seven don't fit on one), what f does about
+           it, and where it goes. -->
+      <StackPanel IsVisible="{Binding IsFolder}">
+        <Grid ColumnDefinitions="11,*" IsVisible="{Binding ShowsKinds}">
+          <TextBlock Name="FolderLabel" Classes="label" Text="Folder" />
+          <ItemsControl Grid.Column="1" ItemsSource="{Binding Folders}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="su:AddItemOption">
+                <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                  <TextBlock Text="{Binding Label}" />
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+        <TextBlock Foreground="{DynamicResource Hc.Accent100}" TextTrimming="CharacterEllipsis" Text="{Binding FolderHelp}" IsVisible="{Binding ShowsKinds}" />
+        <TextBlock Name="FolderPathLabel" Classes="label" Text="{Binding FolderPathLabel}" />
+        <Border Name="FolderPathFrame" Classes="field" BorderThickness="1">
+          <TextBox Name="FolderPathBox" Classes="field" Margin="1,0" Text="{Binding FolderPath, Mode=TwoWay}" PlaceholderText="{Binding FolderPathPlaceholder}" />
+        </Border>
+      </StackPanel>
+
+      <!-- A font: the file or folder to copy into the repo. -->
+      <StackPanel IsVisible="{Binding ShowsFontPath}">
+        <TextBlock Name="FontPathLabel" Classes="label" Text="Font: a font file, a folder of them, or a name ending in *" />
+        <Border Name="FontPathFrame" Classes="field" BorderThickness="1">
+          <TextBox Name="FontPathBox" Classes="field" Margin="1,0" Text="{Binding FontPath, Mode=TwoWay}" PlaceholderText="{Binding FontPathPlaceholder}" />
+        </Border>
+      </StackPanel>
+
+      <!-- The package picked, what it writes where, and which file when the repo has profiles: one a line, as there can be
+           several. Then, once its lookup answers, the other OS's package: ticked to add it too, who publishes it and
+           its homepage, and why it's offered (or, dimmed, why it can't go in). Nothing shows when there's none. -->
+      <StackPanel IsVisible="{Binding IsPackage}">
+        <StackPanel IsVisible="{Binding ShowsKinds}">
+        <TextBlock Name="PackageLabel" Classes="label" Text="Package" />
+        <Border Name="PackageFrame" Classes="field" BorderThickness="1">
+          <TextBlock Margin="1,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding PackageSummary}" />
+        </Border>
+        <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding PackageDescription}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding ShowsDestinations}">
+          <TextBlock Name="DestinationLabel" Classes="label" Width="5" Text="For" />
+          <ItemsControl ItemsSource="{Binding Destinations}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Vertical" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="su:AddItemOption">
+                <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                  <TextBlock Text="{Binding Label}" />
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+        <!-- An edit's: the OSes it's for (as radios: all of them, or one), the other OS's package it's linked to, and
+             for another OS's package, none for this one. -->
+        <Grid ColumnDefinitions="5,*" IsVisible="{Binding ShowsOsChoice}">
+          <TextBlock Name="OsLabel" Classes="label" Text="OS" />
+          <ItemsControl Grid.Column="1" ItemsSource="{Binding OsOptions}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="su:AddItemOption">
+                <RadioButton Classes="kind" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                  <TextBlock Text="{Binding Label}" />
+                </RadioButton>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+        <StackPanel IsVisible="{Binding ShowsLink}">
+          <TextBlock Name="LinkLabel" Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding LinkLabel}" />
+          <Border Name="LinkFrame" Classes="field" BorderThickness="1">
+            <TextBox Name="LinkBox" Classes="field" Margin="1,0" Text="{Binding Link, Mode=TwoWay}" PlaceholderText="none" />
+          </Border>
+        </StackPanel>
+        <CheckBox Classes="kind" Focusable="False" IsChecked="{Binding NoneHere, Mode=TwoWay}" IsVisible="{Binding ShowsNoneHere}">
+          <TextBlock Name="NoneHereLabel" Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding NoneHereLabel}" />
+        </CheckBox>
+        <TextBlock Classes="wrap dim" MaxHeight="3" Text="{Binding PackageWrites}" />
+        <!-- For another OS's package (Find its Windows package…): which one it's for, who publishes the match and its
+             homepage, and why it matched or that it was picked from the search. -->
+        <StackPanel IsVisible="{Binding ShowsCounterpart}">
+          <TextBlock Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding CounterpartFor}" />
+          <TextBlock Classes="dim" Margin="2,0,0,0" TextTrimming="CharacterEllipsis" Text="{Binding CounterpartDetail}"
+                     IsVisible="{Binding CounterpartDetail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Margin="2,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding CounterpartWhy}" />
+        </StackPanel>
+        <StackPanel IsVisible="{Binding ShowsPair}">
+          <CheckBox Classes="kind" Focusable="False" IsChecked="{Binding PairOn, Mode=TwoWay}" IsEnabled="{Binding !PairBlocked}">
+            <TextBlock Name="PairLabel" Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding PairHeading}" />
+          </CheckBox>
+          <TextBlock Classes="dim" Margin="4,0,0,0" TextTrimming="CharacterEllipsis" Text="{Binding PairDetail}"
+                     IsVisible="{Binding PairDetail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Margin="4,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding PairReason}" IsVisible="{Binding !PairBlocked}" />
+          <TextBlock Margin="4,0,0,0" Classes="wrap" MaxHeight="2" Foreground="{DynamicResource Hc.DriftedFg}" Text="{Binding PairReason}" IsVisible="{Binding PairBlocked}" />
+        </StackPanel>
+        <!-- The library's recipe for the package, when it has one: on or off, what counts as set up, and i for what it runs. -->
+        <StackPanel IsVisible="{Binding ShowsRecipe}">
+          <CheckBox Classes="kind" Focusable="False" IsChecked="{Binding RecipeOn, Mode=TwoWay}">
+            <TextBlock Name="RecipeLabel" Classes="label" TextTrimming="CharacterEllipsis" Text="{Binding RecipeHeading}" />
+          </CheckBox>
+          <TextBlock Classes="wrap dim" Margin="4,0,0,0" MaxHeight="2" TextTrimming="CharacterEllipsis" Text="{Binding RecipeDescription}" />
+          <TextBlock Margin="4,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding RecipeReason}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding ShowsVersion}">
+        <TextBlock Name="VersionLabel" Classes="label" Text="{Binding VersionLabel}" />
+        <Border Name="VersionFrame" Classes="field" BorderThickness="1">
+          <TextBox Name="VersionBox" Classes="field" Margin="1,0" Text="{Binding Version, Mode=TwoWay}" />
+        </Border>
+      </StackPanel>
+
+      <!-- A setting's two paths: one picked from this OS's settings library, or one written here. -->
+      <StackPanel IsVisible="{Binding ShowsLibrary}">
+        <TextBlock Name="LibraryLabel" Classes="label" Text="Pick from the library" />
+        <Border Name="LibraryFrame" Classes="field" BorderThickness="1">
+          <TextBlock Margin="1,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Hc.Accent100}" Text="{Binding LibraryText}" />
+        </Border>
+      </StackPanel>
+      <TextBlock Classes="value" Text="Write your own" IsVisible="{Binding ShowsWriteYourOwn}" />
+      <StackPanel IsVisible="{Binding ShowsMachineSetting}">
+        <TextBlock Foreground="{DynamicResource Hc.Accent200}" Text="{Binding MachineTitle}" />
+        <TextBlock Classes="wrap" Text="{Binding MachineText}" />
+      </StackPanel>
+
+      <StackPanel IsVisible="{Binding ShowsId}">
+        <TextBlock Name="IdLabel" Classes="label" Text="Id: a short name, unique in the spec" />
+        <Border Name="IdFrame" Classes="field" BorderThickness="1">
+          <TextBox Name="IdBox" Classes="field" Margin="1,0" Text="{Binding Id, Mode=TwoWay}" PlaceholderText="{Binding IdPlaceholder}" />
+        </Border>
+      </StackPanel>
+
+      <!-- The stage beside the note, not under it: a setting's fields fill the box already. -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel>
+          <TextBlock Name="NoteLabel" Classes="label" TextTrimming="CharacterEllipsis" Text="Note: optional, shown in the detail pane" />
+          <Border Name="NoteFrame" Classes="field" BorderThickness="1">
+            <TextBox Name="NoteBox" Classes="field" Margin="1,0" Text="{Binding Note, Mode=TwoWay}" PlaceholderText="Sign in and turn on the SSH agent" />
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Width="23" Margin="1,0,0,0" IsVisible="{Binding ShowsStage}">
+          <TextBlock Name="StageLabel" Classes="label" Text="Setup stage: optional" />
+          <Border Name="StageFrame" Classes="field" BorderThickness="1">
+            <TextBox Name="StageBox" Classes="field" Margin="1,0" Text="{Binding Stage, Mode=TwoWay}" PlaceholderText="/ to pick" />
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <StackPanel IsVisible="{Binding ShowsEditableSetting}">
+        <StackPanel IsVisible="{Binding ShowsCheck}">
+        <TextBlock Name="CheckLabel" Classes="label" Text="{Binding CheckLabel}" />
+        <Border Name="CheckFrame" Classes="field" BorderThickness="1">
+          <TextBox Name="CheckBox" Classes="field" Margin="1,0" Text="{Binding Check, Mode=TwoWay}" PlaceholderText="{Binding CheckPlaceholder}" />
+        </Border>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding ShowsSet}">
+          <TextBlock Name="SetLabel" Classes="label" Text="{Binding SetLabel}" />
+          <Border Name="SetFrame" Classes="field" BorderThickness="1">
+            <TextBox Name="SetBox" Classes="field" Margin="1,0" Text="{Binding Set, Mode=TwoWay}" PlaceholderText="{Binding SetPlaceholder}" />
+          </Border>
+        </StackPanel>
+        <StackPanel IsVisible="{Binding ShowsLaunch}">
+          <TextBlock Name="LaunchLabel" Classes="label" Text="{Binding LaunchLabel}" />
+          <Border Name="LaunchFrame" Classes="field" BorderThickness="1">
+            <TextBox Name="LaunchBox" Classes="field" Margin="1,0" Text="{Binding Launch, Mode=TwoWay}" PlaceholderText="{Binding LaunchPlaceholder}" />
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+    </Panel>
+  </hc:Pane>
+</UserControl>

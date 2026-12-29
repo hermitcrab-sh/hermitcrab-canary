@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Shell.CleanupView"
+             x:DataType="sh:ShellViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="1,0" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+      <Setter Property="Background" Value="{DynamicResource Hc.Surface}" />
+    </Style>
+  </UserControl.Styles>
+  <Grid Margin="1,0" RowDefinitions="Auto,*,Auto" MaxWidth="104">
+    <StackPanel Margin="1,0">
+      <TextBlock Foreground="{DynamicResource Hc.Accent200}" Text="{Binding Status.Cleanup.Profile}" TextTrimming="CharacterEllipsis" />
+      <TextBlock Classes="value wrap" Text="{Binding Status.Cleanup.Counts}" IsVisible="{Binding Status.Cleanup.CanEdit}" />
+    </StackPanel>
+    <hc:Pane Grid.Row="1" IsActive="True" Title="Windows app cleanup">
+      <hc:Pane.Caption>
+        <TextBlock Classes="muted" Text="{Binding Status.Cleanup.Scope}" />
+      </hc:Pane.Caption>
+      <Panel>
+        <ListBox Name="Apps" ItemsSource="{Binding Status.Cleanup.Apps}" SelectedItem="{Binding Status.Cleanup.Current, Mode=TwoWay}"
+                 IsVisible="{Binding Status.Cleanup.CanEdit}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="st:CleanupAppRow">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Width="20" Margin="2,0,0,0" Classes="meta" Text="{Binding App.Category}"
+                           IsVisible="{Binding $parent[ListBox].((sh:ShellViewModel)DataContext).Layout, Converter={x:Static hs:ValueConverters.IsNotEqual}, ConverterParameter=Compact}" />
+                <vs:CleanupRow />
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Margin="1,0" Classes="busy" Text="{Binding Status.Cleanup.Activity}" />
+        <TextBlock Margin="1,0" Classes="value wrap" Text="{Binding Status.Cleanup.Error}" />
+        <TextBlock Margin="1,0" Classes="muted wrap" Text="No optional Windows apps found. Press r to check again.">
+          <TextBlock.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="Status.Cleanup.CanEdit" />
+              <Binding Path="Status.Cleanup.Apps.Length" Converter="{x:Static hs:ValueConverters.IsZero}" />
+            </MultiBinding>
+          </TextBlock.IsVisible>
+        </TextBlock>
+      </Panel>
+    </hc:Pane>
+    <StackPanel Grid.Row="2" Margin="1,0">
+      <TextBlock Classes="value wrap" Text="{Binding Status.Cleanup.Current.Detail}" IsVisible="{Binding Status.Cleanup.CanEdit}" />
+      <TextBlock Classes="muted" Text="Space toggle · ↑↓ move · y apply in preview" />
+      <WrapPanel>
+        <Button Content="s Save review" Command="{Binding CleanupActionCommand}" CommandParameter="s" />
+        <Button Content="a Automatic" Command="{Binding CleanupActionCommand}" CommandParameter="a" />
+        <Button Content="p Preview" Command="{Binding CleanupActionCommand}" CommandParameter="p" />
+        <Button Content="c Clear" Command="{Binding CleanupActionCommand}" CommandParameter="c" />
+        <Button Content="u Discard" Command="{Binding CleanupActionCommand}" CommandParameter="u" />
+        <Button Content="r Refresh" Command="{Binding CleanupActionCommand}" CommandParameter="r" />
+      </WrapPanel>
+      <TextBlock Foreground="{DynamicResource Hc.Accent200}" Text="Win11Debloat by Raphire" />
+      <TextBlock Classes="muted" Text="https://github.com/Raphire/Win11Debloat" />
+    </StackPanel>
+  </Grid>
+</UserControl>

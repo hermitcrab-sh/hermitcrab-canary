@@ -1,0 +1,30 @@
+# Copy the entry for each extension you use. List the app in your Brewfile too:
+#   mas "1Password for Safari", id: 1569813296
+#   mas "Kagi for Safari", id: 1622835804
+#   mas "Save to Raindrop.io", id: 1549370672
+#   mas "Simplify for Gmail", id: 1544668450
+# The recipe from HermitCrab's library checks that the extension is turned on in Safari.
+items:
+  - id: 1Password for Safari
+    kind: package
+    backend: brew
+    os: macos
+    recipe: 1password-safari@1
+
+  - id: Kagi for Safari
+    kind: package
+    backend: brew
+    os: macos
+    recipe: kagi-safari@1
+
+  - id: Save to Raindrop.io
+    kind: package
+    backend: brew
+    os: macos
+    recipe: raindrop-safari@1
+
+  - id: Simplify for Gmail
+    kind: package
+    backend: brew
+    os: macos
+    recipe: simplify-gmail-safari@1

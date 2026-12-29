@@ -1,0 +1,8 @@
+firefoxpwa
+firefly
+
+firefox
+firefox@beta
+firefox@developer-edition
+firefox@esr
+firefox@nightly

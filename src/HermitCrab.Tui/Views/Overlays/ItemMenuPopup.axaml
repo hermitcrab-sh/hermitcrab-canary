@@ -1,0 +1,35 @@
+<!-- The Enter menu on a package or toolchain (ShellViewModel.Menu), or Settings' profile picker, as a Popup: an
+     accent-framed box titled with the item (or the picker's title), a ListBox of what can be done with it in its state,
+     each with its key, and the footer. ↑↓ j/k, ↵, the keys and esc are the shell's (ShellViewModel); the list follows
+     the menu's SelectedIndex, and a click on a row runs it. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.ItemMenuPopup"
+                 x:DataType="sh:ItemMenuViewModel">
+  <ov:OverlayPopup.Styles>
+    <StyleInclude Source="avares://HermitCrab.Tui/Views/Overlays/OverlayStyles.axaml" />
+  </ov:OverlayPopup.Styles>
+
+  <Popup Name="Popup" Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight"
+         IsLightDismissEnabled="False">
+    <hc:Pane IsActive="True" Title="{Binding Title}" Background="{DynamicResource Hc.Surface}">
+      <Grid RowDefinitions="*,1">
+        <ListBox Name="List" Grid.Row="0" Classes="popup" ItemsSource="{Binding Actions}"
+                 SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="sh:MenuAction">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Classes="hint-key" Text="{Binding Key}" />
+                <TextBlock Margin="2,0,0,0" Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="1" Margin="1,0" Classes="dim" TextTrimming="CharacterEllipsis" Text="↵ or its key runs it · esc closes" />
+      </Grid>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

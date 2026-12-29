@@ -1,0 +1,34 @@
+<!-- What the overlays' controls look like inside a popup, on the surface colour. Included by each overlay view, so
+     it reaches into its Popup (a popup's content is the view's logical child). Colours only through Hc.* tokens. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="clr-namespace:HermitCrab.Tui.Controls">
+  <!-- A popup's list never takes keyboard focus: the typing stays in the query or command-line box, and ↑↓ move
+       the selection through the view model. A click still selects (and runs, or accepts) a row. -->
+  <Style Selector="ListBox.popup">
+    <Setter Property="Focusable" Value="False" />
+  </Style>
+  <Style Selector="ListBox.popup ListBoxItem">
+    <Setter Property="Focusable" Value="False" />
+  </Style>
+
+  <!-- A text box in a popup sits on the popup's surface, not the ground. Its placeholder ("Search commands…") is drawn
+       in BorderBrush (docs/consolonia-findings.md, finding 12); it has no border, so that's the placeholder's colour. -->
+  <Style Selector="TextBox.line.popup">
+    <Setter Property="Background" Value="{DynamicResource Hc.Surface}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral600}" />
+  </Style>
+
+  <!-- A popup that isn't a dialog (the completions) has a neutral-700 border: lighter than a pane's neutral-800,
+       and never the accent. -->
+  <Style Selector="hc|Pane.popup /template/ Border#PART_Frame">
+    <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral700}" />
+  </Style>
+
+  <!-- The confirmation's buttons: Consolonia's Button, its colours from the tokens (TuiApp's palette); the key
+       letter accent-200 as in every key hint. -->
+  <Style Selector="Button.answer">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Margin" Value="0,0,2,0" />
+  </Style>
+</Styles>

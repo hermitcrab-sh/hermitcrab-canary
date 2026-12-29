@@ -1,0 +1,4 @@
+Name       Id         Version Source
+-------------------------------------
+GitHub CLI GitHub.cli 2.103.3 winget
+

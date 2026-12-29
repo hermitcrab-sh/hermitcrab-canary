@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+A Homebrew package and a WinGet package for the same app now show as one item. On Windows it's the WinGet package with its real state, its source column says `winget + brew`, and the Homebrew package no longer sits under "can't check here"; on a Mac it's the other way round. The detail pane names both sides with their files, and shows the homepage for any package where it's known; on a machine that has never downloaded Homebrew's index, it fetches it once in the background and fills the homepage in, never waiting for it. The link is a comment on the Brewfile line, `brew "awscli" # winget: Amazon.AWSCLI`, which `brew bundle` ignores; a comment already there stays. HermitCrab writes it only when you've said the two are the same app: adding a package with its other OS's pair, `↵` then `e` on another OS's package, or `e` when the repo lists the match already, where `↵` writes only the link. Removing a linked item asks whether to remove both or only this OS's, and taking out one side takes the link off the other.

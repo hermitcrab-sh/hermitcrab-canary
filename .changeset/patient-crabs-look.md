@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+On a Windows PC where you aren't an administrator, installing mise from Settings (`i`) could install it and then say "mise wasn't installed": WinGet put mise in its own package folder rather than its Links folder, and the script looked only there. The script now also reads the PATH from the registry, as a new window would, before deciding to install and again after, so it finds mise wherever WinGet put it, and pressing `i` again no longer fails because WinGet says mise is installed already. If WinGet says it's installed and it still can't be found, the script says so and lists where it looked. A repo with the script an earlier HermitCrab wrote, unchanged, gets the new one when `i` installs mise (left uncommitted, and the question says so); a script you changed is left alone. When the install fails but mise is then found, HermitCrab runs it once more with a new window's PATH, and if mise is there but its tools failed it says that instead. fnm's install script finds fnm the same way.

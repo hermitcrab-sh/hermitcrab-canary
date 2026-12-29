@@ -1,0 +1,18 @@
+# mise's global config, as `chezmoi cat ~/.config/mise/config.toml` renders it.
+[env]
+EDITOR = "nvim"
+
+[tools]
+node = "22"
+python = ["3.14", "3.13"]
+go = "1.25"   # the machine's own config still asks for 1.24
+ripgrep = { version = "15", os = ["linux", "macos"] }
+"npm:prettier" = "latest"
+usage = "latest"
+
+[tools."cargo:eza"]
+version = "0.23"
+os = ["unix"]
+
+[settings]
+experimental = true

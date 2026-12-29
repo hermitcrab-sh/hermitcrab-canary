@@ -1,0 +1,79 @@
+{
+  // HermitCrab's default theme: the Nocturne palette from design/README.md › Design tokens.
+  // Every color the UI draws is one of these keys; nothing in a view names a hex value.
+  // Roles that share a color today (the SSH badge and diff hunks are both "sky") still get their own key, so a
+  // theme can tell them apart.
+  "name": "hermitcrab-nocturne",
+  "displayName": "Nocturne",
+  "kind": "theme",
+  "variant": "dark",
+  "tokens": {
+    "Hc.Bg":          "#161826",
+    "Hc.Surface":     "#232532",
+    "Hc.Text":        "#E9E9ED",
+
+    "Hc.Neutral100":  "#F3F5FE",
+    "Hc.Neutral200":  "#E4E7F5",
+    "Hc.Neutral300":  "#CFD3E5",
+    "Hc.Neutral400":  "#B2B6CA",
+    "Hc.Neutral500":  "#9397AB",
+    "Hc.Neutral600":  "#75798C",
+    "Hc.Neutral700":  "#595D6C",
+    "Hc.Neutral800":  "#3F424D",
+    "Hc.Neutral900":  "#292B31",
+
+    "Hc.Accent":      "#9184D9",
+    "Hc.Accent100":   "#F5F4FF",
+    "Hc.Accent200":   "#E7E5FE",
+    "Hc.Accent300":   "#D2CEFD",
+    "Hc.Accent600":   "#796CBF",
+    "Hc.Accent800":   "#423A6A",
+    "Hc.Accent900":   "#2B2741",
+
+    "Hc.OkFg":        "#72CF8E",
+    "Hc.OkBg":        "#16321F",
+    "Hc.DriftedFg":   "#F2B95A",
+    "Hc.DriftedBg":   "#3C2A0D",
+    "Hc.MissingFg":   "#F47A81",
+    "Hc.MissingBg":   "#451E20",
+    "Hc.ManualFg":    "#6AC5E8",
+    "Hc.ManualBg":    "#0A3341",
+    "Hc.CantCheckFg": "#9397AB",
+
+    "Hc.UpdateFg":    "#6AC5E8",
+
+    "Hc.LocalFg":     "#72CF8E",
+    "Hc.LocalBg":     "#16321F",
+    "Hc.SshFg":       "#6AC5E8",
+    "Hc.SshBg":       "#0A3341",
+
+    "Hc.Brand":       "#F47A81",
+
+    // A command's output in the terminal pane (Views/Pty): the 16 ANSI colours, tuned to sit with
+    // Nocturne: muted on its ground, the normal eight near the state colours' hues without being them (a program's red
+    // isn't "missing"), a blue and a magenta of their own rather than the accent, and the bright eight lighter. A
+    // program's 256-colour and RGB colours are drawn as the nearest of these.
+    "Hc.Ansi0":       "#2A2D3D",
+    "Hc.Ansi1":       "#E8737B",
+    "Hc.Ansi2":       "#6CC38A",
+    "Hc.Ansi3":       "#E9B45C",
+    "Hc.Ansi4":       "#6E9BEA",
+    "Hc.Ansi5":       "#C78AD9",
+    "Hc.Ansi6":       "#5EBCCF",
+    "Hc.Ansi7":       "#C9CDDC",
+    "Hc.Ansi8":       "#5E6378",
+    "Hc.Ansi9":       "#F7959B",
+    "Hc.Ansi10":      "#8FDCA6",
+    "Hc.Ansi11":      "#F6CD80",
+    "Hc.Ansi12":      "#93B6F5",
+    "Hc.Ansi13":      "#DCA8EA",
+    "Hc.Ansi14":      "#84D4E3",
+    "Hc.Ansi15":      "#F3F5FE",
+
+    "Hc.DiffHunk":    "#6AC5E8",
+    "Hc.DiffAddFg":   "#72CF8E",
+    "Hc.DiffAddBg":   "#16321F",
+    "Hc.DiffDelFg":   "#F47A81",
+    "Hc.DiffDelBg":   "#451E20"
+  }
+}

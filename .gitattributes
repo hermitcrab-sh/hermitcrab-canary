@@ -1,0 +1,9 @@
+# C# source stays LF on every checkout: a raw string literal takes the source file's line endings, and the scripts
+# HermitCrab writes into a spec repo are raw literals, which a Mac or Linux can't run with CRLF.
+*.cs text eol=lf
+
+# The installers run as served: a shell script with CRLF endings fails on a Mac.
+install/*.sh text eol=lf
+
+# The signed library is checked byte for byte: any line-ending conversion would break its signature.
+library/hermitcrab-library.signed -text

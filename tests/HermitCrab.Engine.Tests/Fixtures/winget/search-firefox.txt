@@ -1,0 +1,10 @@
+Name                                            Id                                           Version         Match                  Source
+-------------------------------------------------------------------------------------------------------------------------------------------
+Mozilla Firefox (en-US)                         Mozilla.Firefox                              159.0           Moniker: firefox       winget
+Mozilla Firefox (MSIX)                          Mozilla.Firefox.MSIX                         159.0.1         Moniker: firefox       winget
+Mozilla Firefox ESR (en-US)                     Mozilla.Firefox.ESR                          153.7.0         Command: firefox       winget
+LibreWolf                                       LibreWolf.LibreWolf                          159.0.1-1       Tag: firefox           winget
+Zen Browser                                     Zen-Team.Zen-Browser                         1.24.1b         Tag: firefox           winget
+Moonscraper Chart Editor                        Firefox2000000.MoonscraperChartEditor        1.5.13                                 winget
+Mozilla Firefox                                 9NZVDKPMR9RD                                 Unknown                                msstore
+Ablaze Floorp                                   Ablaze.Floorp                                12.20.2@158.0.1 Tag: firefox-fork      winget

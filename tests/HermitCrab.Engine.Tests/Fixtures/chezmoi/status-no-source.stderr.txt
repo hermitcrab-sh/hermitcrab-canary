@@ -1,0 +1,1 @@
+chezmoi: stat /home/tester/nope: no such file or directory

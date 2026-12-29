@@ -1,0 +1,15 @@
+{"category":"formula_install","total_items":22199,"start_date":"2026-11-05","end_date":"2026-12-05","total_count":24776966,"items":[
+{"number":1,"formula":"ca-certificates","count":"526,704","percent":"2.13"},
+{"number":40,"formula":"git","count":"116,970","percent":"0.47"},
+{"number":62,"formula":"ripgrep","count":"81,564","percent":"0.33"},
+{"number":196,"formula":"lazygit","count":"31,687","percent":"0.13"},
+{"number":202,"formula":"git-lfs","count":"30,790","percent":"0.12"},
+{"number":2065,"formula":"chrome-devtools-mcp","count":"345","percent":"0"},
+{"number":2106,"formula":"ripgrep-all","count":"331","percent":"0"},
+{"number":2553,"formula":"firefoxpwa","count":"212","percent":"0"},
+{"number":4355,"formula":"chrome-cli","count":"56","percent":"0"},
+{"number":7586,"formula":"aeroxy/tap/chrome-devtools","count":"14","percent":"0"},
+{"number":8114,"formula":"chrome-export","count":"12","percent":"0"},
+{"number":11701,"formula":"homebrew/cask/codex","count":"4","percent":"0"},
+{"number":22199,"formula":"krizpoon/tap/copybara","count":"1","percent":"0"}
+]}

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             x:Class="HermitCrab.Tui.Views.Status.CleanupRow"
+             x:DataType="st:CleanupAppRow">
+  <UserControl.Resources>
+    <x:String x:Key="ThemeCheckBoxNotSelectedSymbol">[ ]</x:String>
+    <x:String x:Key="ThemeCheckBoxSelectedSymbol">[x]</x:String>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="CheckBox:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.OkFg}" />
+    </Style>
+  </UserControl.Styles>
+  <Grid ColumnDefinitions="*,Auto,9">
+    <CheckBox Focusable="False" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding Editor.CanEdit}">
+      <TextBlock Classes="id" Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+    </CheckBox>
+    <TextBlock Grid.Column="1" Margin="1,0" Foreground="{DynamicResource Hc.Accent200}" Text="Manual only" IsVisible="{Binding App.Manual}" />
+    <TextBlock Grid.Column="2" Classes="meta" Text="{Binding Presence}" />
+  </Grid>
+</UserControl>

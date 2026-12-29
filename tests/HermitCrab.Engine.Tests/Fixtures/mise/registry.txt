@@ -1,0 +1,6 @@
+Tool         Backends
+jq           aqua:jqlang/jq asdf:mise-plugins/asdf-jq
+node         core:node
+ripgrep      aqua:BurntSushi/ripgrep asdf:https://gitlab.com/wt0f/asdf-ripgrep
+ripgrep-all  aqua:phiresky/ripgrep-all
+usage        aqua:jdx/usage asdf:mise-plugins/mise-usage

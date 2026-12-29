@@ -1,0 +1,83 @@
+# Copy only the items you use. Match packages in the Brewfile.
+# Replace Projects and the Google account with an existing synced path for this Mac.
+items:
+  - { id: git, kind: package, backend: brew, os: macos, stage: 10 }
+
+  - id: dropbox
+    kind: package
+    backend: brew
+    os: macos
+    stage: 30
+    setup-wait: true
+    # Optional. Uncomment both fields and choose existing paths to read before continuing.
+    # For a specific account, use its exact folder in both the check and sync-root.
+    # sync-root: '~/Library/CloudStorage/Dropbox'
+    # sync-first:
+    #   - Projects/Settings.json
+    #   - Documents/Templates
+    setup-check: |
+      storage="$HOME/Library/CloudStorage"
+      for root in "$storage/Dropbox" "$storage/Dropbox ("*")"; do
+        [ -d "$root/Projects" ] && exit 0
+      done
+      echo "Sign in to Dropbox and confirm Projects is available in your Dropbox folder in Finder."
+      exit 1
+    setup-launch: open -a Dropbox
+
+  - id: onedrive
+    kind: package
+    backend: brew
+    os: macos
+    stage: 30
+    setup-wait: true
+    # Optional. Uncomment both fields and choose existing paths to read before continuing.
+    # sync-root: '~/Library/CloudStorage/OneDrive-Personal'
+    # sync-first:
+    #   - Projects/Settings.json
+    #   - Documents/Templates
+    setup-check: |
+      expected="$HOME/Library/CloudStorage/OneDrive-Personal/Projects"
+      [ -d "$expected" ] && exit 0
+      echo "Sign in to OneDrive Personal and confirm $expected is available in Finder."
+      exit 1
+    setup-launch: open -a OneDrive
+
+  - id: google-drive
+    kind: package
+    backend: brew
+    os: macos
+    stage: 30
+    setup-wait: true
+    setup-check: |
+      expected="$HOME/Library/CloudStorage/GoogleDrive-you@example.com/My Drive/Projects"
+      [ -d "$expected" ] && exit 0
+      echo "Sign in to Google Drive and confirm $expected is available in Finder."
+      exit 1
+    setup-launch: open -a "Google Drive"
+
+  - id: box-drive
+    kind: package
+    backend: brew
+    os: macos
+    stage: 30
+    setup-wait: true
+    setup-check: |
+      expected="$HOME/Library/CloudStorage/Box-Box/Projects"
+      [ -d "$expected" ] && exit 0
+      echo "Sign in to Box Drive and confirm $expected is available in Finder."
+      exit 1
+    setup-launch: open -a Box
+
+  - id: icloud-macos
+    kind: setting
+    os: macos
+    stage: 30
+    setup-wait: true
+    check: |
+      expected="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Projects"
+      [ -d "$expected" ] && exit 0
+      echo "Enable iCloud Drive in System Settings under Apple Account > iCloud and confirm $expected."
+      exit 1
+    setup-launch: open -a "System Settings"
+
+  - { id: visual-studio-code, kind: package, backend: brew, os: macos, stage: 40 }

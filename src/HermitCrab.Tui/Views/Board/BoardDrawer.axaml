@@ -1,0 +1,71 @@
+<!-- The board's drawer (design 1c): the selected card's note and where it comes from on the left; what its check
+     expected (green) and got, or what it said, a fix of it while it runs and how it ended, and what a fix would do on the right. Never focused. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             x:Class="HermitCrab.Tui.Views.Board.BoardDrawer"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Title="{Binding Status.Selected, Converter={x:Static vb:LayoutConverters.DrawerTitle}}">
+    <Grid ColumnDefinitions="1,*,2,*,1" ClipToBounds="True">
+      <TextBlock Grid.Column="1" Grid.ColumnSpan="3" Classes="dim" Text="Nothing in this column."
+                 IsVisible="{Binding Status.SelectedItem, Converter={x:Static ObjectConverters.IsNull}}" />
+
+      <StackPanel Grid.Column="1" ClipToBounds="True"
+                  IsVisible="{Binding Status.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TextBlock Margin="0,0,0,1" Classes="note wrap" Text="{Binding Status.SelectedItem.Note}"
+                   IsVisible="{Binding Status.SelectedItem.Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ItemsControl>
+          <ItemsControl.ItemsSource>
+            <Binding Path="Status.Detail.Facts" Converter="{x:Static vb:LayoutConverters.DrawerFacts}" />
+          </ItemsControl.ItemsSource>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vb:DrawerFact">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Classes="key" Text="{Binding Key}" />
+                <TextBlock Foreground="{DynamicResource Hc.Neutral300}" TextTrimming="CharacterEllipsis" Text="{Binding Value}" />
+              </DockPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel Grid.Column="3"
+                  IsVisible="{Binding Status.SelectedItem, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Margin="0,0,0,1"
+                    IsVisible="{Binding Status.SelectedItem.Item.Item.Expected, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <TextBlock Classes="key" Text="expected" />
+          <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.OkFg}" Text="{Binding Status.SelectedItem.Item.Item.Expected}" />
+        </StackPanel>
+        <StackPanel IsVisible="{Binding Status.Detail.CheckOutput, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Classes="key" Text="got" />
+          <TextBlock Classes="wrap" Text="{Binding Status.Detail.CheckOutput}">
+            <TextBlock.Foreground>
+              <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.GotBrush}">
+                <Binding Path="Status.SelectedItem.IsFixable" />
+                <Binding Path="Status.SelectedItem.Group" />
+              </MultiBinding>
+            </TextBlock.Foreground>
+          </TextBlock>
+        </StackPanel>
+        <TextBlock Classes="wrap" Foreground="{Binding Status.SelectedItem.Group, Converter={x:Static hs:GroupConverter.Brush}}"
+                   IsVisible="{Binding Status.Detail.CheckOutput, Converter={x:Static ObjectConverters.IsNull}}">
+          <TextBlock.Text>
+            <MultiBinding StringFormat="{}{0} {1}">
+              <Binding Path="Status.SelectedItem.Glyph" Converter="{x:Static hs:ValueConverters.GlyphText}" />
+              <Binding Path="Status.SelectedItem.Summary" />
+            </MultiBinding>
+          </TextBlock.Text>
+        </TextBlock>
+        <Panel Margin="0,1,0,0" IsVisible="{Binding Status.SelectedItem.Fix, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <vs:FixProgressView DataContext="{Binding Status.SelectedItem.Fix}" />
+        </Panel>
+        <TextBlock Margin="0,1,0,0" Classes="value wrap" Text="{Binding Status.Detail.FixPath, StringFormat='fix: {0}'}"
+                   IsVisible="{Binding Status.Detail.FixPath, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </StackPanel>
+    </Grid>
+  </hc:Pane>
+</UserControl>

@@ -1,0 +1,92 @@
+<!-- The guide (GuideViewModel): one step at a time in a box centred on the ground, the same size on every step so
+     nothing jumps. Packages, and the dotfiles under their warning, are Consolonia CheckBoxes in a ListBox; the remote
+     is a TextBox. The
+     window takes the keys (ShellWindow.GuideKey). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             x:Class="HermitCrab.Tui.Views.Startup.GuideView"
+             x:DataType="su:GuideViewModel"
+             Background="{DynamicResource Hc.Bg}">
+  <UserControl.Resources>
+    <!-- As in Settings: Modern's checked symbol is two cells wide. -->
+    <x:String x:Key="ThemeCheckBoxNotSelectedSymbol">[ ]</x:String>
+    <x:String x:Key="ThemeCheckBoxSelectedSymbol">[x]</x:String>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="CheckBox.dotfile">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected CheckBox.dotfile">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <!-- Consolonia's template draws the placeholder in BorderBrush (docs/consolonia-findings.md, finding 12). -->
+    <Style Selector="TextBox.field">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="1" />
+    </Style>
+  </UserControl.Styles>
+
+  <hc:Pane Name="Box" IsActive="True" HorizontalAlignment="Center" VerticalAlignment="Center"
+           Background="{DynamicResource Hc.Surface}" Title="{Binding Title}">
+    <Grid Margin="1,0" RowDefinitions="Auto,4,*,3,2">
+      <TextBlock Grid.Row="0" Classes="value wrap" Margin="0,0,0,1" Text="{Binding Lead}"
+                 IsVisible="{Binding Lead, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Grid.Row="1" Classes="wrap" Text="{Binding Intro}" />
+
+      <ListBox Grid.Row="2" ItemsSource="{Binding Packages}" SelectedItem="{Binding SelectedPackage, Mode=TwoWay}"
+               Focusable="False" IsVisible="{Binding ShowsPackages}">
+        <!-- Every package installed here: a plain StackPanel, as in the Items list (ItemsListScrollTests). -->
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="su:GuidePackage">
+            <CheckBox Classes="dotfile" Focusable="False" IsChecked="{Binding IsTicked, Mode=TwoWay}">
+              <TextBlock Text="{Binding Label}" />
+            </CheckBox>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <DockPanel Grid.Row="2" IsVisible="{Binding ShowsDotfiles}">
+        <TextBlock DockPanel.Dock="Top" Classes="wrap" Margin="0,0,0,1" Foreground="{DynamicResource Hc.DriftedFg}"
+                   Text="{Binding Warning}" />
+        <ListBox ItemsSource="{Binding Dotfiles}" SelectedItem="{Binding Selected, Mode=TwoWay}" Focusable="False">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="su:GuideDotfile">
+              <CheckBox Classes="dotfile" Focusable="False" IsChecked="{Binding IsTicked, Mode=TwoWay}">
+                <TextBlock Text="{Binding Label}" />
+              </CheckBox>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <Border Grid.Row="3" BorderThickness="1" BorderBrush="{DynamicResource Hc.Accent}" IsVisible="{Binding ShowsField}">
+        <TextBox Name="Field" Classes="field" Margin="1,0" Text="{Binding Field, Mode=TwoWay}"
+                 PlaceholderText="{Binding FieldPlaceholder}" />
+      </Border>
+
+      <!-- One of these at a time. -->
+      <Panel Grid.Row="4">
+        <TextBlock Classes="dim" Text="{Binding Hint}" IsVisible="{Binding ShowsHint}" />
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" IsVisible="{Binding IsBusy}">
+          <TextBlock Classes="value" Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+          <TextBlock Classes="value" Margin="1,0,0,0" Text="{Binding Working}" />
+        </StackPanel>
+        <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Problem}"
+                   IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      </Panel>
+    </Grid>
+  </hc:Pane>
+</UserControl>

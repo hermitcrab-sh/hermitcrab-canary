@@ -1,0 +1,28 @@
+<!-- [3] Items: the framed list of the wide layout, with the view toggle (or the filter) in its caption. The list is
+     ItemsList, a ListBox; the narrow and compact layouts show the same list unframed (Views/Board). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             x:Class="HermitCrab.Tui.Views.Status.ItemsPane"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Title="{Binding Status.Items.Count, StringFormat='[3] Items · {0}'}"
+           IsActive="{Binding Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Items}">
+    <hc:Pane.Caption>
+      <Panel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding Status.Filter.IsEmpty}">
+          <TextBlock Foreground="{DynamicResource Hc.Accent200}" Text="list" />
+          <TextBlock Foreground="{DynamicResource Hc.Neutral500}" Text=" board v" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding !Status.Filter.IsEmpty}">
+          <TextBlock Foreground="{DynamicResource Hc.Accent300}" Text="/ filter: " />
+          <TextBlock Foreground="{DynamicResource Hc.Neutral200}" Text="{Binding Status.Filter.Text}" />
+        </StackPanel>
+      </Panel>
+    </hc:Pane.Caption>
+
+    <vs:ItemsList Name="Items" />
+  </hc:Pane>
+</UserControl>

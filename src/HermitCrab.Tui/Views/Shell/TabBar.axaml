@@ -1,0 +1,104 @@
+<!-- The machine tab bar (design 2a, row 1): a TabStrip of machines (the active host's tab with its transport and
+     badges, and + host, which isn't built yet), and a TabStrip of views at the right that a click switches
+     (TabBar.axaml.cs). Narrow and compact shorten it (design § Status — narrow): the host's first word, no
+     transport or + host, and the current view's tab alone. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             xmlns:v="clr-namespace:HermitCrab.Tui.Views.Shell"
+             x:Class="HermitCrab.Tui.Views.Shell.TabBar"
+             x:DataType="sh:ShellViewModel">
+  <UserControl.Styles>
+    <!-- The active machine: the accent-900 band. -->
+    <Style Selector="TabStrip.hosts TabStripItem:selected">
+      <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="Auto,*,Auto">
+    <TabStrip Name="Hosts" Grid.Column="0" Classes="hosts" SelectedIndex="0">
+      <TabStripItem>
+      <StackPanel Name="HostTab" Orientation="Horizontal">
+        <TextBlock Foreground="{DynamicResource Hc.Accent100}" Text="{Binding Status.Host, StringFormat=' {0} '}"
+                   IsVisible="{Binding Layout, Converter={x:Static vb:LayoutConverters.IsWide}}" />
+        <TextBlock Foreground="{DynamicResource Hc.Accent100}"
+                   Text="{Binding Status.Host, Converter={x:Static vb:LayoutConverters.ShortHost}, StringFormat=' {0} '}"
+                   IsVisible="{Binding Layout, Converter={x:Static vb:LayoutConverters.IsNotWide}}" />
+        <StackPanel Orientation="Horizontal" IsVisible="{Binding Layout, Converter={x:Static vb:LayoutConverters.IsWide}}">
+          <TextBlock Foreground="{DynamicResource Hc.Accent300}" Text="local "
+                     IsVisible="{Binding Status.Mode, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=LOCAL}" />
+          <TextBlock Foreground="{DynamicResource Hc.Accent300}" Text="ssh "
+                     IsVisible="{Binding Status.Mode, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=SSH}" />
+        </StackPanel>
+        <!-- Badges: the non-zero drifted and missing counts, or a green ✓ when nothing needs fixing.
+             Groups are in DisplayGroups.Order: Drifted, Missing, Can't check, Manual, Ok. -->
+        <TextBlock Foreground="{DynamicResource Hc.DriftedFg}" Text="{Binding Status.Groups[0].Count, StringFormat='~{0} '}"
+                   IsVisible="{Binding Status.Groups[0].Count, Converter={x:Static hs:ValueConverters.IsNonZero}}" />
+        <TextBlock Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Status.Groups[1].Count, StringFormat='✗{0} '}"
+                   IsVisible="{Binding Status.Groups[1].Count, Converter={x:Static hs:ValueConverters.IsNonZero}}" />
+        <TextBlock Foreground="{DynamicResource Hc.OkFg}" Text="✓ ">
+          <TextBlock.IsVisible>
+            <MultiBinding Converter="{x:Static hs:MultiConverters.AllClean}">
+              <Binding Path="Status.Groups[0].Count" />
+              <Binding Path="Status.Groups[1].Count" />
+              <Binding Path="Status.Groups[2].Count" />
+              <Binding Path="Status.Groups[3].Count" />
+              <Binding Path="Status.Groups[4].Count" />
+            </MultiBinding>
+          </TextBlock.IsVisible>
+        </TextBlock>
+      </StackPanel>
+      </TabStripItem>
+      <!-- Adding a host isn't built yet: disabled, so it's drawn dim and can't be chosen. -->
+      <TabStripItem Margin="2,0,0,0" IsEnabled="False" Content="+ host"
+                    IsVisible="{Binding Layout, Converter={x:Static vb:LayoutConverters.IsWide}}" />
+    </TabStrip>
+
+    <!-- Settings needs preferences: without them it's disabled, drawn dimmer than a tab you can open.
+         Narrow and compact show the current view's tab alone; the panel's spacing skips the hidden ones. -->
+    <TabStrip Name="Views" Grid.Column="2" Margin="0,0,1,0"
+              SelectedIndex="{Binding View, Converter={x:Static v:ViewTabs.Index}}">
+      <TabStrip.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" Spacing="2" />
+        </ItemsPanelTemplate>
+      </TabStrip.ItemsPanel>
+      <TabStripItem Content="Status">
+        <TabStripItem.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="Layout" Converter="{x:Static vb:LayoutConverters.IsWide}" />
+            <Binding Path="View" Converter="{x:Static hs:ValueConverters.IsEqual}" ConverterParameter="Status" />
+          </MultiBinding>
+        </TabStripItem.IsVisible>
+      </TabStripItem>
+      <TabStripItem Content="Spec">
+        <TabStripItem.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="Layout" Converter="{x:Static vb:LayoutConverters.IsWide}" />
+            <Binding Path="View" Converter="{x:Static hs:ValueConverters.IsEqual}" ConverterParameter="Spec" />
+          </MultiBinding>
+        </TabStripItem.IsVisible>
+      </TabStripItem>
+      <TabStripItem Content="Log">
+        <TabStripItem.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="Layout" Converter="{x:Static vb:LayoutConverters.IsWide}" />
+            <Binding Path="View" Converter="{x:Static hs:ValueConverters.IsEqual}" ConverterParameter="Log" />
+          </MultiBinding>
+        </TabStripItem.IsVisible>
+      </TabStripItem>
+      <TabStripItem Content="Settings"
+                    IsEnabled="{Binding Settings, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <TabStripItem.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="Layout" Converter="{x:Static vb:LayoutConverters.IsWide}" />
+            <Binding Path="View" Converter="{x:Static hs:ValueConverters.IsEqual}" ConverterParameter="Settings" />
+          </MultiBinding>
+        </TabStripItem.IsVisible>
+      </TabStripItem>
+      <TabStripItem Content="Cleanup" IsVisible="{Binding ShowCleanupTab}" />
+    </TabStrip>
+  </Grid>
+</UserControl>

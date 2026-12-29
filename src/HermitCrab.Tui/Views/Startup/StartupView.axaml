@@ -1,0 +1,164 @@
+<!-- The screens before the status screen (StartupContent's words): the loading line with its spinner, centred,
+     over Consolonia's indeterminate ProgressBar; and the first-run welcome or the load error, in a box centred on
+     the surface ground, with Try again (the default, ↵ or r) and Quit (q) as Buttons at its foot. Positions and the
+     box's lines are StartupView.axaml.cs's, from StartupContent. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:vst="clr-namespace:HermitCrab.Tui.Views.Startup"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             x:Class="HermitCrab.Tui.Views.Startup.StartupView"
+             Background="{DynamicResource Hc.Bg}">
+  <UserControl.Styles>
+    <!-- The bar's track (░) and its moving block in accent-600, on the ground. -->
+    <Style Selector="ProgressBar.loading">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent600}" />
+      <Setter Property="Background" Value="{DynamicResource Hc.Bg}" />
+      <Setter Property="Height" Value="1" />
+    </Style>
+    <!-- Consolonia's Button, its key accent-200. Try again is the default button, which Consolonia's theme draws on
+         accent-900 (a style here would outrank that); Quit on neutral-800. -->
+    <Style Selector="Button.startup">
+      <Setter Property="Focusable" Value="False" />
+    </Style>
+    <Style Selector="Button.quit">
+      <Setter Property="Background" Value="{DynamicResource Hc.Neutral800}" />
+    </Style>
+    <Style Selector="Button.startup TextBlock.key">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+
+    <!-- The welcome's choices: neutral-400, the current one accent-200 with its › marker. -->
+    <Style Selector="TextBlock.choice">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBlock.choice">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="TextBlock.marker">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBlock.marker">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="Border.field">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral800}" />
+    </Style>
+    <Style Selector="Border.field.editing">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent}" />
+    </Style>
+    <!-- Consolonia's template draws the placeholder in BorderBrush (docs/consolonia-findings.md, finding 12). -->
+    <Style Selector="TextBox.field">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="1" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vst:StartupLine">
+      <ItemsControl MinHeight="1" ItemsSource="{Binding Segments}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vst:StartupSegment">
+            <TextBlock Text="{Binding Text}" Foreground="{Binding Foreground}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Panel>
+    <StackPanel Name="Loading" HorizontalAlignment="Left" VerticalAlignment="Top">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Classes="value" Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+        <TextBlock Name="LoadingText" Classes="value" />
+      </StackPanel>
+      <ProgressBar Name="Progress" Classes="loading" Margin="0,1,0,0" IsIndeterminate="True" ShowProgressText="False" />
+    </StackPanel>
+
+    <hc:Pane Name="Box" IsActive="True" HorizontalAlignment="Left" VerticalAlignment="Top"
+             Background="{DynamicResource Hc.Surface}" IsVisible="False">
+      <!-- The lines, the welcome's choices when it has any, a blank row, then the buttons. -->
+      <Grid Margin="1,0" RowDefinitions="*,Auto,1,1">
+        <ItemsControl Name="Lines" Grid.Row="0" ClipToBounds="True" />
+
+        <!-- What the welcome can do: a ListBox of choices, the highlighted one's help, its text field if it has one
+             (↵ opens it and ↵ again goes), and what's running or what went wrong. Every part keeps its height whatever
+             is highlighted, so only the highlight moves (the help's is set from the longest, StartupView.axaml.cs).
+             A clone of a repo with profiles swaps the choices for its profiles, in the same rows. -->
+        <StackPanel Name="Welcome" Grid.Row="1" IsVisible="False" x:DataType="su:WelcomeViewModel">
+          <Panel Name="Lists" Margin="0,1,0,0">
+            <ListBox Name="Choices" ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected, Mode=TwoWay}"
+                     Focusable="False" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsChoosingAction}" VerticalAlignment="Top">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="su:WelcomeChoice">
+                  <StackPanel Orientation="Horizontal">
+                    <Panel Width="2">
+                      <TextBlock Classes="marker" Text="›" />
+                    </Panel>
+                    <TextBlock Classes="choice" Text="{Binding Label}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <ListBox Name="Profiles" ItemsSource="{Binding ProfileChoices}" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                     Focusable="False" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsChoosingProfile}" VerticalAlignment="Top">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <StackPanel Orientation="Horizontal">
+                    <Panel Width="2">
+                      <TextBlock Classes="marker" Text="›" />
+                    </Panel>
+                    <TextBlock Classes="choice" Text="{Binding}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Panel>
+          <TextBlock Name="Help" Classes="note wrap" Margin="0,1,0,0" Text="{Binding HelpText}" />
+          <Panel Height="3">
+            <Border Classes="field" Classes.editing="{Binding IsEditing}" BorderThickness="1" IsVisible="{Binding ShowsField}">
+              <TextBox Name="Field" Classes="field" Margin="1,0" Text="{Binding Field, Mode=TwoWay}"
+                       IsReadOnly="{Binding !IsEditing}" Focusable="{Binding IsEditing}"
+                       PlaceholderText="{Binding Placeholder, FallbackValue=''}" />
+            </Border>
+          </Panel>
+          <!-- One of these at a time. -->
+          <Panel Height="2">
+            <TextBlock Classes="dim" Text="{Binding Hint}" IsVisible="{Binding ShowsHint}" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Top" IsVisible="{Binding IsBusy}">
+              <TextBlock Classes="value" Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+              <TextBlock Classes="value" Margin="1,0,0,0" Text="{Binding Step}" />
+            </StackPanel>
+            <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Problem}"
+                       IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </Panel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="2">
+          <Button Name="Retry" Classes="startup" IsDefault="True">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="key" Text="r" />
+              <TextBlock Text=" try again" />
+            </StackPanel>
+          </Button>
+          <Button Name="Quit" Classes="startup quit">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="key" Text="q" />
+              <TextBlock Text=" quit" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </hc:Pane>
+  </Panel>
+</UserControl>

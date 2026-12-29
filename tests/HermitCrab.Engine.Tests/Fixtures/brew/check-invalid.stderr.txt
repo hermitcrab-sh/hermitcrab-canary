@@ -1,0 +1,4 @@
+Error: Invalid Brewfile: /repo/Bad.Brewfile:2: syntax error found
+  1 | brew "asciiquarium"
+> 2 | this is not ruby (
+    |                   ^ expected a matching `)`

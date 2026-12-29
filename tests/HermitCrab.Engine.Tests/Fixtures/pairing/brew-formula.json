@@ -1,0 +1,2742 @@
+[
+{
+"name": "act",
+"full_name": "act",
+"aliases": [],
+"oldnames": [],
+"desc": "Run your GitHub Actions locally",
+"homepage": "https://nektosact.com",
+"versions": {
+"stable": "0.2.99"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/nektos/act/archive/refs/tags/v0.2.99.tar.gz"
+},
+"head": {
+"url": "https://github.com/nektos/act.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "age",
+"full_name": "age",
+"aliases": [],
+"oldnames": [],
+"desc": "Simple, modern, secure file encryption",
+"homepage": "https://github.com/FiloSottile/age",
+"versions": {
+"stable": "1.4.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/FiloSottile/age/archive/refs/tags/v1.4.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/FiloSottile/age.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "aws-c-event-stream",
+"full_name": "aws-c-event-stream",
+"aliases": [],
+"oldnames": [],
+"desc": "C99 implementation of the vnd.amazon.eventstream content-type",
+"homepage": "https://github.com/awslabs/aws-c-event-stream",
+"versions": {
+"stable": "1.0.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/awslabs/aws-c-event-stream/archive/refs/tags/v1.0.0.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "aws-c-http",
+"full_name": "aws-c-http",
+"aliases": [],
+"oldnames": [],
+"desc": "C99 implementation of the HTTP/1.1 and HTTP/2 specifications",
+"homepage": "https://github.com/awslabs/aws-c-http",
+"versions": {
+"stable": "1.3.3"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.3.3.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "aws-sdk-cpp",
+"full_name": "aws-sdk-cpp",
+"aliases": [],
+"oldnames": [],
+"desc": "AWS SDK for C++",
+"homepage": "https://github.com/aws/aws-sdk-cpp",
+"versions": {
+"stable": "1.11.957"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.957.tar.gz"
+},
+"head": {
+"url": "https://github.com/aws/aws-sdk-cpp.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "awscli",
+"full_name": "awscli",
+"aliases": [
+"awscli@2"
+],
+"oldnames": [],
+"desc": "Official Amazon AWS command-line interface",
+"homepage": "https://aws.amazon.com/cli/",
+"versions": {
+"stable": "2.44.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/aws/aws-cli/archive/refs/tags/2.44.8.tar.gz"
+},
+"head": {
+"url": "https://github.com/aws/aws-cli.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "bat",
+"full_name": "bat",
+"aliases": [],
+"oldnames": [],
+"desc": "Clone of cat(1) with syntax highlighting and Git integration",
+"homepage": "https://github.com/sharkdp/bat",
+"versions": {
+"stable": "0.27.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/sharkdp/bat/archive/refs/tags/v0.27.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/sharkdp/bat.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "blake3",
+"full_name": "blake3",
+"aliases": [],
+"oldnames": [],
+"desc": "C implementation of the BLAKE3 cryptographic hash function",
+"homepage": "https://github.com/BLAKE3-team/BLAKE3",
+"versions": {
+"stable": "1.8.9"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "boost",
+"full_name": "boost",
+"aliases": [
+"boost@1.92"
+],
+"oldnames": [],
+"desc": "Collection of portable C++ source libraries",
+"homepage": "https://www.boost.org/",
+"versions": {
+"stable": "1.92.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"
+},
+"head": {
+"url": "https://github.com/boostorg/boost.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "btop",
+"full_name": "btop",
+"aliases": [],
+"oldnames": [],
+"desc": "Resource monitor. C++ version and continuation of bashtop and bpytop",
+"homepage": "https://github.com/aristocratos/btop",
+"versions": {
+"stable": "1.4.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/aristocratos/btop/archive/refs/tags/v1.4.8.tar.gz"
+},
+"head": {
+"url": "https://github.com/aristocratos/btop.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "bun",
+"full_name": "bun",
+"aliases": [],
+"oldnames": [],
+"desc": "Incredibly fast JavaScript runtime, bundler, test runner, and package manager",
+"homepage": "https://bun.com/",
+"versions": {
+"stable": "1.4.5"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/oven-sh/bun/archive/refs/tags/bun-v1.4.5.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "chezmoi",
+"full_name": "chezmoi",
+"aliases": [],
+"oldnames": [],
+"desc": "Manage your dotfiles across multiple diverse machines, securely",
+"homepage": "https://chezmoi.io/",
+"versions": {
+"stable": "2.75.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi-2.75.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/twpayne/chezmoi.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "clang-format",
+"full_name": "clang-format",
+"aliases": [
+"clang-format@23"
+],
+"oldnames": [],
+"desc": "Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript",
+"homepage": "https://clang.llvm.org/docs/ClangFormat.html",
+"versions": {
+"stable": "23.1.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+},
+"head": {
+"url": "https://github.com/llvm/llvm-project.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "cmake",
+"full_name": "cmake",
+"aliases": [],
+"oldnames": [],
+"desc": "Cross-platform make",
+"homepage": "https://www.cmake.org/",
+"versions": {
+"stable": "4.5.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2.tar.gz"
+},
+"head": {
+"url": "https://gitlab.kitware.com/cmake/cmake.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "corepack",
+"full_name": "corepack",
+"aliases": [],
+"oldnames": [],
+"desc": "Package acting as bridge between Node projects and their package managers",
+"homepage": "https://github.com/nodejs/corepack",
+"versions": {
+"stable": "0.37.0"
+},
+"urls": {
+"stable": {
+"url": "https://registry.npmjs.org/corepack/-/corepack-0.37.0.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "croc",
+"full_name": "croc",
+"aliases": [],
+"oldnames": [],
+"desc": "Securely send things from one computer to another",
+"homepage": "https://github.com/schollz/croc",
+"versions": {
+"stable": "11.7.5"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/schollz/croc/archive/refs/tags/v11.7.5.tar.gz"
+},
+"head": {
+"url": "https://github.com/schollz/croc.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "curl",
+"full_name": "curl",
+"aliases": [],
+"oldnames": [
+"wcurl"
+],
+"desc": "Get a file from an HTTP, HTTPS or FTP server",
+"homepage": "https://curl.se",
+"versions": {
+"stable": "8.24.0"
+},
+"urls": {
+"stable": {
+"url": "https://curl.se/download/curl-8.24.0.tar.bz2"
+},
+"head": {
+"url": "https://github.com/curl/curl.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "cxxopts",
+"full_name": "cxxopts",
+"aliases": [],
+"oldnames": [],
+"desc": "Lightweight C++ command-line option parser",
+"homepage": "https://github.com/jarro2783/cxxopts",
+"versions": {
+"stable": "3.3.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/jarro2783/cxxopts/archive/refs/tags/v3.3.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/jarro2783/cxxopts.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "deno",
+"full_name": "deno",
+"aliases": [],
+"oldnames": [],
+"desc": "Secure runtime for JavaScript and TypeScript",
+"homepage": "https://deno.com/",
+"versions": {
+"stable": "2.9.10"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno_src.tar.gz"
+},
+"head": {
+"url": "https://github.com/denoland/deno.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "direnv",
+"full_name": "direnv",
+"aliases": [],
+"oldnames": [],
+"desc": "Load/unload environment variables based on $PWD",
+"homepage": "https://direnv.net/",
+"versions": {
+"stable": "2.38.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/direnv/direnv/archive/refs/tags/v2.38.2.tar.gz"
+},
+"head": {
+"url": "https://github.com/direnv/direnv.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "docbook-xsl",
+"full_name": "docbook-xsl",
+"aliases": [],
+"oldnames": [],
+"desc": "XML vocabulary to create presentation-neutral documents",
+"homepage": "https://github.com/docbook/xslt10-stylesheets",
+"versions": {
+"stable": "1.79.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F1.79.2/docbook-xsl-nons-1.79.2.tar.bz2"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "docker",
+"full_name": "docker",
+"aliases": [],
+"oldnames": [],
+"desc": "Pack, ship and run any application as a lightweight container",
+"homepage": "https://www.docker.com/",
+"versions": {
+"stable": "29.10.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/docker/cli.git"
+},
+"head": {
+"url": "https://github.com/docker/cli.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "dotnet",
+"full_name": "dotnet",
+"aliases": [
+"dotnet@11"
+],
+"oldnames": [],
+"desc": ".NET Core",
+"homepage": "https://dotnet.microsoft.com/",
+"versions": {
+"stable": "11.0.101"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/dotnet/dotnet/releases/download/v11.0.101/release.json"
+},
+"head": {
+"url": "https://github.com/dotnet/dotnet.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "dtc",
+"full_name": "dtc",
+"aliases": [],
+"oldnames": [],
+"desc": "Device tree compiler",
+"homepage": "https://git.kernel.org/pub/scm/utils/dtc/dtc.git",
+"versions": {
+"stable": "1.8.1"
+},
+"urls": {
+"stable": {
+"url": "https://mirrors.edge.kernel.org/pub/software/utils/dtc/dtc-1.8.1.tar.xz"
+},
+"head": {
+"url": "https://git.kernel.org/pub/scm/utils/dtc/dtc.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "eza",
+"full_name": "eza",
+"aliases": [],
+"oldnames": [],
+"desc": "Modern, maintained replacement for ls",
+"homepage": "https://eza.rocks",
+"versions": {
+"stable": "0.23.5"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/eza-community/eza/archive/refs/tags/v0.23.5.tar.gz"
+},
+"head": {
+"url": "https://github.com/eza-community/eza.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "fastfetch",
+"full_name": "fastfetch",
+"aliases": [],
+"oldnames": [],
+"desc": "Like neofetch, but much faster because written mostly in C",
+"homepage": "https://github.com/fastfetch-cli/fastfetch",
+"versions": {
+"stable": "2.73.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/fastfetch-cli/fastfetch/archive/refs/tags/2.73.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/fastfetch-cli/fastfetch.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "fd",
+"full_name": "fd",
+"aliases": [],
+"oldnames": [],
+"desc": "Simple, fast and user-friendly alternative to find",
+"homepage": "https://github.com/sharkdp/fd",
+"versions": {
+"stable": "10.5.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/sharkdp/fd/archive/refs/tags/v10.5.2.tar.gz"
+},
+"head": {
+"url": "https://github.com/sharkdp/fd.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "ffmpeg",
+"full_name": "ffmpeg",
+"aliases": [
+"ffmpeg@9"
+],
+"oldnames": [],
+"desc": "Play, record, convert, and stream select audio and video codecs",
+"homepage": "https://ffmpeg.org/",
+"versions": {
+"stable": "9.1"
+},
+"urls": {
+"stable": {
+"url": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz"
+},
+"head": {
+"url": "https://github.com/FFmpeg/FFmpeg.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "fizz",
+"full_name": "fizz",
+"aliases": [],
+"oldnames": [],
+"desc": "C++14 implementation of the TLS-1.3 standard",
+"homepage": "https://github.com/facebookincubator/fizz",
+"versions": {
+"stable": "2026.12.14.00"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/facebookincubator/fizz/archive/refs/tags/v2026.12.14.00.tar.gz"
+},
+"head": {
+"url": "https://github.com/facebookincubator/fizz.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "fnm",
+"full_name": "fnm",
+"aliases": [],
+"oldnames": [],
+"desc": "Fast and simple Node.js version manager",
+"homepage": "https://github.com/Schniz/fnm",
+"versions": {
+"stable": "1.39.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/Schniz/fnm/archive/refs/tags/v1.39.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/Schniz/fnm.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "fzf",
+"full_name": "fzf",
+"aliases": [],
+"oldnames": [],
+"desc": "Command-line fuzzy finder written in Go",
+"homepage": "https://junegunn.github.io/fzf/",
+"versions": {
+"stable": "0.77.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/junegunn/fzf/archive/refs/tags/v0.77.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/junegunn/fzf.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "ggml",
+"full_name": "ggml",
+"aliases": [],
+"oldnames": [],
+"desc": "Tensor library for machine learning",
+"homepage": "https://github.com/ggml-org/ggml",
+"versions": {
+"stable": "1.3.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ggml-org/ggml/archive/refs/tags/v1.3.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/ggml-org/ggml.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "gh",
+"full_name": "gh",
+"aliases": [],
+"oldnames": [],
+"desc": "GitHub command-line tool",
+"homepage": "https://cli.github.com/",
+"versions": {
+"stable": "2.108.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/cli/cli/archive/refs/tags/v2.108.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/cli/cli.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "git",
+"full_name": "git",
+"aliases": [],
+"oldnames": [],
+"desc": "Distributed revision control system",
+"homepage": "https://git-scm.com",
+"versions": {
+"stable": "2.98.0"
+},
+"urls": {
+"stable": {
+"url": "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+},
+"head": {
+"url": "https://github.com/git/git.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "git-delta",
+"full_name": "git-delta",
+"aliases": [
+"delta"
+],
+"oldnames": [],
+"desc": "Syntax-highlighting pager for git and diff output",
+"homepage": "https://dandavison.github.io/delta/",
+"versions": {
+"stable": "0.25.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/dandavison/delta/archive/refs/tags/0.25.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/dandavison/delta.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "git-lfs",
+"full_name": "git-lfs",
+"aliases": [],
+"oldnames": [],
+"desc": "Git extension for versioning large files",
+"homepage": "https://git-lfs.com/",
+"versions": {
+"stable": "3.8.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-v3.8.1.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "glab",
+"full_name": "glab",
+"aliases": [],
+"oldnames": [],
+"desc": "Open-source GitLab command-line tool",
+"homepage": "https://gitlab.com/gitlab-org/cli",
+"versions": {
+"stable": "1.141.0"
+},
+"urls": {
+"stable": {
+"url": "https://gitlab.com/gitlab-org/cli.git"
+},
+"head": {
+"url": "https://gitlab.com/gitlab-org/cli.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "gnupg",
+"full_name": "gnupg",
+"aliases": [
+"gnupg@2.5",
+"gpg",
+"gpg2"
+],
+"oldnames": [],
+"desc": "GNU Privacy Guard (OpenPGP)",
+"homepage": "https://gnupg.org/",
+"versions": {
+"stable": "2.5.24"
+},
+"urls": {
+"stable": {
+"url": "https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "go",
+"full_name": "go",
+"aliases": [
+"go@1.27",
+"golang",
+"google-go"
+],
+"oldnames": [],
+"desc": "Open source programming language to build simple/reliable/efficient software",
+"homepage": "https://go.dev/",
+"versions": {
+"stable": "1.27.5"
+},
+"urls": {
+"stable": {
+"url": "https://go.dev/dl/go1.27.5.src.tar.gz"
+},
+"head": {
+"url": "https://go.googlesource.com/go.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "go-task",
+"full_name": "go-task",
+"aliases": [],
+"oldnames": [],
+"desc": "Task is a task runner/build tool that aims to be simpler and easier to use",
+"homepage": "https://taskfile.dev/",
+"versions": {
+"stable": "3.55.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/go-task/task/archive/refs/tags/v3.55.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/go-task/task.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "gobject-introspection",
+"full_name": "gobject-introspection",
+"aliases": [],
+"oldnames": [],
+"desc": "Generate introspection data for GObject libraries",
+"homepage": "https://gi.readthedocs.io/en/latest/",
+"versions": {
+"stable": "1.86.0"
+},
+"urls": {
+"stable": {
+"url": "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "gradle",
+"full_name": "gradle",
+"aliases": [
+"gradle@9"
+],
+"oldnames": [],
+"desc": "Open-source build automation tool based on the Groovy and Kotlin DSL",
+"homepage": "https://www.gradle.org/",
+"versions": {
+"stable": "9.9.4"
+},
+"urls": {
+"stable": {
+"url": "https://services.gradle.org/distributions/gradle-9.9.4-all.zip"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "grpc",
+"full_name": "grpc",
+"aliases": [
+"grpc@1.86"
+],
+"oldnames": [],
+"desc": "Next generation open source RPC library and framework",
+"homepage": "https://grpc.io/",
+"versions": {
+"stable": "1.86.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/grpc/grpc/archive/refs/tags/v1.86.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/grpc/grpc.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "handbrake",
+"full_name": "handbrake",
+"aliases": [],
+"oldnames": [],
+"desc": "Open-source video transcoder available for Linux, Mac, and Windows",
+"homepage": "https://handbrake.fr/",
+"versions": {
+"stable": "1.12.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-source.tar.bz2"
+},
+"head": {
+"url": "https://github.com/HandBrake/HandBrake.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "helm",
+"full_name": "helm",
+"aliases": [
+"helm@4"
+],
+"oldnames": [],
+"desc": "Kubernetes package manager",
+"homepage": "https://helm.sh/",
+"versions": {
+"stable": "4.3.3"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/helm/helm.git"
+},
+"head": {
+"url": "https://github.com/helm/helm.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "hf",
+"full_name": "hf",
+"aliases": [],
+"oldnames": [
+"huggingface-cli"
+],
+"desc": "Client library for huggingface.co hub",
+"homepage": "https://huggingface.co/docs/huggingface_hub/guides/cli",
+"versions": {
+"stable": "2.8.0"
+},
+"urls": {
+"stable": {
+"url": "https://files.pythonhosted.org/packages/6a/8f/690d128b12a6b6fca6d296e503808bbcf39112ca89f374d524dfa186992e/huggingface_hub-2.8.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/huggingface/huggingface_hub.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "htop",
+"full_name": "htop",
+"aliases": [],
+"oldnames": [],
+"desc": "Improved top (interactive process viewer)",
+"homepage": "https://htop.dev/",
+"versions": {
+"stable": "3.5.3"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"
+},
+"head": {
+"url": "https://github.com/htop-dev/htop.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "hugo",
+"full_name": "hugo",
+"aliases": [],
+"oldnames": [],
+"desc": "Configurable static site generator",
+"homepage": "https://gohugo.io/",
+"versions": {
+"stable": "0.173.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/gohugoio/hugo/archive/refs/tags/v0.173.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/gohugoio/hugo.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "icu4c@78",
+"full_name": "icu4c@78",
+"aliases": [],
+"oldnames": [],
+"desc": "C/C++ and Java libraries for Unicode and globalization",
+"homepage": "https://icu.unicode.org/home",
+"versions": {
+"stable": "78.3"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz"
+}
+},
+"deprecated": true,
+"disabled": false
+},
+{
+"name": "imagemagick",
+"full_name": "imagemagick",
+"aliases": [
+"imagemagick@7"
+],
+"oldnames": [],
+"desc": "Tools and libraries to manipulate images in select formats",
+"homepage": "https://imagemagick.org",
+"versions": {
+"stable": "7.1.2-39"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39.tar.xz"
+},
+"head": {
+"url": "https://github.com/ImageMagick/ImageMagick.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "isl",
+"full_name": "isl",
+"aliases": [
+"isl@0.28"
+],
+"oldnames": [],
+"desc": "Integer Set Library for the polyhedral model",
+"homepage": "https://libisl.sourceforge.io/",
+"versions": {
+"stable": "0.28.1"
+},
+"urls": {
+"stable": {
+"url": "https://libisl.sourceforge.io/isl-0.28.1.tar.xz"
+},
+"head": {
+"url": "https://repo.or.cz/isl.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "jq",
+"full_name": "jq",
+"aliases": [],
+"oldnames": [],
+"desc": "Lightweight and flexible command-line JSON processor",
+"homepage": "https://jqlang.github.io/jq/",
+"versions": {
+"stable": "1.8.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz"
+},
+"head": {
+"url": "https://github.com/jqlang/jq.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "just",
+"full_name": "just",
+"aliases": [],
+"oldnames": [],
+"desc": "Handy way to save and run project-specific commands",
+"homepage": "https://just.systems",
+"versions": {
+"stable": "1.60.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/casey/just/archive/refs/tags/1.60.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/casey/just.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "k9s",
+"full_name": "k9s",
+"aliases": [],
+"oldnames": [],
+"desc": "Kubernetes CLI To Manage Your Clusters In Style!",
+"homepage": "https://k9scli.io/",
+"versions": {
+"stable": "0.60.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/derailed/k9s.git"
+},
+"head": {
+"url": "https://github.com/derailed/k9s.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "kubernetes-cli",
+"full_name": "kubernetes-cli",
+"aliases": [
+"kubectl",
+"kubernetes-cli@1.38"
+],
+"oldnames": [],
+"desc": "Kubernetes command-line interface",
+"homepage": "https://kubernetes.io/docs/reference/kubectl/",
+"versions": {
+"stable": "1.38.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/kubernetes/kubernetes.git"
+},
+"head": {
+"url": "https://github.com/kubernetes/kubernetes.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "lazygit",
+"full_name": "lazygit",
+"aliases": [],
+"oldnames": [],
+"desc": "Simple terminal UI for git commands",
+"homepage": "https://github.com/jesseduffield/lazygit/",
+"versions": {
+"stable": "0.68.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/jesseduffield/lazygit/archive/refs/tags/v0.68.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/jesseduffield/lazygit.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libass",
+"full_name": "libass",
+"aliases": [],
+"oldnames": [],
+"desc": "Subtitle renderer for the ASS/SSA subtitle format",
+"homepage": "https://github.com/libass/libass",
+"versions": {
+"stable": "0.17.5"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
+},
+"head": {
+"url": "https://github.com/libass/libass.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libepoxy",
+"full_name": "libepoxy",
+"aliases": [],
+"oldnames": [],
+"desc": "Library for handling OpenGL function pointer management",
+"homepage": "https://github.com/anholt/libepoxy",
+"versions": {
+"stable": "1.5.10"
+},
+"urls": {
+"stable": {
+"url": "https://download.gnome.org/sources/libepoxy/1.5/libepoxy-1.5.10.tar.xz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libevent",
+"full_name": "libevent",
+"aliases": [],
+"oldnames": [],
+"desc": "Asynchronous event library",
+"homepage": "https://libevent.org/",
+"versions": {
+"stable": "2.1.13"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libfido2",
+"full_name": "libfido2",
+"aliases": [],
+"oldnames": [],
+"desc": "Provides library functionality for FIDO U2F & FIDO 2.0, including USB",
+"homepage": "https://developers.yubico.com/libfido2/",
+"versions": {
+"stable": "1.17.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libheif",
+"full_name": "libheif",
+"aliases": [],
+"oldnames": [],
+"desc": "ISO/IEC 23008-12:2017 HEIF file format decoder and encoder",
+"homepage": "https://www.libde265.org/",
+"versions": {
+"stable": "1.23.7"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libvorbis",
+"full_name": "libvorbis",
+"aliases": [],
+"oldnames": [],
+"desc": "Vorbis general audio compression codec",
+"homepage": "https://xiph.org/vorbis/",
+"versions": {
+"stable": "1.3.7"
+},
+"urls": {
+"stable": {
+"url": "https://ftp.osuosl.org/pub/xiph/releases/vorbis/libvorbis-1.3.7.tar.xz"
+},
+"head": {
+"url": "https://gitlab.xiph.org/xiph/vorbis.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "libxslt",
+"full_name": "libxslt",
+"aliases": [],
+"oldnames": [],
+"desc": "C XSLT library for GNOME",
+"homepage": "http://xmlsoft.org/XSLT/",
+"versions": {
+"stable": "1.1.45"
+},
+"urls": {
+"stable": {
+"url": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+},
+"head": {
+"url": "https://gitlab.gnome.org/GNOME/libxslt.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "lld",
+"full_name": "lld",
+"aliases": [
+"lld@23"
+],
+"oldnames": [],
+"desc": "LLVM Project Linker",
+"homepage": "https://lld.llvm.org/",
+"versions": {
+"stable": "23.1.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+},
+"head": {
+"url": "https://github.com/llvm/llvm-project.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "lldb",
+"full_name": "lldb",
+"aliases": [],
+"oldnames": [],
+"desc": "Next generation, high-performance debugger",
+"homepage": "https://lldb.llvm.org/",
+"versions": {
+"stable": "23.1.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+},
+"head": {
+"url": "https://github.com/llvm/llvm-project.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "llvm",
+"full_name": "llvm",
+"aliases": [
+"llvm@23"
+],
+"oldnames": [],
+"desc": "Next-gen compiler infrastructure",
+"homepage": "https://llvm.org/",
+"versions": {
+"stable": "23.1.8"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.8/llvm-project-23.1.8.src.tar.xz"
+},
+"head": {
+"url": "https://github.com/llvm/llvm-project.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "luv",
+"full_name": "luv",
+"aliases": [],
+"oldnames": [],
+"desc": "Bare libuv bindings for lua",
+"homepage": "https://github.com/luvit/luv",
+"versions": {
+"stable": "1.53.0-1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/luvit/luv/archive/refs/tags/1.53.0-1.tar.gz"
+},
+"head": {
+"url": "https://github.com/luvit/luv.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "m4",
+"full_name": "m4",
+"aliases": [],
+"oldnames": [],
+"desc": "Macro processing language",
+"homepage": "https://www.gnu.org/software/m4/",
+"versions": {
+"stable": "1.4.21"
+},
+"urls": {
+"stable": {
+"url": "https://ftpmirror.gnu.org/m4/m4-1.4.21.tar.xz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "make",
+"full_name": "make",
+"aliases": [],
+"oldnames": [],
+"desc": "Utility for directing compilation",
+"homepage": "https://www.gnu.org/software/make/",
+"versions": {
+"stable": "4.4.1"
+},
+"urls": {
+"stable": {
+"url": "https://ftpmirror.gnu.org/make/make-4.4.1.tar.lz"
+},
+"head": {
+"url": "https://git.savannah.gnu.org/git/make.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "mas",
+"full_name": "mas",
+"aliases": [],
+"oldnames": [],
+"desc": "Mac App Store command-line interface",
+"homepage": "https://github.com/mas-cli/mas",
+"versions": {
+"stable": "7.0.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/mas-cli/mas.git"
+},
+"head": {
+"url": "https://github.com/mas-cli/mas.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "md4c",
+"full_name": "md4c",
+"aliases": [],
+"oldnames": [],
+"desc": "C Markdown parser. Fast. SAX-like interface",
+"homepage": "https://github.com/mity/md4c",
+"versions": {
+"stable": "0.6.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/mity/md4c/archive/refs/tags/v0.6.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/mity/md4c.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "mise",
+"full_name": "mise",
+"aliases": [],
+"oldnames": [
+"rtx"
+],
+"desc": "Polyglot runtime manager (asdf rust clone)",
+"homepage": "https://mise.jdx.dev/",
+"versions": {
+"stable": "2026.12.17"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/jdx/mise/archive/refs/tags/v2026.12.17.tar.gz"
+},
+"head": {
+"url": "https://github.com/jdx/mise.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "montage",
+"full_name": "montage",
+"aliases": [],
+"oldnames": [],
+"desc": "Toolkit for assembling FITS images into custom mosaics",
+"homepage": "http://montage.ipac.caltech.edu",
+"versions": {
+"stable": "6.0"
+},
+"urls": {
+"stable": {
+"url": "https://distfiles.macports.org/montage/Montage_v6.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/Caltech-IPAC/Montage.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "neovim",
+"full_name": "neovim",
+"aliases": [
+"nvim"
+],
+"oldnames": [],
+"desc": "Ambitious Vim-fork focused on extensibility and agility",
+"homepage": "https://neovim.io/",
+"versions": {
+"stable": "0.13.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/neovim/neovim/archive/refs/tags/v0.13.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/neovim/neovim.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "ninja",
+"full_name": "ninja",
+"aliases": [],
+"oldnames": [],
+"desc": "Small build system for use with gyp or CMake",
+"homepage": "https://ninja-build.org/",
+"versions": {
+"stable": "1.13.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ninja-build/ninja/archive/refs/tags/v1.13.2.tar.gz"
+},
+"head": {
+"url": "https://github.com/ninja-build/ninja.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "nmap",
+"full_name": "nmap",
+"aliases": [],
+"oldnames": [],
+"desc": "Port scanning utility for large networks",
+"homepage": "https://nmap.org/",
+"versions": {
+"stable": "7.993"
+},
+"urls": {
+"stable": {
+"url": "https://nmap.org/dist/nmap-7.993.tar.bz2"
+},
+"head": {
+"url": "https://svn.nmap.org/nmap/"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "node",
+"full_name": "node",
+"aliases": [
+"node.js",
+"node@26",
+"nodejs",
+"npm"
+],
+"oldnames": [],
+"desc": "Open-source, cross-platform JavaScript runtime environment",
+"homepage": "https://nodejs.org/",
+"versions": {
+"stable": "26.15.1"
+},
+"urls": {
+"stable": {
+"url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.xz"
+},
+"head": {
+"url": "https://github.com/nodejs/node.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "nvm",
+"full_name": "nvm",
+"aliases": [],
+"oldnames": [],
+"desc": "Manage multiple Node.js versions",
+"homepage": "https://github.com/nvm-sh/nvm",
+"versions": {
+"stable": "0.42.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/nvm-sh/nvm/archive/refs/tags/v0.42.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/nvm-sh/nvm.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "ollama",
+"full_name": "ollama",
+"aliases": [],
+"oldnames": [],
+"desc": "Create, run, and share large language models (LLMs)",
+"homepage": "https://ollama.com/",
+"versions": {
+"stable": "0.40.26"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ollama/ollama.git"
+},
+"head": {
+"url": "https://github.com/ollama/ollama.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "openjdk",
+"full_name": "openjdk",
+"aliases": [
+"java",
+"openjdk@27"
+],
+"oldnames": [],
+"desc": "Development kit for the Java programming language",
+"homepage": "https://openjdk.org/",
+"versions": {
+"stable": "27.0.1.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/openjdk/jdk27u/archive/refs/tags/jdk-27.0.1.1-ga.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "openssh",
+"full_name": "openssh",
+"aliases": [],
+"oldnames": [],
+"desc": "OpenBSD freely-licensed SSH connectivity tools",
+"homepage": "https://www.openssh.com/",
+"versions": {
+"stable": "10.6p2"
+},
+"urls": {
+"stable": {
+"url": "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz"
+},
+"head": {
+"url": "https://github.com/openssh/openssh-portable.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "opentofu",
+"full_name": "opentofu",
+"aliases": [],
+"oldnames": [],
+"desc": "Drop-in replacement for Terraform. Infrastructure as Code Tool",
+"homepage": "https://opentofu.org/",
+"versions": {
+"stable": "1.13.13"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/opentofu/opentofu/archive/refs/tags/v1.13.13.tar.gz"
+},
+"head": {
+"url": "https://github.com/opentofu/opentofu.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "p11-kit",
+"full_name": "p11-kit",
+"aliases": [],
+"oldnames": [],
+"desc": "Library to load and enumerate PKCS#11 modules",
+"homepage": "https://p11-glue.github.io/p11-glue/p11-kit.html",
+"versions": {
+"stable": "0.26.6"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/p11-glue/p11-kit/releases/download/0.26.6/p11-kit-0.26.6.tar.xz"
+},
+"head": {
+"url": "https://github.com/p11-glue/p11-kit.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "p7zip",
+"full_name": "p7zip",
+"aliases": [],
+"oldnames": [],
+"desc": "7-Zip (high compression file archiver) implementation",
+"homepage": "https://github.com/p7zip-project/p7zip",
+"versions": {
+"stable": "17.06"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/p7zip-project/p7zip/archive/refs/tags/v17.06.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "pandoc",
+"full_name": "pandoc",
+"aliases": [],
+"oldnames": [],
+"desc": "Swiss-army knife of markup format conversion",
+"homepage": "https://pandoc.org/",
+"versions": {
+"stable": "3.15"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/jgm/pandoc/archive/refs/tags/3.15.tar.gz"
+},
+"head": {
+"url": "https://github.com/jgm/pandoc.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "pnpm",
+"full_name": "pnpm",
+"aliases": [
+"pnpm@12"
+],
+"oldnames": [],
+"desc": "Fast, disk space efficient package manager",
+"homepage": "https://pnpm.io/",
+"versions": {
+"stable": "12.31.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/pnpm/pnpm/archive/refs/tags/v12.31.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/pnpm/pnpm.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "podman",
+"full_name": "podman",
+"aliases": [],
+"oldnames": [],
+"desc": "Tool for managing OCI containers and pods",
+"homepage": "https://podman.io/",
+"versions": {
+"stable": "6.2.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/podman-container-tools/podman/archive/refs/tags/v6.2.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/podman-container-tools/podman.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "powershell",
+"full_name": "powershell",
+"aliases": [],
+"oldnames": [],
+"desc": "Command-line shell and scripting language",
+"homepage": "https://github.com/PowerShell/PowerShell",
+"versions": {
+"stable": "7.7.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/PowerShell/PowerShell.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "proj",
+"full_name": "proj",
+"aliases": [
+"proj@9"
+],
+"oldnames": [],
+"desc": "Cartographic Projections Library",
+"homepage": "https://proj.org/",
+"versions": {
+"stable": "9.9.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/OSGeo/proj.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "putty",
+"full_name": "putty",
+"aliases": [],
+"oldnames": [],
+"desc": "Implementation of Telnet and SSH",
+"homepage": "https://putty.software/",
+"versions": {
+"stable": "0.85"
+},
+"urls": {
+"stable": {
+"url": "https://the.earth.li/~sgtatham/putty/0.85/putty-0.85.tar.gz"
+},
+"head": {
+"url": "https://git.tartarus.org/simon/putty.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "pyenv",
+"full_name": "pyenv",
+"aliases": [],
+"oldnames": [],
+"desc": "Python version management",
+"homepage": "https://github.com/pyenv/pyenv",
+"versions": {
+"stable": "2.9.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/pyenv/pyenv/archive/refs/tags/v2.9.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/pyenv/pyenv.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.10",
+"full_name": "python@3.10",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.10.22"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.10.22/Python-3.10.22.tgz"
+}
+},
+"deprecated": true,
+"disabled": false
+},
+{
+"name": "python@3.11",
+"full_name": "python@3.11",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.11.18"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.11.18/Python-3.11.18.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.12",
+"full_name": "python@3.12",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.12.16"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.12.16/Python-3.12.16.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.13",
+"full_name": "python@3.13",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.13.18"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.13.18/Python-3.13.18.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.14",
+"full_name": "python@3.14",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.14.11"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.15",
+"full_name": "python@3.15",
+"aliases": [
+"python",
+"python3",
+"python@3"
+],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.15.3"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tgz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "python@3.9",
+"full_name": "python@3.9",
+"aliases": [],
+"oldnames": [],
+"desc": "Interpreted, interactive, object-oriented programming language",
+"homepage": "https://www.python.org/",
+"versions": {
+"stable": "3.9.25"
+},
+"urls": {
+"stable": {
+"url": "https://www.python.org/ftp/python/3.9.25/Python-3.9.25.tar.xz"
+}
+},
+"deprecated": true,
+"disabled": true
+},
+{
+"name": "qtdeclarative",
+"full_name": "qtdeclarative",
+"aliases": [],
+"oldnames": [],
+"desc": "QML, Qt Quick and several related modules",
+"homepage": "https://www.qt.io/",
+"versions": {
+"stable": "6.12.1"
+},
+"urls": {
+"stable": {
+"url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz"
+},
+"head": {
+"url": "https://code.qt.io/qt/qtdeclarative.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "railway",
+"full_name": "railway",
+"aliases": [],
+"oldnames": [],
+"desc": "Develop and deploy code with zero configuration",
+"homepage": "https://railway.com/",
+"versions": {
+"stable": "5.91.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/railwayapp/cli/archive/refs/tags/v5.91.2.tar.gz"
+},
+"head": {
+"url": "https://github.com/railwayapp/cli.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "rclone",
+"full_name": "rclone",
+"aliases": [],
+"oldnames": [],
+"desc": "Rsync for cloud storage",
+"homepage": "https://rclone.org/",
+"versions": {
+"stable": "1.76.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/rclone/rclone/archive/refs/tags/v1.76.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/rclone/rclone.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "restic",
+"full_name": "restic",
+"aliases": [],
+"oldnames": [],
+"desc": "Fast, efficient and secure backup program",
+"homepage": "https://restic.net/",
+"versions": {
+"stable": "0.20.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/restic/restic/archive/refs/tags/v0.20.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/restic/restic.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "ripgrep",
+"full_name": "ripgrep",
+"aliases": [
+"rg"
+],
+"oldnames": [],
+"desc": "Search tool like grep and The Silver Searcher",
+"homepage": "https://github.com/BurntSushi/ripgrep",
+"versions": {
+"stable": "16.0.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/BurntSushi/ripgrep.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "rust",
+"full_name": "rust",
+"aliases": [],
+"oldnames": [
+"rustfmt"
+],
+"desc": "Safe, concurrent, practical language",
+"homepage": "https://www.rust-lang.org/",
+"versions": {
+"stable": "1.100.1"
+},
+"urls": {
+"stable": {
+"url": "https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.gz"
+},
+"head": {
+"url": "https://github.com/rust-lang/rust.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "rust-analyzer",
+"full_name": "rust-analyzer",
+"aliases": [],
+"oldnames": [],
+"desc": "Experimental Rust compiler front-end for IDEs",
+"homepage": "https://rust-analyzer.github.io/",
+"versions": {
+"stable": "2026-12-21"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/rust-lang/rust-analyzer.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "rustup",
+"full_name": "rustup",
+"aliases": [],
+"oldnames": [
+"rustup-init"
+],
+"desc": "Rust toolchain installer",
+"homepage": "https://rust-lang.github.io/rustup/",
+"versions": {
+"stable": "1.29.4"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/rust-lang/rustup/archive/refs/tags/1.29.4.tar.gz"
+},
+"head": {
+"url": "https://github.com/rust-lang/rustup.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "sevenzip",
+"full_name": "sevenzip",
+"aliases": [
+"7-zip",
+"7zip"
+],
+"oldnames": [],
+"desc": "7-Zip is a file archiver with a high compression ratio",
+"homepage": "https://7-zip.org",
+"versions": {
+"stable": "26.06"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ip7z/7zip/archive/refs/tags/26.06.tar.gz"
+},
+"head": {
+"url": "https://github.com/ip7z/7zip.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "shfmt",
+"full_name": "shfmt",
+"aliases": [],
+"oldnames": [],
+"desc": "Autoformat shell script source code",
+"homepage": "https://github.com/mvdan/sh",
+"versions": {
+"stable": "3.15.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/mvdan/sh/archive/refs/tags/v3.15.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/mvdan/sh.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "sops",
+"full_name": "sops",
+"aliases": [],
+"oldnames": [],
+"desc": "Editor of encrypted files",
+"homepage": "https://getsops.io/",
+"versions": {
+"stable": "3.13.3"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/getsops/sops/archive/refs/tags/v3.13.3.tar.gz"
+},
+"head": {
+"url": "https://github.com/getsops/sops.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "spirv-headers",
+"full_name": "spirv-headers",
+"aliases": [],
+"oldnames": [],
+"desc": "Headers for SPIR-V",
+"homepage": "https://github.com/KhronosGroup/SPIRV-Headers",
+"versions": {
+"stable": "1.4.370.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/KhronosGroup/SPIRV-Headers.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "spirv-llvm-translator",
+"full_name": "spirv-llvm-translator",
+"aliases": [],
+"oldnames": [],
+"desc": "Tool and a library for bi-directional translation between SPIR-V and LLVM IR",
+"homepage": "https://github.com/KhronosGroup/SPIRV-LLVM-Translator",
+"versions": {
+"stable": "23.1.4"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/KhronosGroup/SPIRV-LLVM-Translator/archive/refs/tags/v23.1.4.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "starship",
+"full_name": "starship",
+"aliases": [],
+"oldnames": [],
+"desc": "Cross-shell prompt for astronauts",
+"homepage": "https://starship.rs/",
+"versions": {
+"stable": "1.28.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/starship/starship/archive/refs/tags/v1.28.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/starship/starship.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "swiftlint",
+"full_name": "swiftlint",
+"aliases": [],
+"oldnames": [],
+"desc": "Tool to enforce Swift style and conventions",
+"homepage": "https://github.com/realm/SwiftLint",
+"versions": {
+"stable": "0.65.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/realm/SwiftLint.git"
+},
+"head": {
+"url": "https://github.com/realm/SwiftLint.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "tailscale",
+"full_name": "tailscale",
+"aliases": [],
+"oldnames": [],
+"desc": "Easiest, most secure way to use WireGuard and 2FA",
+"homepage": "https://tailscale.com",
+"versions": {
+"stable": "1.106.7"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/tailscale/tailscale.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "task",
+"full_name": "task",
+"aliases": [
+"task@3"
+],
+"oldnames": [],
+"desc": "Feature-rich console based todo list manager",
+"homepage": "https://taskwarrior.org/",
+"versions": {
+"stable": "3.6.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v3.6.0/task-3.6.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/GothenburgBitFactory/taskwarrior.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "tbb",
+"full_name": "tbb",
+"aliases": [
+"onetbb"
+],
+"oldnames": [],
+"desc": "Rich and complete approach to parallelism in C++",
+"homepage": "https://uxlfoundation.github.io/oneTBB/",
+"versions": {
+"stable": "2023.3.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.3.0.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "tlrc",
+"full_name": "tlrc",
+"aliases": [],
+"oldnames": [],
+"desc": "Official tldr client written in Rust",
+"homepage": "https://tldr.sh/tlrc/",
+"versions": {
+"stable": "1.13.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/tldr-pages/tlrc/archive/refs/tags/v1.13.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/tldr-pages/tlrc.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "tmux",
+"full_name": "tmux",
+"aliases": [],
+"oldnames": [],
+"desc": "Terminal multiplexer",
+"homepage": "https://tmux.github.io/",
+"versions": {
+"stable": "3.8a"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz"
+},
+"head": {
+"url": "https://github.com/tmux/tmux.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "tree",
+"full_name": "tree",
+"aliases": [],
+"oldnames": [],
+"desc": "Display directories as trees (with optional color/HTML output)",
+"homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
+"versions": {
+"stable": "2.3.2"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/Old-Man-Programmer/tree/archive/refs/tags/2.3.2.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "util-linux",
+"full_name": "util-linux",
+"aliases": [],
+"oldnames": [],
+"desc": "Collection of Linux utilities",
+"homepage": "https://github.com/util-linux/util-linux",
+"versions": {
+"stable": "2.42.4"
+},
+"urls": {
+"stable": {
+"url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "uv",
+"full_name": "uv",
+"aliases": [],
+"oldnames": [],
+"desc": "Extremely fast Python package installer and resolver, written in Rust",
+"homepage": "https://docs.astral.sh/uv/",
+"versions": {
+"stable": "0.14.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/astral-sh/uv/archive/refs/tags/0.14.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/astral-sh/uv.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "uvw",
+"full_name": "uvw",
+"aliases": [],
+"oldnames": [],
+"desc": "Header-only, event based, tiny and easy to use libuv wrapper in modern C++",
+"homepage": "https://github.com/skypjack/uvw",
+"versions": {
+"stable": "3.4.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/skypjack/uvw/archive/refs/tags/v3.4.0_libuv_v1.48.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "vim",
+"full_name": "vim",
+"aliases": [],
+"oldnames": [],
+"desc": "Vi 'workalike' with many additional features",
+"homepage": "https://www.vim.org/",
+"versions": {
+"stable": "9.2.1590"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/vim/vim/archive/refs/tags/v9.2.1590.tar.gz"
+},
+"head": {
+"url": "https://github.com/vim/vim.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "virtualenv",
+"full_name": "virtualenv",
+"aliases": [],
+"oldnames": [],
+"desc": "Tool for creating isolated virtual python environments",
+"homepage": "https://virtualenv.pypa.io/",
+"versions": {
+"stable": "21.19.0"
+},
+"urls": {
+"stable": {
+"url": "https://files.pythonhosted.org/packages/d8/fe/7ffc0db3b7c8b7e0dcfbfd5e4299022eaf6d49dcb826fd7fb3e614bce2ba/virtualenv-21.19.0.tar.gz"
+},
+"head": {
+"url": "https://github.com/pypa/virtualenv.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "watch",
+"full_name": "watch",
+"aliases": [],
+"oldnames": [],
+"desc": "Executes a program periodically, showing output fullscreen",
+"homepage": "https://gitlab.com/procps-ng/procps",
+"versions": {
+"stable": "4.0.8"
+},
+"urls": {
+"stable": {
+"url": "https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.8.tar.xz"
+},
+"head": {
+"url": "https://gitlab.com/procps-ng/procps.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "wget",
+"full_name": "wget",
+"aliases": [],
+"oldnames": [],
+"desc": "Internet file retriever",
+"homepage": "https://www.gnu.org/software/wget/",
+"versions": {
+"stable": "1.25.0"
+},
+"urls": {
+"stable": {
+"url": "https://ftpmirror.gnu.org/wget/wget-1.25.0.tar.gz"
+},
+"head": {
+"url": "https://git.savannah.gnu.org/git/wget.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "wireshark",
+"full_name": "wireshark",
+"aliases": [],
+"oldnames": [],
+"desc": "Network analyzer and capture tool - without graphical user interface",
+"homepage": "https://www.wireshark.org",
+"versions": {
+"stable": "5.0.1"
+},
+"urls": {
+"stable": {
+"url": "https://www.wireshark.org/download/src/all-versions/wireshark-5.0.1.tar.xz"
+},
+"head": {
+"url": "https://gitlab.com/wireshark/wireshark.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "yarn",
+"full_name": "yarn",
+"aliases": [],
+"oldnames": [],
+"desc": "JavaScript package manager",
+"homepage": "https://yarnpkg.com/",
+"versions": {
+"stable": "1.22.22"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/yarnpkg/yarn/releases/download/v1.22.22/yarn-v1.22.22.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "yq",
+"full_name": "yq",
+"aliases": [],
+"oldnames": [],
+"desc": "Process YAML, JSON, XML, CSV and properties documents from the CLI",
+"homepage": "https://github.com/mikefarah/yq",
+"versions": {
+"stable": "4.55.1"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/mikefarah/yq/archive/refs/tags/v4.55.1.tar.gz"
+},
+"head": {
+"url": "https://github.com/mikefarah/yq.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "yt-dlp",
+"full_name": "yt-dlp",
+"aliases": [],
+"oldnames": [],
+"desc": "Feature-rich command-line audio/video downloader",
+"homepage": "https://github.com/yt-dlp/yt-dlp",
+"versions": {
+"stable": "2026.12.12"
+},
+"urls": {
+"stable": {
+"url": "https://files.pythonhosted.org/packages/70/4b/123639aafe53ea7809ab37f48ffbaaa455335aa519f48d1bc255119a684b/yt_dlp-2026.12.12.tar.gz"
+},
+"head": {
+"url": "https://github.com/yt-dlp/yt-dlp.git"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "zig",
+"full_name": "zig",
+"aliases": [
+"zig@0.17"
+],
+"oldnames": [],
+"desc": "Programming language designed for robustness, optimality, and clarity",
+"homepage": "https://ziglang.org/",
+"versions": {
+"stable": "0.17.1"
+},
+"urls": {
+"stable": {
+"url": "https://ziglang.org/download/0.17.1/zig-0.17.1.tar.xz"
+}
+},
+"deprecated": false,
+"disabled": false
+},
+{
+"name": "zoxide",
+"full_name": "zoxide",
+"aliases": [],
+"oldnames": [],
+"desc": "Shell extension to navigate your filesystem faster",
+"homepage": "https://github.com/ajeetdsouza/zoxide",
+"versions": {
+"stable": "0.11.0"
+},
+"urls": {
+"stable": {
+"url": "https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.11.0.tar.gz"
+}
+},
+"deprecated": false,
+"disabled": false
+}
+]

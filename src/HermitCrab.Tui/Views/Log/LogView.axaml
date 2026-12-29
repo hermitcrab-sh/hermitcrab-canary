@@ -1,0 +1,43 @@
+<!-- The Log (L): one framed pane over the whole body, the lines in a focusable scroll viewer (HcPaneScroller,
+     Consolonia's ScrollViewer: ↑↓ and j/k a line, PgUp/PgDn a page, the mouse wheel). It follows new output while
+     it's at the end, and stays put once scrolled back (LogView.axaml.cs). The lines are realized only as they
+     come into view, so 5000 of them cost what a screenful does. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vl="clr-namespace:HermitCrab.Tui.Views.Log"
+             x:Class="HermitCrab.Tui.Views.Log.LogView"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Name="Frame" Margin="0,1,0,0" IsActive="True"
+           Title="{Binding Status.Log.Lines.Count, Converter={x:Static vl:LogLines.Title}}">
+    <hc:Pane.Caption>
+      <TextBlock Classes="muted" Text="j/k scroll · G end · esc back" />
+    </hc:Pane.Caption>
+    <Panel>
+      <TextBlock Margin="1,0" Classes="dim" Text="Nothing yet. Fixes and dry runs print here."
+                 IsVisible="{Binding Status.Log.Lines.Count, Converter={x:Static hs:ValueConverters.IsZero}}" />
+      <ScrollViewer Name="Scroller" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+        <ItemsControl Name="Lines" Margin="1,0" ItemsSource="{Binding Status.Log.Lines}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <!-- Diff lines as the diff pane draws them, added and removed ones shaded the full width; rules dim,
+                 errors and warnings in the drifted colour, the rest neutral-300 (LogLines). -->
+            <DataTemplate x:DataType="x:String">
+              <Border Background="{Binding Converter={x:Static vl:LogLines.Background}}">
+                <TextBlock Text="{Binding Converter={x:Static vl:LogLines.Text}}"
+                           Foreground="{Binding Converter={x:Static vl:LogLines.Foreground}}"
+                           TextTrimming="{Binding Converter={x:Static vl:LogLines.Trimming}}" />
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Panel>
+  </hc:Pane>
+</UserControl>

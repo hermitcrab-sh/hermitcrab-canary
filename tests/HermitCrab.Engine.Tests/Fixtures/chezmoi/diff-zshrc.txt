@@ -1,0 +1,8 @@
+diff --git a/.zshrc b/.zshrc
+index 9e0db0f05e3f9b4c7367437b1c6769f80a9a8b7a..e40b8aedd47955c4180ebc5b7083fdf7c4a7f208 100644
+--- a/.zshrc
++++ b/.zshrc
+@@ -1 +1,2 @@
+-export EDITOR=nano
++export EDITOR=vim
++export PAGER=less

@@ -1,0 +1,325 @@
+<!-- HermitCrab's shared look for the XAML views: the Pane control theme, Consolonia's controls restyled to the
+     design (ListBox, TreeView, TabStrip, the pane ScrollViewer, TextBox), and the text, row and status-bar classes
+     every screen uses. Colours only through Hc.* tokens (Themes/hermitcrab-nocturne.json); a colour that depends
+     on data comes from a converter in Converters.cs, which looks up a token the same way. -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+        xmlns:console="https://github.com/consolonia"
+        xmlns:conv="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+        x:Class="HermitCrab.Tui.Styles.HermitCrabStyles">
+
+  <Styles.Resources>
+    <!-- The pane: a one-cell border, the title laid over its top edge (with the ground behind it, so the line
+         doesn't show through), and the caption at the top edge's right. -->
+    <ControlTheme x:Key="{x:Type hc:Pane}" TargetType="hc:Pane">
+      <Setter Property="Background" Value="{DynamicResource Hc.Bg}" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel>
+            <Border Name="PART_Frame" BorderThickness="1" BorderBrush="{DynamicResource Hc.Neutral800}"
+                    Background="{TemplateBinding Background}">
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" Padding="{TemplateBinding Padding}" />
+            </Border>
+            <!-- The caption keeps a cell of the edge before it; the title takes what's left and is cut, not
+                 ellipsed, when it doesn't fit, keeping its padding. -->
+            <DockPanel Margin="2,0" VerticalAlignment="Top">
+              <ContentPresenter Name="PART_Caption" DockPanel.Dock="Right" Margin="1,0,0,0" Padding="1,0"
+                                Content="{TemplateBinding Caption}" Background="{TemplateBinding Background}"
+                                IsVisible="{TemplateBinding Caption, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <Border HorizontalAlignment="Left" Padding="1,0" Background="{TemplateBinding Background}"
+                      IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <ContentPresenter Name="PART_HeaderPresenter" ClipToBounds="True" Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  Foreground="{DynamicResource Hc.Neutral400}" />
+              </Border>
+            </DockPanel>
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:active /template/ Border#PART_Frame">
+        <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent}" />
+      </Style>
+      <Style Selector="^:active /template/ ContentPresenter#PART_HeaderPresenter">
+        <Setter Property="Foreground" Value="{DynamicResource Hc.Accent300}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- ══ Consolonia's controls, restyled ════════════════════════════════════════════════════════════════════
+         Keyed by type, so every ListBox, TreeView and TabStrip in the app takes them. Consolonia's own themes draw
+         a border round each list and a caret on the focused row; here the pane is the frame, and the selection is
+         the design's accent-900 band. "Transparent" backgrounds aren't a colour: they make a row's blank cells
+         take clicks, since Modern doesn't define the ThemeTransparentBrush its templates use
+         (docs/consolonia-findings.md, finding 9). -->
+
+    <!-- A list: just its items in a scroll viewer, with a scroll bar only when they don't fit. -->
+    <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ScrollViewer Name="PART_ScrollViewer" Classes="list" Background="{TemplateBinding Background}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                            Margin="{TemplateBinding Padding}" />
+          </ScrollViewer>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <!-- A row: a cell of padding each side, the accent-900 band when selected (whether or not the list has focus:
+         the pane's border says that). Text inside takes its selected colours from the styles below. -->
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="1,0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected">
+        <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TreeView}" TargetType="TreeView">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ScrollViewer Name="PART_ScrollViewer" Classes="list" Background="{TemplateBinding Background}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"
+                            Margin="{TemplateBinding Padding}" />
+          </ScrollViewer>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <conv:MarginMultiplierConverter x:Key="HcTreeIndent" Indent="2" Left="True" />
+
+    <!-- The fold toggle: ▾ open, ▸ closed, in neutral-600; a leaf keeps the two cells blank so names line up. -->
+    <ControlTheme x:Key="HcTreeChevron" TargetType="ToggleButton">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <TextBlock Text="▸ " Foreground="{TemplateBinding Foreground}" />
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked">
+        <Setter Property="Template">
+          <ControlTemplate>
+            <TextBlock Text="▾ " Foreground="{TemplateBinding Foreground}" />
+          </ControlTemplate>
+        </Setter>
+      </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TreeViewItem}" TargetType="TreeViewItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel>
+            <Border Name="PART_LayoutRoot" Background="{TemplateBinding Background}" Padding="1,0" Focusable="True"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+              <Grid Name="PART_Header" ColumnDefinitions="2,*"
+                    Margin="{TemplateBinding Level, Mode=OneWay, Converter={StaticResource HcTreeIndent}}">
+                <ToggleButton Name="PART_ExpandCollapseChevron" Theme="{StaticResource HcTreeChevron}" Focusable="False"
+                              IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
+                <ContentPresenter Name="PART_HeaderPresenter" Grid.Column="1" Focusable="False"
+                                  Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  HorizontalContentAlignment="Stretch" />
+              </Grid>
+            </Border>
+            <ItemsPresenter Name="PART_ItemsPresenter" IsVisible="{TemplateBinding IsExpanded}"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- Tabs (Consolonia has a theme for TabControl's TabItem, none for TabStrip: docs/consolonia-findings.md, 7).
+         Words in a row; the selected one accent-200. A tab never takes keyboard focus: Tab moves between panes. -->
+    <ControlTheme x:Key="{x:Type TabStrip}" TargetType="TabStrip">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="ItemsPanel">
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+      </Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TabStripItem}" TargetType="TabStripItem">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}"
+                            Foreground="{TemplateBinding Foreground}" Padding="{TemplateBinding Padding}"
+                            Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected">
+        <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+      </Style>
+      <Style Selector="^:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral700}" />
+      </Style>
+    </ControlTheme>
+
+    <!-- A pane's scrolling body (the detail, the diff). Consolonia's ScrollViewer, which scrolls on ↑↓ (Avalonia's
+         own does only PgUp/PgDn), with the scroll bar alone at the right: its template's focus corner (a `+`
+         caret) would take a row and a column of the pane (docs/consolonia-findings.md, finding 8). -->
+    <ControlTheme x:Key="HcPaneScroller" TargetType="ScrollViewer" BasedOn="{StaticResource {x:Type ScrollViewer}}">
+      <Setter Property="Focusable" Value="True" />
+      <!-- So a click on the pane's blank lines lands here and focuses it. -->
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid ColumnDefinitions="*,Auto">
+            <console:ConsoleScrollContentPresenter Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}"
+                                                   Background="{TemplateBinding Background}" />
+            <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Orientation="Vertical" Focusable="False" />
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <!-- A scroll viewer the view model scrolls (the narrow and compact layouts', the Log's) doesn't take keyboard
+       focus or show a bar. Lists and trees bring their own (class list), and a pane's body is HcPaneScroller. -->
+  <Style Selector="ScrollViewer:not(.list):not(.pane)">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+    <Setter Property="VerticalScrollBarVisibility" Value="Hidden" />
+  </Style>
+
+  <!-- Text by role. -->
+  <Style Selector="TextBlock.id">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral200}" />
+  </Style>
+  <Style Selector="TextBlock.meta">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+  </Style>
+  <Style Selector="TextBlock.file">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+  </Style>
+  <Style Selector="TextBlock.file.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+  </Style>
+  <Style Selector="TextBlock.branch">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral700}" />
+  </Style>
+  <Style Selector="TextBlock.key">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+  </Style>
+  <Style Selector="TextBlock.value">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+  </Style>
+  <Style Selector="TextBlock.note">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral200}" />
+  </Style>
+  <Style Selector="TextBlock.dim">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+  </Style>
+  <Style Selector="TextBlock.update">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.UpdateFg}" />
+  </Style>
+  <Style Selector="TextBlock.busy">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+  </Style>
+  <Style Selector="TextBlock.wrap">
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- A list row. Selected: the accent-900 band, the id accent-100, the rest accent-300 (accent-200 for a file). -->
+  <Style Selector="Border.row.cantcheck TextBlock.id">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+  </Style>
+  <Style Selector="Border.row.selected">
+    <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+  </Style>
+  <Style Selector="Border.row.selected TextBlock.id">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+  </Style>
+  <Style Selector="Border.row.selected TextBlock.meta">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent300}" />
+  </Style>
+  <Style Selector="Border.row.selected TextBlock.file">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+  </Style>
+
+  <!-- Selected list and tree rows: the id accent-100, the rest accent-300 (accent-200 for a file). -->
+  <Style Selector="ListBoxItem:selected TextBlock.id">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected TextBlock.meta">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent300}" />
+  </Style>
+  <!-- A selector through the TreeViewItem's template doesn't reach its header's content, so a tree's file takes
+       the class from its own item (RepoPane). -->
+  <Style Selector="TextBlock.file.selected">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+  </Style>
+  <Style Selector="DockPanel.row.cantcheck TextBlock.id">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+  </Style>
+
+  <!-- A one-line text box (the `:` and `/` lines): Consolonia's TextBox and its terminal caret, on the ground. -->
+  <Style Selector="TextBox.line">
+    <Setter Property="Background" Value="{DynamicResource Hc.Bg}" />
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral200}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinHeight" Value="1" />
+  </Style>
+
+  <!-- The block cursor of a line being typed into (`:`, `/`, the palette's query): a space on accent-300. -->
+  <Style Selector="TextBlock.cursor">
+    <Setter Property="Background" Value="{DynamicResource Hc.Accent300}" />
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Bg}" />
+  </Style>
+
+  <!-- Key hints: the key accent-200, its label neutral-400. -->
+  <Style Selector="TextBlock.hint-key">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+  </Style>
+  <Style Selector="TextBlock.hint-label">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+  </Style>
+  <Style Selector="TextBlock.hint-sep">
+    <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+  </Style>
+</Styles>

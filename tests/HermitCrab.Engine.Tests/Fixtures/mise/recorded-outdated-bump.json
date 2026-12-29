@@ -1,0 +1,35 @@
+{
+  "node": {
+    "name": "node",
+    "requested": "22",
+    "current": "22.23.5",
+    "bump": "26",
+    "latest": "26.14.0",
+    "source": {
+      "type": "mise.toml",
+      "path": "/Users/tester/.config/mise/config.toml"
+    }
+  },
+  "python": {
+    "name": "python",
+    "requested": "3.12",
+    "current": "3.12.16",
+    "bump": "3.15",
+    "latest": "3.15.2",
+    "source": {
+      "type": "mise.toml",
+      "path": "/Users/tester/.config/mise/config.toml"
+    }
+  },
+  "dotnet": {
+    "name": "dotnet",
+    "requested": "9",
+    "current": "9.0.321",
+    "bump": "11",
+    "latest": "11.0.100",
+    "source": {
+      "type": "mise.toml",
+      "path": "/Users/tester/.config/mise/config.toml"
+    }
+  }
+}

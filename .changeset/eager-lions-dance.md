@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+Adding a package the library has a recipe for, such as Tailscale's cask or WinGet package, now offers the recipe on the Add screen, already on, with what it checks; `i` shows the commands it runs on each OS. Leave it on and the package's entry in `hermitcrab.yaml` gets one line, `recipe: tailscale@1`, and so does the other OS's package when you add it too and the recipe has it. Turn it off and the package is added as before. Editing a package offers the same, off until you turn it on, and never removes a `setup-check` or `setup-launch` you wrote, which still win. When the library has a newer version of a recipe or library setting your repo names, the item's details say so and `↵` then `v` shows every change on every OS before you decide; only `y` moves your repo to it, and until then the item looks and checks exactly as before.

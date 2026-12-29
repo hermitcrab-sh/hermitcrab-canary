@@ -1,0 +1,42 @@
+<!-- The command-line row. With the `:` line open: an accent `:` and a TextBox for what's typed, with the ghost of the
+     selected completion laid over the cells after the text, where the terminal's caret sits on its first letter
+     (its popup is Views/Overlays/CompletionPopup). With the `/` filter open: an accent `/` and a TextBox, with what a
+     filter can say while it's empty. Otherwise the status screen's message. The text boxes take keyboard focus
+     while their line is open and type for themselves; Enter, Esc, Tab and ↑↓ are the shell's (ShellViewModel.OwnerOf). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:v="clr-namespace:HermitCrab.Tui.Views.Shell"
+             x:Class="HermitCrab.Tui.Views.Shell.CommandRow"
+             x:DataType="sh:ShellViewModel">
+  <Panel>
+    <DockPanel IsVisible="{Binding Overlay, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=CommandLine}">
+      <TextBlock DockPanel.Dock="Left" Foreground="{DynamicResource Hc.Accent}" Text=":" />
+      <Panel>
+        <TextBox Name="CommandLine" Classes="line" Text="{Binding CommandLine.Text, Mode=TwoWay}" />
+        <TextBlock Classes="branch" IsHitTestVisible="False" Text="{Binding CommandLine.Ghost}"
+                   Margin="{Binding CommandLine.Text, Converter={x:Static v:CommandRow.Indent}}" />
+      </Panel>
+    </DockPanel>
+    <DockPanel IsVisible="{Binding Overlay, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Filter}">
+      <TextBlock DockPanel.Dock="Left" Foreground="{DynamicResource Hc.Accent}" Text="/ " />
+      <Panel>
+        <TextBox Name="Filter" Classes="line" Text="{Binding FilterText, Mode=TwoWay}" />
+        <TextBlock Margin="2,0,0,0" Classes="branch" IsHitTestVisible="False"
+                   Text="text, state:drifted, kind:dotfile, backend:brew, stage:10; -word excludes · ↵ keep · esc clear"
+                   IsVisible="{Binding FilterText, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+      </Panel>
+    </DockPanel>
+    <TextBlock Margin="1,0" TextTrimming="CharacterEllipsis"
+               Foreground="{Binding Status.MessageTone, Converter={x:Static v:CommandRow.ToneBrush}}"
+               Text="{Binding Status.Message}">
+      <TextBlock.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="Overlay" Converter="{x:Static hs:ValueConverters.IsNotEqual}" ConverterParameter="CommandLine" />
+          <Binding Path="Overlay" Converter="{x:Static hs:ValueConverters.IsNotEqual}" ConverterParameter="Filter" />
+        </MultiBinding>
+      </TextBlock.IsVisible>
+    </TextBlock>
+  </Panel>
+</UserControl>

@@ -1,0 +1,20 @@
+<!-- One highlighted package in full (PackageDetails), five lines of fixed height so a list above it doesn't jump as the
+     highlight moves: name, source, version and installs, the installs never the part cut; the description, wrapped to
+     two lines and trimmed after; a note; the page with the key that opens it. The package search's footer and a list's
+     choices both show it, so the two can't drift apart. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             x:Class="HermitCrab.Tui.Views.Startup.PackageDetailsView"
+             x:DataType="su:PackageDetails"
+             Height="5">
+  <StackPanel>
+    <TextBlock Name="TitleText" Height="1" Foreground="{DynamicResource Hc.Accent100}" TextWrapping="NoWrap" />
+    <TextBlock Height="2" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" Text="{Binding Description, FallbackValue=''}" />
+    <TextBlock Height="1" Classes="muted" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="{Binding Note, FallbackValue=''}" />
+    <StackPanel Height="1" Orientation="Horizontal" IsVisible="{Binding HasPage, FallbackValue=False}">
+      <TextBlock Foreground="{DynamicResource Hc.Accent200}" Width="4" Text="{Binding PageKey, FallbackValue=''}" />
+      <TextBlock Name="PageLink" Classes="dim" TextWrapping="NoWrap" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

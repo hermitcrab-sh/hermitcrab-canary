@@ -1,0 +1,5 @@
+# Dependencies, Eleventy's output and caches stay out of the repo.
+node_modules/
+_site/
+.cache/
+.netlify/

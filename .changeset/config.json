@@ -1,0 +1,13 @@
+{
+  "$schema": "https://rigsmith.dev/schemas/changeset-config.json",
+  "baseBranch": "main",
+  "access": "restricted",
+  "updateInternalDependencies": "patch",
+  "tagTemplate": "v${version}",
+  "ignore": [],
+  "linked": [],
+  "fixed": [],
+  "dotnet": {
+    "oidc": "off"
+  }
+}

@@ -1,0 +1,413 @@
+{
+ "notes": [
+  "Who can install each runtime a toolchain names, per OS, and where else a copy of it can come from.",
+  "via: mise | fnm | official is a choice the spec can make; an install with no via is only ever found, as another install.",
+  "Placeholders: {home}, {localappdata}, {appdata}, {programfiles} in paths and probes; {version} and {channel} (a bare major gets .0) in script lines; {name}, {tool} and {version} in a tool's remove.",
+  "A path ending in a separator is a directory prefix; any other path is one file, matched after following links.",
+  "Sources for every installer are in docs/how-it-works.md, under Toolchains.",
+  "recommendedOn names the OSes a choice is the one HermitCrab recommends on: one per runtime and OS. why is the picker's line on it; facts are what the picker compares, the same six for every choice.",
+  "idParts: how many of a version's numbers make the major in the id the picker suggests (python-3.13 for 3.13.1); 1 when left out."
+ ],
+ "tools": {
+  "homebrew": {
+   "name": "Homebrew",
+   "paths": ["/opt/homebrew/", "/usr/local/Cellar/", "/usr/local/opt/", "/usr/local/Caskroom/", "/home/linuxbrew/.linuxbrew/"],
+   "remove": "brew uninstall {name}, and take it out of the Brewfile if it's listed there. brew refuses while other formulae depend on it; brew uses --installed {name} lists them."
+  },
+  "mise": {
+   "name": "mise",
+   "brew": "mise",
+   "winget": "jdx.mise",
+   "wingetByScript": true,
+   "paths": ["{home}/.local/share/mise/", "{localappdata}\\mise\\"],
+   "remove": "mise uninstall {tool}@{version}, and take {tool} out of mise's config if it's listed there."
+  },
+  "fnm": {
+   "name": "fnm",
+   "brew": "fnm",
+   "winget": "Schniz.fnm",
+   "paths": ["{home}/.local/state/fnm_multishells/", "{home}/Library/Caches/fnm_multishells/", "{home}/.local/share/fnm/", "{home}/Library/Application Support/fnm/", "{home}/.fnm/", "{localappdata}\\fnm_multishells\\", "{appdata}\\fnm\\"],
+   "remove": "fnm uninstall {version}"
+  }
+ },
+ "scripts": {
+  "install-node-fnm": {
+   "needs": "fnm",
+   "searchPath": ["{home}/.local/share/fnm", "/opt/homebrew/bin", "/usr/local/bin", "/home/linuxbrew/.linuxbrew/bin", "{home}/.cargo/bin"],
+   "searchPathWindows": ["{localappdata}\\Microsoft\\WinGet\\Links"],
+   "sh": ["fnm install {version}"],
+   "ps1": ["fnm install {version}"],
+   "shDefault": ["fnm default {version}"],
+   "ps1Default": ["fnm default {version}"]
+  },
+  "install-python-manager": {
+   "needs": "pymanager",
+   "searchPathWindows": ["{programfiles}\\PyManager", "{localappdata}\\Microsoft\\WindowsApps"],
+   "msi": {
+    "url": "https://www.python.org/ftp/python/pymanager/python-manager-26.4.msi",
+    "sha256": "AB8C6B8A484525B000E8E9453FDE0ED6CDEF762DD433622725696A8E1EF2DF4E"
+   },
+   "ps1": ["pymanager install -y --update {version}"]
+  },
+  "install-go-official": {
+   "needs": "curl",
+   "sh": [
+    "command -v jq >/dev/null 2>&1 || { echo 'Install jq to read the Go release list.' >&2; exit 1; }",
+    "case $(uname -s) in Darwin) os=darwin; ext=pkg;; Linux) os=linux; ext=tar.gz;; *) exit 1;; esac",
+    "case $(uname -m) in arm64|aarch64) arch=arm64;; x86_64|amd64) arch=amd64;; *) echo 'Go setup supports amd64 and arm64.' >&2; exit 1;; esac",
+    "curl -fsSL 'https://go.dev/dl/?mode=json&include=all' -o \"$work/releases.json\"",
+    "suffix=\".$os-$arch.$ext\"",
+    "file=$(jq -er --arg v 'go{version}' --arg suffix \"$suffix\" '",
+    "  first(.[] | select(.stable and (.version == $v or (.version | startswith($v + \".\"))))",
+    "    | .files[] | select(.filename == .version + $suffix)",
+    "    | select(.version | test(\"^go[0-9]+(\\\\.[0-9]+)+$\")) | select(.sha256 | test(\"^[0-9a-f]{64}$\"))",
+    "    | .filename + \" \" + .sha256)' \"$work/releases.json\") || { echo \"No official Go {version} download for $os-$arch.\" >&2; exit 1; }",
+    "name=${file% *}",
+    "hash=${file##* }",
+    "curl -fsSL \"https://go.dev/dl/$name\" -o \"$work/$name\"",
+    "if [ \"$os\" = darwin ]; then",
+    "  (cd \"$work\" && printf '%s  %s\\n' \"$hash\" \"$name\" | shasum -a 256 -c -)",
+    "  as_admin /usr/sbin/installer -pkg \"$work/$name\" -target /",
+    "else",
+    "  (cd \"$work\" && printf '%s  %s\\n' \"$hash\" \"$name\" | sha256sum -c -)",
+    "  root=/usr/local/go",
+    "  if [ -L \"$root\" ] || { [ -e \"$root\" ] && [ ! -x \"$root/bin/go\" ]; }; then",
+    "    echo \"Check $root before installing Go there.\" >&2; exit 1",
+    "  fi",
+    "  stage=$(as_admin mktemp -d /usr/local/.go.XXXXXXXX)",
+    "  as_admin tar --no-same-owner -xzf \"$work/$name\" -C \"$stage\"",
+    "  as_admin test -x \"$stage/go/bin/go\"",
+    "  if [ -d \"$root\" ]; then",
+    "    as_admin mv -T \"$root\" \"$stage/previous\"",
+    "    echo \"Previous Go kept at $stage/previous.\"",
+    "  fi",
+    "  if ! as_admin mv -T \"$stage/go\" \"$root\"; then",
+    "    if as_admin test -d \"$stage/previous\"; then as_admin mv -T \"$stage/previous\" \"$root\"; fi",
+    "    exit 1",
+    "  fi",
+    "  if ! as_admin test -d \"$stage/previous\"; then as_admin rmdir \"$stage\"; fi",
+    "fi"
+   ]
+  },
+  "install-go-msi": {
+   "ps1Block": true,
+   "ps1": [
+    "$cpu = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }",
+    "$arch = switch ($cpu) { 'AMD64' { 'amd64' } 'ARM64' { 'arm64' } default { throw \"Unsupported Go architecture: $cpu\" } }",
+    "$wanted = 'go{version}'",
+    "$releases = Invoke-RestMethod -UseBasicParsing -Uri 'https://go.dev/dl/?mode=json&include=all'",
+    "$file = $releases | Where-Object { $_.stable -and ($_.version -eq $wanted -or $_.version.StartsWith(\"$wanted.\")) } |",
+    "    ForEach-Object { $_.files } | Where-Object { $_.filename -eq \"$($_.version).windows-$arch.msi\" -and $_.version -match '^go[0-9]+(\\.[0-9]+)+$' } | Select-Object -First 1",
+    "if (-not $file) { throw \"No official Go {version} installer for Windows $arch.\" }",
+    "$msi = Join-Path $env:TEMP (\"go-\" + [guid]::NewGuid() + \".msi\")",
+    "try {",
+    "    Invoke-WebRequest -UseBasicParsing -Uri \"https://go.dev/dl/$($file.filename)\" -OutFile $msi",
+    "    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $msi).Hash -ne $file.sha256) { throw 'Go installer SHA-256 mismatch.' }",
+    "    $options = @{ FilePath = 'msiexec.exe'; ArgumentList = \"/i `\"$msi`\" /qn /norestart\"; Wait = $true; PassThru = $true }",
+    "    if (-not $admin) { $options.Verb = 'RunAs' }",
+    "    $installed = Start-Process @options",
+    "    if ($installed.ExitCode -notin 0, 3010) { throw \"Go installer exited $($installed.ExitCode).\" }",
+    "    if (-not (Test-Path -LiteralPath \"$env:ProgramFiles\\Go\\bin\\go.exe\" -PathType Leaf)) { throw 'Go installer finished without installing go.exe in Program Files.' }",
+    "} finally {",
+    "    Remove-Item -LiteralPath $msi -Force -ErrorAction SilentlyContinue",
+    "}"
+   ]
+  },
+  "install-dotnet-pkg": {
+   "needs": "curl",
+   "sh": [
+    "arch=$(uname -m); [ \"$arch\" = arm64 ] || arch=x64",
+    "sdk=$(curl -fsSL \"https://builds.dotnet.microsoft.com/dotnet/Sdk/{channel}/latest.version\" | tail -n 1 | tr -d '\\r')",
+    "[ -n \"$sdk\" ] || { echo \"Microsoft lists no .NET SDK for {channel}.\" >&2; exit 1; }",
+    "name=\"dotnet-sdk-$sdk-osx-$arch.pkg\"",
+    "curl -fsSL \"https://builds.dotnet.microsoft.com/dotnet/Sdk/$sdk/$name\" -o \"$work/$name\"",
+    "hash=$(curl -fsSL \"https://builds.dotnet.microsoft.com/dotnet/Sdk/$sdk/$name.sha512\" | tr -d '\\r' | awk 'NR == 1 { print $1 }')",
+    "(cd \"$work\" && printf '%s  %s\\n' \"$hash\" \"$name\" | shasum -a 512 -c -)",
+    "as_admin /usr/sbin/installer -pkg \"$work/$name\" -target /"
+   ]
+  },
+  "install-dotnet-official": {
+   "needs": "curl",
+   "sh": [
+    "curl -fsSL https://dot.net/v1/dotnet-install.sh -o \"$work/dotnet-install.sh\"",
+    "bash \"$work/dotnet-install.sh\" --channel {channel} --install-dir \"$HOME/.dotnet\""
+   ]
+  },
+  "install-rust-official": {
+   "needs": "curl",
+   "sh": [
+    "if [ -x \"$HOME/.cargo/bin/rustup\" ]; then",
+    "  \"$HOME/.cargo/bin/rustup\" toolchain install {version}",
+    "  \"$HOME/.cargo/bin/rustup\" default {version}",
+    "else",
+    "  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o \"$work/rustup-init.sh\"",
+    "  sh \"$work/rustup-init.sh\" -y --no-modify-path --default-toolchain {version}",
+    "fi"
+   ]
+  },
+  "install-node-official": {
+   "needs": "curl",
+   "sh": [
+    "base=\"https://nodejs.org/dist/latest-v{version}.x\"",
+    "curl -fsSL \"$base/SHASUMS256.txt\" -o \"$work/SHASUMS256.txt\"",
+    "name=$(awk '/\\.pkg$/ { print $2 }' \"$work/SHASUMS256.txt\")",
+    "[ -n \"$name\" ] || { echo \"nodejs.org lists no macOS installer for Node {version}.\" >&2; exit 1; }",
+    "curl -fsSL \"$base/$name\" -o \"$work/$name\"",
+    "(cd \"$work\" && grep \" $name\\$\" SHASUMS256.txt | shasum -a 256 -c -)",
+    "as_admin /usr/sbin/installer -pkg \"$work/$name\" -target /"
+   ]
+  },
+  "install-python-official": {
+   "needs": "curl",
+   "sh": [
+    "name=\"\"",
+    "for v in $(curl -fsSL https://www.python.org/ftp/python/ | sed -n 's/.*href=\"\\({version}\\.[0-9]*\\)\\/\".*/\\1/p' | sort -t. -k3,3nr); do",
+    "  if curl -fsIo /dev/null \"https://www.python.org/ftp/python/$v/python-$v-macos11.pkg\"; then name=\"python-$v-macos11.pkg\"; break; fi",
+    "done",
+    "[ -n \"$name\" ] || { echo \"python.org has no macOS installer for Python {version}.\" >&2; exit 1; }",
+    "curl -fsSL \"https://www.python.org/ftp/python/$v/$name\" -o \"$work/$name\"",
+    "choice=$(/usr/sbin/installer -showChoicesXML -pkg \"$work/$name\" | grep -o 'org\\.python\\.Python\\.PythonProfileChanges-[0-9.]*' | head -n 1 || true)",
+    "if [ -n \"$choice\" ]; then",
+    "  printf '<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><array><dict><key>attributeSetting</key><integer>0</integer><key>choiceAttribute</key><string>selected</string><key>choiceIdentifier</key><string>%s</string></dict></array></plist>\\n' \"$choice\" > \"$work/choices.xml\"",
+    "  as_admin /usr/sbin/installer -pkg \"$work/$name\" -applyChoiceChangesXML \"$work/choices.xml\" -target /",
+    "else",
+    "  as_admin /usr/sbin/installer -pkg \"$work/$name\" -target /",
+    "fi"
+   ]
+  }
+ },
+ "runtimes": [
+  {
+   "id": "node",
+   "name": "Node.js",
+   "page": "https://nodejs.org/en/download",
+   "command": "node",
+   "versions": ["24", "22"],
+   "brew": ["node", "node@*"],
+   "installs": [
+    {
+     "via": "mise", "os": ["macos", "linux", "windows"], "owner": "mise", "mise": "node", "needsTool": "mise",
+     "why": "Fine if mise already runs your other tools: one config for every runtime.",
+     "facts": {"where": "mise's own directory, per user", "versions": "per project (mise.toml) or global", "updates": "mise upgrade", "admin": "no", "tools": "on PATH where mise is activated", "shell": "mise activate in your profile"},
+     "description": "A [tools] entry in mise's config; mise installs it and puts it on PATH where mise is activated."
+    },
+    {
+     "via": "fnm", "os": ["macos", "linux"], "owner": "fnm", "script": "install-node-fnm", "needsTool": "fnm",
+     "recommendedOn": ["macos", "linux"],
+     "why": "Built for Node: fast, and each project's .nvmrc or .node-version picks its own.",
+     "facts": {"where": "fnm's own directory, per user", "versions": "per project (.nvmrc) or fnm's default", "updates": "fnm install a newer version", "admin": "no", "tools": "on PATH through fnm env; IDEs may need it", "shell": "fnm env in your profile"},
+     "description": "fnm install and fnm default; each project's .nvmrc or .node-version can pick its own.",
+     "shell": "eval \"$(fnm env --use-on-cd --shell zsh)\" in ~/.zshrc (bash: --shell bash, in ~/.bashrc), so the shell finds fnm's Node."
+    },
+    {
+     "via": "fnm", "os": ["windows"], "owner": "fnm", "script": "install-node-fnm", "needsTool": "fnm",
+     "recommendedOn": ["windows"],
+     "why": "Built for Node: fast, and each project's .nvmrc or .node-version picks its own.",
+     "facts": {"where": "fnm's own directory, per user", "versions": "per project (.nvmrc) or fnm's default", "updates": "fnm install a newer version", "admin": "no", "tools": "on PATH through fnm env; IDEs may need it", "shell": "fnm env in your $PROFILE"},
+     "description": "fnm install and fnm default; each project's .nvmrc or .node-version can pick its own.",
+     "shell": "fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression in your PowerShell $PROFILE."
+    },
+    {
+     "os": ["windows"], "owner": "nodejs.org's installer",
+     "probe": { "command": ["{programfiles}\\nodejs\\node.exe", "--version"], "pattern": "^v(\\S+)" },
+     "paths": ["{programfiles}\\nodejs\\"],
+     "remove": "winget list OpenJS.NodeJS names its package; winget uninstall --id <that package> --exact removes it"
+    },
+    {
+     "via": "official", "os": ["macos"], "owner": "nodejs.org's .pkg installer", "script": "install-node-official", "sudo": true,
+     "why": "One Node for everyone on the Mac: no switching, and npm -g needs sudo.",
+     "facts": {"where": "/usr/local, for every user", "versions": "one version only", "updates": "a newer .pkg from nodejs.org", "admin": "yes, and again for npm -g", "tools": "everything finds /usr/local/bin/node", "shell": "nothing: /usr/local/bin is on PATH"},
+     "description": "nodejs.org's .pkg, into /usr/local. It needs your password, so its fix is run in a terminal.",
+     "probe": { "command": ["pkgutil", "--pkg-info", "org.nodejs.node.pkg"], "pattern": "^version: (\\S+)" },
+     "paths": ["/usr/local/bin/node"],
+     "remove": "nodejs.org has no uninstaller; this takes out what its .pkg puts in: sudo rm -rf /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/include/node /usr/local/share/doc/node /usr/local/share/man/man1/node.1, then sudo pkgutil --forget org.nodejs.node.pkg and sudo pkgutil --forget org.nodejs.npm.pkg"
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "page": "https://www.python.org/downloads/",
+   "command": "python3",
+   "commandWindows": "python",
+   "versions": ["3.14", "3.13"],
+   "idParts": 2,
+   "brew": ["python@*"],
+   "ignorePaths": ["/usr/bin/python3", "{localappdata}\\Microsoft\\WindowsApps\\"],
+   "installs": [
+    {
+     "via": "mise", "os": ["macos", "linux", "windows"], "owner": "mise", "mise": "python", "needsTool": "mise",
+     "recommendedOn": ["macos", "linux"],
+     "why": "Prebuilt CPython per user: no password, and a version per project if needed.",
+     "facts": {"where": "mise's own directory, per user", "versions": "per project (mise.toml) or global", "updates": "mise upgrade", "admin": "no", "tools": "on PATH where mise is activated", "shell": "mise activate in your profile"},
+     "description": "A [tools] entry in mise's config; mise installs a prebuilt CPython and puts it on PATH where mise is activated."
+    },
+    {
+     "via": "official", "os": ["windows"], "owner": "the Python install manager", "script": "install-python-manager",
+     "recommendedOn": ["windows"],
+     "why": "python.org's own way on Windows: per user, several versions, py to pick one.",
+     "facts": {"where": "%LocalAppData%\\Python, per user", "versions": "side by side; py -3.13 picks one", "updates": "pymanager install --update", "admin": "once, for the install manager", "tools": "py and IDEs find it", "shell": "its bin folder on your user PATH"},
+     "description": "python.org's Python install manager, from its MSI (an administrator installs it once), then pymanager install, per user into %LocalAppData%\\Python.",
+     "shell": "%LocalAppData%\\Python\\bin on your user PATH, where pymanager puts python3 and python3.<minor>: [Environment]::SetEnvironmentVariable('Path', \"$env:LOCALAPPDATA\\Python\\bin;\" + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User'). py works without it.",
+     "probe": { "command": ["pymanager", "list", "--only-managed", "--format=jsonl"], "pattern": "\"tag\": \"([^\"]+)\"", "alternatives": ["{programfiles}\\PyManager\\pymanager.exe"] },
+     "paths": ["{localappdata}\\Python\\", "{programfiles}\\PyManager\\"],
+     "remove": "pymanager uninstall -y {version}"
+    },
+    {
+     "os": ["windows"], "owner": "python.org's full installer",
+     "paths": ["{localappdata}\\Programs\\Python\\", "{programfiles}\\Python3*"],
+     "remove": "Settings › Apps › Installed apps, or winget uninstall --id Python.Python.<version> --exact when WinGet installed it. python.org deprecated this installer in 3.14."
+    },
+    {
+     "via": "official", "os": ["macos"], "owner": "python.org's .pkg installer", "script": "install-python-official", "sudo": true,
+     "why": "python.org's framework build for every user; needs your password each update.",
+     "facts": {"where": "/Library/Frameworks, for every user", "versions": "one per minor, side by side", "updates": "a newer .pkg from python.org", "admin": "yes", "tools": "IDEs find the framework build", "shell": "nothing: links in /usr/local/bin"},
+     "description": "python.org's .pkg, into /Library/Frameworks, leaving your shell profile alone. Needs your password: its fix runs in a terminal.",
+     "probe": { "command": ["pkgutil", "--pkgs"], "pattern": "^org\\.python\\.Python\\.PythonFramework-(\\S+)$" },
+     "paths": ["/Library/Frameworks/Python.framework/"],
+     "remove": "sudo rm -rf \"/Library/Frameworks/Python.framework/Versions/{version}\" \"/Applications/Python {version}\", delete the links into it in /usr/local/bin, then sudo pkgutil --forget each org.python.Python.*-{version} receipt (pkgutil --pkgs lists them)"
+    }
+   ]
+  },
+  {
+   "id": "dotnet",
+   "name": ".NET SDK",
+   "page": "https://dotnet.microsoft.com/en-us/download",
+   "command": "dotnet",
+   "versions": ["10", "9", "8"],
+   "brew": ["dotnet", "dotnet@*"],
+   "casks": ["dotnet-sdk", "dotnet-sdk@*"],
+   "installs": [
+    {
+     "via": "mise", "os": ["macos", "linux", "windows"], "owner": "mise", "mise": "dotnet", "needsTool": "mise",
+     "why": "Fine for versions per project; IDEs need DOTNET_ROOT pointing at mise's copy.",
+     "facts": {"where": "mise's own directory, per user", "versions": "per project (mise.toml) or global", "updates": "mise upgrade", "admin": "no", "tools": "IDEs and workloads need DOTNET_ROOT set", "shell": "mise activate; DOTNET_ROOT to manage"},
+     "description": "A [tools] entry in mise's config; mise installs the SDK and puts it on PATH where mise is activated."
+    },
+    {
+     "via": "official", "os": ["windows"], "owner": "Microsoft's installer, through WinGet", "winget": "Microsoft.DotNet.SDK.{version}",
+     "recommendedOn": ["windows"],
+     "why": "Microsoft's own SDK, where Visual Studio, Rider and dotnet workload look.",
+     "facts": {"where": "C:\\Program Files\\dotnet, for every user", "versions": "SDKs side by side; global.json picks", "updates": "winget upgrade, or Microsoft Update", "admin": "yes, through WinGet", "tools": "where IDEs and dotnet workload look", "shell": "nothing: it's on PATH"},
+     "description": "WinGet's Microsoft.DotNet.SDK.<major>, Microsoft's installer, in the WinGet configuration.",
+     "probe": { "command": ["{programfiles}\\dotnet\\dotnet.exe", "--list-sdks"], "pattern": "^(\\S+) \\[" },
+     "paths": ["{programfiles}\\dotnet\\"],
+     "remove": "winget uninstall --id Microsoft.DotNet.SDK.<major> --exact, for each SDK major listed"
+    },
+    {
+     "via": "official", "variant": "system", "default": true, "os": ["macos"], "owner": "Microsoft's .pkg installer", "script": "install-dotnet-pkg", "sudo": true,
+     "receipt": "com.microsoft.dotnet",
+     "recommendedOn": ["macos"],
+     "why": "Where IDEs, dotnet workload and docs expect the SDK; mise suits per-project use.",
+     "facts": {"where": "/usr/local/share/dotnet, for every user", "versions": "SDKs side by side; global.json picks", "updates": "a newer .pkg from Microsoft", "admin": "yes", "tools": "where IDEs and dotnet workload look", "shell": "nothing: /etc/paths.d puts it on PATH"},
+     "description": "Microsoft's .pkg, system-wide into /usr/local/share/dotnet, where IDEs like Rider look. Needs your password: its fix runs in a terminal.",
+     "probe": { "command": ["/usr/local/share/dotnet/dotnet", "--list-sdks"], "pattern": "^(\\S+) \\[" },
+     "paths": ["/usr/local/share/dotnet/"],
+     "remove": "Microsoft's dotnet-uninstall-pkgs.sh does it all: sudo pkgutil --forget each com.microsoft.dotnet receipt, then sudo rm -rf /usr/local/share/dotnet /etc/paths.d/dotnet /etc/paths.d/dotnet-cli-tools. For one version only, the .NET Uninstall Tool."
+    },
+    {
+     "via": "official", "variant": "user", "os": ["macos", "linux"], "owner": "Microsoft's dotnet-install script", "script": "install-dotnet-official",
+     "recommendedOn": ["linux"],
+     "why": "Microsoft's script, no password; IDEs and workloads need pointing at ~/.dotnet.",
+     "facts": {"where": "~/.dotnet, per user", "versions": "SDKs side by side; global.json picks", "updates": "run dotnet-install again", "admin": "no", "tools": "IDEs and workloads need pointing at it", "shell": "DOTNET_ROOT and PATH in your profile"},
+     "description": "Microsoft's dotnet-install.sh, per user into ~/.dotnet: no password. IDEs may need pointing at ~/.dotnet.",
+     "shell": "export DOTNET_ROOT=$HOME/.dotnet and export PATH=$PATH:$DOTNET_ROOT:$DOTNET_ROOT/tools in ~/.zshrc or ~/.zprofile, as Microsoft's docs give them.",
+     "probe": { "command": ["{home}/.dotnet/dotnet", "--list-sdks"], "pattern": "^(\\S+) \\[" },
+     "paths": ["{home}/.dotnet/"],
+     "remove": "rm -rf ~/.dotnet, and take DOTNET_ROOT and ~/.dotnet out of your shell profile"
+    },
+    {
+     "os": ["windows"], "owner": "Microsoft's dotnet-install script",
+     "probe": { "command": ["{localappdata}\\Microsoft\\dotnet\\dotnet.exe", "--list-sdks"], "pattern": "^(\\S+) \\[" },
+     "paths": ["{localappdata}\\Microsoft\\dotnet\\"],
+     "remove": "Remove-Item -Recurse \"$env:LOCALAPPDATA\\Microsoft\\dotnet\", and take it out of PATH"
+    }
+   ]
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "page": "https://www.rust-lang.org/tools/install",
+   "command": "rustc",
+   "versions": ["stable"],
+   "idParts": 2,
+   "brew": ["rust"],
+   "installs": [
+    {
+     "via": "mise", "os": ["macos", "linux", "windows"], "owner": "mise", "mise": "rust", "needsTool": "mise",
+     "why": "Works, but it runs rustup underneath, into the same ~/.cargo.",
+     "facts": {"where": "mise's own directory, per user", "versions": "per project (mise.toml) or global", "updates": "mise upgrade", "admin": "no", "tools": "cargo and IDEs find ~/.cargo", "shell": "mise activate in your profile"},
+     "description": "A [tools] entry in mise's config; mise installs the toolchain through rustup, in rustup's own ~/.cargo."
+    },
+    {
+     "via": "official", "os": ["windows"], "owner": "rustup, through WinGet", "winget": "Rustlang.Rustup", "versions": ["stable"],
+     "sharedWith": ["mise"],
+     "recommendedOn": ["windows"],
+     "why": "rustup is the Rust project's own installer: toolchains, components and targets.",
+     "facts": {"where": "~\\.cargo and ~\\.rustup, per user", "versions": "rust-toolchain.toml per project", "updates": "rustup update", "admin": "no", "tools": "where cargo, IDEs and rust-analyzer look", "shell": "nothing: rustup puts it on PATH"},
+     "description": "WinGet's Rustlang.Rustup, which runs rustup-init -y: rustup and the stable toolchain.",
+     "probe": { "command": ["{home}\\.cargo\\bin\\rustup.exe", "toolchain", "list"], "pattern": "^(\\S+)" },
+     "paths": ["{home}\\.cargo\\bin\\"],
+     "remove": "rustup self uninstall"
+    },
+    {
+     "via": "official", "os": ["macos", "linux"], "owner": "rustup", "script": "install-rust-official", "sharedWith": ["mise"],
+     "recommendedOn": ["macos", "linux"],
+     "why": "rustup is the Rust project's own installer: toolchains, components and targets.",
+     "facts": {"where": "~/.cargo and ~/.rustup, per user", "versions": "rust-toolchain.toml per project", "updates": "rustup update", "admin": "no", "tools": "where cargo, IDEs and rust-analyzer look", "shell": ". ~/.cargo/env in your profile"},
+     "description": "rustup-init from sh.rustup.rs, per user into ~/.cargo and ~/.rustup: no password.",
+     "shell": ". \"$HOME/.cargo/env\" in your shell profile (the script leaves your profile alone).",
+     "probe": { "command": ["{home}/.cargo/bin/rustup", "toolchain", "list"], "pattern": "^(\\S+)" },
+     "paths": ["{home}/.cargo/bin/"],
+     "remove": "rustup self uninstall"
+    }
+   ]
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "page": "https://go.dev/dl/",
+   "command": "go",
+   "versions": ["1.27", "1.26"],
+   "idParts": 2,
+   "brew": ["go", "go@*"],
+   "installs": [
+    {
+     "via": "mise", "os": ["macos", "linux", "windows"], "owner": "mise", "mise": "go", "needsTool": "mise",
+     "recommendedOn": ["macos", "linux", "windows"],
+     "why": "Choose a Go version per project without an administrator password.",
+     "facts": {"where": "mise's own directory, per user", "versions": "per project (mise.toml) or global", "updates": "mise upgrade", "admin": "no", "tools": "on PATH where mise is activated", "shell": "mise activate in your profile"},
+     "description": "A [tools] entry in mise's config; mise installs Go and puts it on PATH where mise is activated."
+    },
+    {
+     "via": "official", "os": ["macos"], "owner": "go.dev's .pkg installer", "script": "install-go-official", "sudo": true,
+     "why": "Use the Go project's package for one Go installation shared by everyone on the Mac.",
+     "facts": {"where": "/usr/local/go, for every user", "versions": "one version at a time", "updates": "a newer .pkg from go.dev", "admin": "yes", "tools": "the standard Go location", "shell": "open a new terminal after installation"},
+     "description": "Installs the verified go.dev package into /usr/local/go. Requires curl and jq.",
+     "probe": { "command": ["/usr/local/go/bin/go", "version"], "pattern": "^go version go(\\S+)" },
+     "paths": ["/usr/local/go/"],
+     "remove": "For a go.dev install, follow https://go.dev/doc/manage-install#uninstall."
+    },
+    {
+     "via": "official", "os": ["linux"], "owner": "go.dev's Linux archive", "script": "install-go-official", "sudo": true,
+     "why": "Use the Go project's archive in the standard location for all users.",
+     "facts": {"where": "/usr/local/go, for every user", "versions": "one version at a time", "updates": "a newer archive from go.dev", "admin": "yes", "tools": "the standard Go location", "shell": "add /usr/local/go/bin to PATH"},
+     "description": "Installs a verified Go archive into a fresh tree, keeping the previous tree. Requires curl and jq.",
+     "shell": "/usr/local/go/bin on PATH.",
+     "probe": { "command": ["/usr/local/go/bin/go", "version"], "pattern": "^go version go(\\S+)" },
+     "paths": ["/usr/local/go/"],
+     "remove": "Check what installed /usr/local/go before removing it. For a go.dev install, follow https://go.dev/doc/manage-install#uninstall."
+    },
+    {
+     "via": "official", "os": ["windows"], "owner": "go.dev's MSI", "script": "install-go-msi", "sudo": true,
+     "why": "Use the Go project's Windows installer for everyone on the machine.",
+     "facts": {"where": "Program Files\\Go, for every user", "versions": "one version at a time", "updates": "a newer MSI from go.dev", "admin": "yes", "tools": "the standard Go location", "shell": "open a new terminal after installation"},
+     "description": "Installs the verified go.dev MSI with administrator rights.",
+     "probe": { "command": ["{programfiles}\\Go\\bin\\go.exe", "version"], "pattern": "^go version go(\\S+)" },
+     "paths": ["{programfiles}\\Go\\"],
+     "remove": "For a go.dev install, uninstall Go from Installed apps in Windows Settings."
+    }
+   ]
+  }
+ ]
+}

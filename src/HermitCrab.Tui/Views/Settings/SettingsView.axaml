@@ -1,0 +1,206 @@
+<!-- Settings (,), design S1, on Consolonia's controls. Wide: the Sections list on the left, the form in the centre
+     (it writes preferences.json, as its caption says) and help for the highlighted row on the right, in the Status
+     screen's columns. Narrow (under 120 columns): the form across the screen and the help under it, no Sections.
+     The form is one ListBox over SettingsViewModel.Rows, its selection bound both ways: the backends as a table
+     (a Grid of columns in each row, its first a CheckBox), group by as RadioButtons, the toggles as CheckBoxes and
+     the Spec repo as a TextBox in a frame.
+     SettingsView.axaml.cs places the panes for the width and keeps keyboard focus on the highlighted row, or in
+     the text box while it's being edited. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:set="clr-namespace:HermitCrab.Ui.Settings;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:vset="clr-namespace:HermitCrab.Tui.Views.Settings"
+             x:Class="HermitCrab.Tui.Views.Settings.SettingsView"
+             x:DataType="set:SettingsViewModel">
+  <UserControl.Resources>
+    <!-- Consolonia's CheckBox draws its box from these theme keys. Modern's are ☐ and 🗹, and 🗹 is a two-cell
+         emoji (docs/consolonia-findings.md, finding 1), so a ticked box would be wider than an empty one. The
+         design's [ ] and [x] are what Consolonia's TurboVision theme uses. -->
+    <x:String x:Key="ThemeCheckBoxNotSelectedSymbol">[ ]</x:String>
+    <x:String x:Key="ThemeCheckBoxSelectedSymbol">[x]</x:String>
+    <!-- Modern's radios are ◯ and ⬤; the design's are ( ) and (•). -->
+    <x:String x:Key="ThemeRadioButtonNotSelectedSymbol">( )</x:String>
+    <x:String x:Key="ThemeRadioButtonSelectedSymbol">(•)</x:String>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- The box green when ticked, neutral-500 when not; its label keeps its own colour (TextBlock.id). -->
+    <Style Selector="CheckBox.setting">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+    </Style>
+    <Style Selector="CheckBox.setting:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.OkFg}" />
+    </Style>
+    <!-- A backend this OS doesn't use: ticked, but it can't be turned off. -->
+    <Style Selector="CheckBox.setting:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+    </Style>
+
+    <!-- Group by: the chosen radio accent-200, the others neutral-500. The template draws the empty ( ) in BorderBrush. -->
+    <Style Selector="RadioButton.setting">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral500}" />
+      <Setter Property="Margin" Value="0,0,2,0" />
+    </Style>
+    <Style Selector="RadioButton.setting:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+
+    <!-- Sections: neutral-400, the current one accent-200 with its › marker. -->
+    <Style Selector="TextBlock.section">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBlock.section">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="TextBlock.marker">
+      <Setter Property="IsVisible" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBlock.marker">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <!-- The text field's row isn't banded: its frame turns accent instead (SettingsView.axaml.cs sets the class). -->
+    <Style Selector="ListBoxItem.field:selected">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.field">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral800}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected Border.field">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent}" />
+    </Style>
+    <!-- Consolonia's TextBox: on the ground. Its template draws the placeholder in BorderBrush, not
+         PlaceholderForeground (docs/consolonia-findings.md, finding 12), so BorderBrush is the placeholder's colour;
+         the box draws no border of its own. -->
+    <Style Selector="TextBox.field">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral200}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="1" />
+    </Style>
+    <Style Selector="ListBoxItem:selected TextBox.field">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- The right column's width follows the terminal's, as on the Status screen; narrow, the help moves to row 1. -->
+  <Grid Name="Columns" Margin="0,1,0,0" ColumnDefinitions="30,1,*,1,48" RowDefinitions="*,Auto">
+    <hc:Pane Name="SectionsPane" Grid.Column="0" Title="Sections">
+      <ListBox Name="Sections" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection, Mode=TwoWay}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <StackPanel Orientation="Horizontal">
+              <Panel Width="2">
+                <TextBlock Classes="marker" Text="›" />
+              </Panel>
+              <TextBlock Classes="section" Text="{Binding}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </hc:Pane>
+
+    <hc:Pane Name="Form" Grid.Column="2" IsActive="True" Title="{Binding SelectedSection}">
+      <hc:Pane.Caption>
+        <TextBlock Name="Writes" Classes="dim" />
+      </hc:Pane.Caption>
+      <DockPanel>
+        <!-- While the backends are probed, a line that says so (and a blank one); then the table's header. -->
+        <Panel DockPanel.Dock="Top" Margin="1,0">
+          <StackPanel Margin="0,0,0,1" Orientation="Horizontal" IsVisible="{Binding IsProbing}">
+            <TextBlock Classes="busy" Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+            <TextBlock Classes="muted" Text=" Looking for chezmoi, brew, winget and mise…" />
+          </StackPanel>
+          <!-- enabled (3), NAME (11), VERSION (12), PATH, after a cell of padding. -->
+          <Grid ColumnDefinitions="1,3,11,12,*" IsVisible="{Binding !IsProbing}">
+            <TextBlock Grid.Column="2" Classes="muted" Text="NAME" />
+            <TextBlock Grid.Column="3" Classes="muted" Text="VERSION" />
+            <TextBlock Grid.Column="4" Classes="muted" Text="PATH" />
+          </Grid>
+        </Panel>
+
+        <ListBox Name="Rows" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="set:SettingRow">
+              <Panel>
+                <Grid ColumnDefinitions="1,3,11,12,*" IsVisible="{Binding IsBackend}">
+                  <CheckBox Grid.Column="1" Classes="setting" Focusable="False" IsEnabled="{Binding CanToggle}"
+                            IsChecked="{Binding IsOn, Mode=TwoWay}" />
+                  <TextBlock Grid.Column="2" Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                  <TextBlock Grid.Column="3" Classes="value" Text="{Binding Backend.Version, TargetNullValue=—, FallbackValue=—}" />
+                  <TextBlock Grid.Column="4" TextTrimming="CharacterEllipsis" Text="{Binding Backend.Path, FallbackValue=''}"
+                             Foreground="{Binding Backend, Converter={x:Static vset:BackendConverter.PathBrush}}" />
+                </Grid>
+
+                <!-- 1Password: not a backend, so no box; in the table's columns, what's installed and that access
+                     wasn't checked. ↵ starts its guided setup (ShellViewModel.OnePassword.cs). -->
+                <Grid ColumnDefinitions="1,3,11,12,*" IsVisible="{Binding IsTool}">
+                  <TextBlock Grid.Column="2" Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                  <TextBlock Grid.Column="3" Classes="value" TextTrimming="CharacterEllipsis" Text="{Binding Version, TargetNullValue=—, FallbackValue=—}" />
+                  <TextBlock Grid.Column="4" TextTrimming="CharacterEllipsis" Text="{Binding State, FallbackValue=''}"
+                             Foreground="{Binding Converter={x:Static vset:ToolConverter.StateBrush}}" />
+                </Grid>
+
+                <!-- The key (␣) and the view model toggle it; a click on the box toggles it through IsOn. -->
+                <CheckBox Classes="setting" Focusable="False" IsVisible="{Binding IsToggle}" IsChecked="{Binding IsOn, Mode=TwoWay}">
+                  <TextBlock Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+                </CheckBox>
+
+                <!-- The label, then the radios on one line: ␣ moves to the next, a click picks one. -->
+                <StackPanel IsVisible="{Binding IsChoice}">
+                  <TextBlock Classes="muted" Text="{Binding Label}" />
+                  <ItemsControl ItemsSource="{Binding Choices}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="set:SettingChoice">
+                        <RadioButton Classes="setting" Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay}">
+                          <TextBlock Classes="id" Text="{Binding Label}" />
+                        </RadioButton>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <!-- The label, then the field in a frame 70 columns at most. The text box takes focus and typing
+                     only while the row is being edited (↵); ↵ keeps the text and esc throws it away. -->
+                <StackPanel IsVisible="{Binding IsText}">
+                  <TextBlock Classes="muted" Text="{Binding Label}" />
+                  <Border Classes="field" BorderThickness="1" HorizontalAlignment="Left"
+                          Width="{Binding $parent[ListBoxItem].Bounds.Width, Converter={x:Static vset:FieldWidth.Instance}}">
+                    <TextBox Name="Field" Classes="field" Margin="1,0" Text="{Binding Field, Mode=TwoWay}"
+                             IsReadOnly="{Binding !IsEditing}" Focusable="{Binding IsEditing}"
+                             PlaceholderText="{Binding Placeholder}" />
+                  </Border>
+                </StackPanel>
+              </Panel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </hc:Pane>
+
+    <hc:Pane Name="Help" Grid.Column="4" Title="{Binding Selected.Label}">
+      <StackPanel Margin="1,0">
+        <TextBlock Classes="note wrap" Text="{Binding Selected.Help}" />
+        <!-- A found backend's version and path. -->
+        <Grid Margin="0,1,0,0" ColumnDefinitions="9,*" RowDefinitions="1,1"
+              IsVisible="{Binding Selected.Backend.Found, FallbackValue=False}">
+          <TextBlock Classes="dim" Text="version" />
+          <TextBlock Grid.Column="1" Foreground="{DynamicResource Hc.Neutral300}" Text="{Binding Selected.Backend.Version, FallbackValue=''}" />
+          <TextBlock Grid.Row="1" Classes="dim" Text="path" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Foreground="{DynamicResource Hc.Neutral300}" TextTrimming="CharacterEllipsis"
+                     Text="{Binding Selected.Backend.Path, FallbackValue=''}" />
+        </Grid>
+      </StackPanel>
+    </hc:Pane>
+  </Grid>
+</UserControl>

@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>hermitcrab</AssemblyName>
+    <RootNamespace>HermitCrab.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Released as GitHub Release archives, one Native AOT `hermitcrab` per platform (hermitcrab-osx-arm64.tar.gz,
+       hermitcrab-osx-x64.tar.gz, hermitcrab-win-x64.zip, hermitcrab-win-arm64.zip) with SHA256SUMS, which
+       install/install.sh and install/install.ps1 download (docs/releasing.md). The only
+       thing this repo ships, so the version lives here and nowhere else: shiprig bumps it. -->
+  <PropertyGroup>
+    <Version>0.2.1</Version>
+    <PackageId>HermitCrab</PackageId>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>hermitcrab</ToolCommandName>
+    <Authors>John Campion Jr</Authors>
+    <Description>Shows, on one screen, whether a machine matches how you want it set up, and fixes what has drifted.</Description>
+  </PropertyGroup>
+
+  <!-- One native executable per platform, with no .NET runtime to install: .NET 10's RID-specific tool packages
+       (https://learn.microsoft.com/dotnet/core/tools/rid-specific-tools). With PublishAot on, `dotnet pack` makes only
+       the top-level HermitCrab package that points at these RIDs, and `dotnet pack -r osx-arm64` makes
+       HermitCrab.osx-arm64, compiled ahead of time. Native AOT builds only for the OS it runs on, so each OS packs its
+       own (.github/workflows/release.yml). No `any` entry: a platform not listed gets no package rather than a
+       framework-dependent one.
+       Nothing packs these now: releases are archives, made by release.yml's build jobs (macOS, and Windows, which
+       builds with Native AOT through WindowsAot.targets). A tool package would mean adding the RIDs here:
+       win-x64;win-arm64;linux-x64;linux-arm64. -->
+  <PropertyGroup>
+    <ToolPackageRuntimeIdentifiers>osx-arm64;osx-x64</ToolPackageRuntimeIdentifiers>
+    <PublishAot>true</PublishAot>
+    <!-- The package carries the binary alone: without these the native symbols (a 58 MB .dSYM on macOS), the .pdbs
+         and the Engine's XML docs ride along in every download. -->
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+  </PropertyGroup>
+
+  <!-- The SDK has PublishReferencesDocumentationFiles but no switch for the referenced projects' .pdbs, which describe
+       IL the AOT binary no longer contains. -->
+  <Target Name="DropReferenceSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <!-- The runtime compiled into the binary, taken from nuget.org whatever SDK builds it. 10.0.14 fixes
+         CVE-2026-111497 (Brotli decoder); bump it with each .NET security patch. Pinning also keeps a source-built
+         SDK (Homebrew's) from supplying its own packs, which link the system OpenSSL a fresh Mac doesn't have. -->
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion>
+  </PropertyGroup>
+
+  <!-- Porta.Pty's native shim (the terminal pane's pty) compiled and linked into the AOT binary, so the tool stays one
+       file: Native/PortaPty/README.md. -->
+  <Import Project="Native\PortaPty\PortaPty.targets" />
+
+  <!-- The two Vanara trim warnings a Windows AOT publish lets through, and why each is safe. -->
+  <Import Project="WindowsAot.targets" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\HermitCrab.Engine\HermitCrab.Engine.csproj" />
+    <ProjectReference Include="..\HermitCrab.Tui\HermitCrab.Tui.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,41 @@
+<!-- [2] Repo: the spec repo's root, then its files as a TreeView over Status.Repo (RepoTreeViewModel): dotfiles/
+     folds with ←→, each file shows its worst state's glyph at the right, and the file behind the selected item is
+     the tree's selection. Choosing a file selects its item in [3] Items. Consolonia's look for a tree: a fold
+     chevron and a two-cell indent, not ├─ branches. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Status.RepoPane"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Title="[2] Repo"
+           IsActive="{Binding Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Repo}">
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Top" Margin="1,0" Classes="muted" TextTrimming="CharacterEllipsis"
+                 Text="{Binding Status.Repo.Root}" />
+      <TreeView Name="Tree" ItemsSource="{Binding Status.Repo.Nodes}"
+                SelectedItem="{Binding Status.Repo.Selected, Mode=TwoWay}">
+        <TreeView.Styles>
+          <Style Selector="TreeViewItem" x:DataType="st:RepoNode">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+          </Style>
+        </TreeView.Styles>
+        <TreeView.ItemTemplate>
+          <TreeDataTemplate x:DataType="st:RepoNode" ItemsSource="{Binding Children}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0"
+                         Text="{Binding Worst, Converter={x:Static hs:GroupConverter.Glyph}}"
+                         Foreground="{Binding Worst, Converter={x:Static hs:GroupConverter.Brush}}"
+                         IsVisible="{Binding Worst, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <TextBlock Classes="file" Classes.muted="{Binding IsMuted}" TextTrimming="CharacterEllipsis"
+                         Classes.selected="{Binding $parent[TreeViewItem].IsSelected}"
+                         Text="{Binding Name}" />
+            </DockPanel>
+          </TreeDataTemplate>
+        </TreeView.ItemTemplate>
+      </TreeView>
+    </DockPanel>
+  </hc:Pane>
+</UserControl>

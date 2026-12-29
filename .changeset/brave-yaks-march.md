@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+You can now edit an item already in your repo: press `c` on it, or choose Edit… from its Enter menu or the command palette. The add form opens filled in. For a package you can change its note, setup stage, which machines it's for, the OSes it's for, its version (a mise version, or a WinGet pin, which you can also remove) and its link to the other OS's package. For a toolchain you can change its version, installer and default, so moving from .NET 10 to .NET 11 is one edit. Before you save, the form shows what changes in which file. Each file keeps its comments, order and line endings. Nothing is written if a file changed since you opened the form, and nothing is installed. A linked package changes in both its files. Dotfiles, templated or encrypted files, and lines HermitCrab can't read back exactly aren't edited: it says why and offers to open the file.

@@ -1,0 +1,4 @@
+brew "asciiquarium"
+brew "cowsay"
+cask "claude-code"
+cask "hermitcrab-no-such-cask"

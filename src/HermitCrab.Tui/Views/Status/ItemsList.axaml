@@ -1,0 +1,175 @@
+<!-- The wide layout's [3] Items: a ListBox over StatusViewModel.Rows, the group headers and items of one flat list,
+     with the selection bound both ways to Status.Selected. A flat ListBox rather than a TreeView of groups: the
+     headers are rows you can select and fold (h/l, ↵), Rows already holds the order, the filter and what's folded
+     for every layout, and an item that changes state moves between groups as a move in one list, which keeps its
+     container and selection. A blank line before every group but the first (ItemsList.axaml.cs). The narrow and
+     compact layouts show the same list without the kind column (ShowKind). The stage column is as wide as the list
+     can spare while the id keeps room to read: in full, short, or not at all (ItemsList.axaml.cs). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             x:Class="HermitCrab.Tui.Views.Status.ItemsList"
+             x:DataType="sh:ShellViewModel">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.nextkey">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="Grid.done TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+    </Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <!-- What's next: above the list whenever nothing needs fixing and setting up isn't finished. Each row's detail beside
+         what to do, or under it where the list is too narrow for that (StackNextSteps, ItemsList.axaml.cs). -->
+    <StackPanel DockPanel.Dock="Top" Margin="1,0,1,1">
+      <StackPanel.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="Status.IsAllClear" />
+          <Binding Path="NextSteps" Converter="{x:Static ObjectConverters.IsNotNull}" />
+        </MultiBinding>
+      </StackPanel.IsVisible>
+      <TextBlock Classes="value" Text="What's next" />
+      <ItemsControl ItemsSource="{Binding NextSteps}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="su:WhatsNextRow">
+            <Grid ColumnDefinitions="3,38,*" RowDefinitions="Auto,Auto" Classes.done="{Binding IsDone}">
+              <TextBlock Classes="nextkey" Text="{Binding Mark}" />
+              <TextBlock Grid.Column="1" TextTrimming="CharacterEllipsis" Text="{Binding Text}" />
+              <TextBlock Grid.Column="2" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Detail}"
+                         IsVisible="{Binding !$parent[vs:ItemsList].StackNextSteps}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Detail}"
+                         IsVisible="{Binding $parent[vs:ItemsList].StackNextSteps}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <!-- The message when the spec has no rows to list: above the list, so "not in setup" still shows under it. -->
+    <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Margin="1,0,1,1" Classes="muted" TextTrimming="CharacterEllipsis">
+      <TextBlock.IsVisible>
+        <MultiBinding Converter="{x:Static hs:MultiConverters.NoSpecRows}">
+          <Binding Path="Status" />
+          <Binding Path="Status.Rows.Count" />
+        </MultiBinding>
+      </TextBlock.IsVisible>
+      <TextBlock.Text>
+        <MultiBinding Converter="{x:Static hs:MultiConverters.EmptyList}">
+          <Binding Path="Status" />
+          <Binding Path="Status.Rows.Count" />
+          <Binding Path="Status.Filter" />
+          <Binding Path="Status.IsChecking" />
+          <Binding Path="Frame" Source="{x:Static hc:BusySpinner.Shared}" />
+        </MultiBinding>
+      </TextBlock.Text>
+    </TextBlock>
+
+    <ListBox Name="List" ItemsSource="{Binding Status.Rows}" SelectedItem="{Binding Status.Selected, Mode=TwoWay}">
+      <!-- Not the default VirtualizingStackPanel: with it, holding an arrow on a long list drew about one frame in five
+           with the rows blank (ItemsListScrollTests). A machine has hundreds of items at most, so every row can exist. -->
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel />
+        </ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBox.DataTemplates>
+        <DataTemplate DataType="st:CleanupViewModel">
+          <Button Focusable="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="0"
+                  Background="Transparent" Command="{Binding $parent[vs:ItemsList].((sh:ShellViewModel)DataContext).ToggleCleanupCommand}">
+            <TextBlock Classes="wrap" Foreground="{DynamicResource Hc.Accent200}" Text="{Binding Header}" />
+          </Button>
+        </DataTemplate>
+        <DataTemplate DataType="st:CleanupAppRow">
+          <vs:CleanupRow />
+        </DataTemplate>
+        <DataTemplate DataType="st:GroupViewModel">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}">
+              <TextBlock.Text>
+                <MultiBinding Converter="{x:Static hs:MultiConverters.GroupHeader}">
+                  <Binding />
+                  <Binding Path="IsExpanded" />
+                  <Binding Path="Count" />
+                  <Binding Path="$parent[UserControl].((sh:ShellViewModel)DataContext).Status.Filter" />
+                </MultiBinding>
+              </TextBlock.Text>
+            </TextBlock>
+            <TextBlock Classes="dim" Text=" — needs local session">
+              <TextBlock.IsVisible>
+                <MultiBinding Converter="{x:Static hs:MultiConverters.NeedsLocalSession}">
+                  <Binding />
+                  <Binding Path="$parent[UserControl].((sh:ShellViewModel)DataContext).Status.Mode" />
+                  <!-- Not read: it changes as items join or leave the group, which changes the answer. -->
+                  <Binding Path="Count" />
+                </MultiBinding>
+              </TextBlock.IsVisible>
+            </TextBlock>
+          </StackPanel>
+        </DataTemplate>
+        <!-- glyph (2) · id · ↑ when the package has an update · stage (stage 10, or s10; none without stages) · kind (9,
+             ShowKind) · backend (9, or 13 with a linked item). -->
+        <DataTemplate DataType="st:ItemViewModel">
+          <DockPanel Classes="row"
+                     Classes.cantcheck="{Binding Group, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=CantCheck}">
+            <Panel DockPanel.Dock="Left" Width="2">
+              <TextBlock IsVisible="{Binding !IsBusy}"
+                         Text="{Binding Glyph, Converter={x:Static hs:ValueConverters.GlyphText}}"
+                         Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}" />
+              <TextBlock Classes="busy" IsVisible="{Binding IsBusy}"
+                         Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+            </Panel>
+            <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta" TextTrimming="CharacterEllipsis"
+                       Width="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.BackendColumnWidth}"
+                       Text="{Binding BackendLabel}" />
+            <TextBlock DockPanel.Dock="Right" Width="9" Margin="1,0,0,0" Classes="meta" TextTrimming="CharacterEllipsis"
+                       Text="{Binding KindLabel}" IsVisible="{Binding $parent[vs:ItemsList].ShowKind}" />
+            <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta"
+                       Width="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.StageColumnWidth}"
+                       Text="{Binding StageLabel}" IsVisible="{Binding $parent[vs:ItemsList].Stage, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Full}" />
+            <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta"
+                       Width="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.ShortStageColumnWidth}"
+                       Text="{Binding ShortStageLabel}" IsVisible="{Binding $parent[vs:ItemsList].Stage, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Short}" />
+            <TextBlock Name="UpdateMark" DockPanel.Dock="Right" Margin="1,0,0,0" Classes="update" Text="↑"
+                       IsVisible="{Binding HasUpdate}" />
+            <TextBlock Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Id}" />
+          </DockPanel>
+        </DataTemplate>
+        <!-- Not in setup (StatusViewModel.NotInSetup.cs): its header, its packages in the items' columns, and its notes. -->
+        <DataTemplate DataType="st:NotInSetupGroupViewModel">
+          <TextBlock Foreground="{DynamicResource Hc.Accent200}" TextTrimming="CharacterEllipsis">
+            <TextBlock.Text>
+              <MultiBinding StringFormat="{}{0} {1}">
+                <Binding Path="IsExpanded" Converter="{x:Static hs:ValueConverters.FoldMark}" />
+                <Binding Path="Header" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+        </DataTemplate>
+        <DataTemplate DataType="st:NotInSetupItemViewModel">
+          <DockPanel Classes="row">
+            <TextBlock DockPanel.Dock="Left" Width="2" Foreground="{DynamicResource Hc.Accent200}" Text="{Binding Glyph}" />
+            <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta" TextTrimming="CharacterEllipsis"
+                       Width="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.BackendColumnWidth}"
+                       Text="{Binding BackendLabel}" />
+            <TextBlock DockPanel.Dock="Right" Width="9" Margin="1,0,0,0" Classes="meta" TextTrimming="CharacterEllipsis"
+                       Text="{Binding KindLabel}" IsVisible="{Binding $parent[vs:ItemsList].ShowKind}" />
+            <TextBlock Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Id}" />
+          </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="st:NotInSetupNoteViewModel">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Left" Width="2" Classes="dim"
+                       Text="{Binding Glyph, Converter={x:Static hs:ValueConverters.GlyphText}}" />
+            <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding Text}" />
+          </DockPanel>
+        </DataTemplate>
+      </ListBox.DataTemplates>
+    </ListBox>
+    </DockPanel>
+  </DockPanel>
+</UserControl>

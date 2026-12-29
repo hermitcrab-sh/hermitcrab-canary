@@ -1,0 +1,223 @@
+{
+ "formulae": [
+  {
+   "name": "ripgrep",
+   "full_name": "ripgrep",
+   "tap": "homebrew/core",
+   "oldnames": [],
+   "aliases": [
+    "rg"
+   ],
+   "versioned_formulae": [],
+   "desc": "Search tool like grep and The Silver Searcher",
+   "license": "Unlicense",
+   "homepage": "https://github.com/BurntSushi/ripgrep",
+   "versions": {
+    "stable": "15.2.0",
+    "head": "HEAD",
+    "bottle": true
+   },
+   "local_patch_checksums": {},
+   "revision": 0,
+   "version_scheme": 0,
+   "compatibility_version": 1,
+   "autobump": true,
+   "no_autobump_message": null,
+   "skip_livecheck": false,
+   "pour_bottle_only_if": null,
+   "keg_only": false,
+   "keg_only_reason": null,
+   "no_linkage_dependencies": [],
+   "conflicts_with_reasons": [],
+   "link_overwrite": [],
+   "installed": [
+    {
+     "sbom": "/opt/homebrew/Cellar/ripgrep/15.2.0/sbom.spdx.json",
+     "version": "15.2.0",
+     "used_options": [],
+     "built_as_bottle": true,
+     "poured_from_bottle": true,
+     "time": 1789483281,
+     "runtime_dependencies": [
+      {
+       "full_name": "pcre2",
+       "version": "10.48",
+       "revision": 0,
+       "bottle_rebuild": 0,
+       "pkg_version": "10.48",
+       "declared_directly": true
+      }
+     ],
+     "installed_on_request": false
+    }
+   ],
+   "linked_keg": "15.2.0",
+   "pinned": false,
+   "outdated": false,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "post_install_steps": [],
+   "post_install_defined": false,
+   "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+   "ruby_source_path": "Formula/r/ripgrep.rb",
+   "ruby_source_checksum": {
+    "sha256": "2e493e50a49a37f7ed090f44019d1c58dd30c90a5c6fe1ecbcd69334dccaa60b"
+   }
+  },
+  {
+   "name": "ripgrep-all",
+   "full_name": "ripgrep-all",
+   "tap": "homebrew/core",
+   "oldnames": [],
+   "aliases": [
+    "rga"
+   ],
+   "versioned_formulae": [],
+   "desc": "Wrapper around ripgrep that adds multiple rich file types",
+   "license": "AGPL-3.0-or-later",
+   "homepage": "https://github.com/phiresky/ripgrep-all",
+   "versions": {
+    "stable": "0.10.10",
+    "head": "HEAD",
+    "bottle": true
+   },
+   "local_patch_checksums": {},
+   "revision": 0,
+   "version_scheme": 0,
+   "compatibility_version": null,
+   "autobump": true,
+   "no_autobump_message": null,
+   "skip_livecheck": false,
+   "pour_bottle_only_if": null,
+   "keg_only": false,
+   "keg_only_reason": null,
+   "no_linkage_dependencies": [],
+   "conflicts_with_reasons": [],
+   "link_overwrite": [],
+   "installed": [],
+   "linked_keg": null,
+   "pinned": false,
+   "outdated": false,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "post_install_steps": [],
+   "post_install_defined": false,
+   "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+   "ruby_source_path": "Formula/r/ripgrep-all.rb",
+   "ruby_source_checksum": {
+    "sha256": "4f2184f286a8c56ef135a86ad6ea3325cebe30e2287705563849eabb720d77f6"
+   }
+  }
+ ],
+ "casks": [
+  {
+   "token": "firefox",
+   "full_token": "firefox",
+   "old_tokens": [],
+   "tap": "homebrew/cask",
+   "name": [
+    "Mozilla Firefox"
+   ],
+   "desc": "Web browser",
+   "homepage": "https://www.mozilla.org/firefox/",
+   "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/159.0.1/mac/en-US/Firefox%20159.0.1.dmg",
+   "version": "159.0.1",
+   "autobump": true,
+   "no_autobump_message": null,
+   "skip_livecheck": false,
+   "installed": null,
+   "installed_time": null,
+   "bundle_version": null,
+   "bundle_short_version": null,
+   "pinned": false,
+   "pinned_version": null,
+   "outdated": false,
+   "sha256": "0c214da4439c1eb4cea28a3c141ff112d511aa32c67f9d12e91116569c8d8dda",
+   "caveats_rosetta": null,
+   "rename": [],
+   "auto_updates": true,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "tap_git_head": "58112fed33fcfcf1145849aabf3c4d5eef12bb1c",
+   "ruby_source_path": "Casks/f/firefox.rb",
+   "ruby_source_checksum": {
+    "sha256": "1124993fc75989cdac5c9e293f04543ced48aca18bc1112bef119d399af449f8"
+   }
+  },
+  {
+   "token": "firefox@esr",
+   "full_token": "firefox@esr",
+   "old_tokens": [],
+   "tap": "homebrew/cask",
+   "name": [
+    "Mozilla Firefox ESR",
+    "Mozilla Firefox Extended Support Release"
+   ],
+   "desc": "Web browser",
+   "homepage": "https://www.mozilla.org/en-US/firefox/all/#product-desktop-esr",
+   "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/153.6.0esr/mac/en-US/Firefox%20153.6.0esr.dmg",
+   "version": "153.6.0",
+   "autobump": true,
+   "no_autobump_message": null,
+   "skip_livecheck": false,
+   "installed": null,
+   "installed_time": null,
+   "bundle_version": null,
+   "bundle_short_version": null,
+   "pinned": false,
+   "pinned_version": null,
+   "outdated": false,
+   "sha256": "e61f4490ae4c73ba8a98fd3c5682f40c3c3c3089e307018d4341583f605f6828",
+   "caveats_rosetta": null,
+   "rename": [],
+   "auto_updates": true,
+   "deprecated": false,
+   "deprecation_date": null,
+   "deprecation_reason": null,
+   "deprecation_replacement_formula": null,
+   "deprecation_replacement_cask": null,
+   "deprecate_args": null,
+   "disabled": false,
+   "disable_date": null,
+   "disable_reason": null,
+   "disable_replacement_formula": null,
+   "disable_replacement_cask": null,
+   "disable_args": null,
+   "tap_git_head": "58112fed33fcfcf1145849aabf3c4d5eef12bb1c",
+   "ruby_source_path": "Casks/f/firefox@esr.rb",
+   "ruby_source_checksum": {
+    "sha256": "0d0776ef11a0a7e4473524b59bad0a713b7d898e0971f3d0ce815fc1c45d797a"
+   }
+  }
+ ]
+}

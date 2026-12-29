@@ -1,0 +1,4 @@
+.config/ghostty/config
+.gitconfig
+.newfile
+.zshrc

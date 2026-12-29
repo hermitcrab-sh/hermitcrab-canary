@@ -1,0 +1,83 @@
+# 80 random Homebrew packages (ranked 90-400 casks, 90-500 formulae by 30-day installs; seed 20261226) that the
+# rules were never tuned against. Keep it that way: a change that fails here is a finding, not a row to edit.
+# from	acceptable WinGet ids ("-" = nothing should be offered)	how it was judged
+cask:mattermost	Mattermost.MattermostDesktop	right
+cask:moonlight	MoonlightGameStreamingProject.Moonlight	right
+formula:swiftlint	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:yq	MikeFarah.yq	right
+formula:libepoxy	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:gobject-introspection	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:freelens	Freelensapp.Freelens	right
+cask:miro	Miro.Miro	right
+cask:microsoft-auto-update	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:boost	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:proj	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:podman-desktop	RedHat.Podman-Desktop	right
+formula:tbb	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:aws-sdk-cpp	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:libvorbis	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:cxxopts	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:cyberduck	Iterate.Cyberduck	right
+formula:gradle	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:podman	RedHat.Podman	right
+cask:netnewswire	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:tuist	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:docbook-xsl	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:librewolf	LibreWolf.LibreWolf	right
+cask:dotnet-sdk@10	Microsoft.DotNet.SDK.10	right
+formula:shfmt	mvdan.shfmt	right
+formula:railway	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:element	Element.Element	right
+formula:qtdeclarative	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:spirv-llvm-translator	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:openssh	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:bun	Oven-sh.Bun	right
+cask:photocraft	ArtCraft.PhotoCraft	right
+formula:dtc	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:yubico-authenticator	Yubico.Authenticator	right
+cask:font-iosevka	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:cherry-studio	kangfenmao.CherryStudio	right
+cask:logi-options+	Logitech.OptionsPlus	right
+formula:aws-c-http	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:macdown-3000	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:raspberry-pi-imager	RaspberryPiFoundation.RaspberryPiImager	right
+cask:pgadmin4	PostgreSQL.pgAdmin	right
+cask:font-jetbrains-mono-nerd-font	DEVCOM.JetBrainsMonoNerdFont	MISSED: DEVCOM.JetBrainsMonoNerdFont (a repackage)
+formula:virtualenv	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:microsoft-outlook	Microsoft.Outlook	MISSED: Microsoft.Outlook (Outlook for Windows)
+cask:downie	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:opendisplay	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:font-symbols-only-nerd-font	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:bettertouchtool	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:libfido2	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:isl	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:libxslt	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:vagrant	Hashicorp.Vagrant	right
+formula:spirv-headers	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:coderabbit	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:grpc	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:libass	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:rex-app	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:luv	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:md4c	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:p11-kit	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:anaconda	Anaconda.Anaconda3	MISSED: Anaconda.Anaconda3
+formula:hf	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:m4	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:mas	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:monitorcontrol	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:quicklook-video	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:ggml	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:keka	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:libevent	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:headlamp	Headlamp.Headlamp	right
+formula:libheif	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:icu4c@78	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:unity-hub	Unity.UnityHub	right
+formula:blake3	-	WRONG (full data only): blake3 is the C library; b3sum is the CLI from the same repo (Homebrew formula b3sum)
+cask:xcodes-app	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:aws-c-event-stream	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:fizz	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:rscode	-	right: nothing to pair (library, Mac-only or no WinGet package)
+formula:util-linux	-	right: nothing to pair (library, Mac-only or no WinGet package)
+cask:font-source-code-pro	-	right: nothing to pair (library, Mac-only or no WinGet package)

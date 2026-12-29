@@ -1,0 +1,44 @@
+<!-- The command line's autocomplete (design 2a) as a Popup placed on the `:` line's TextBox (Views/Shell/CommandRow):
+     just above it, starting where the word being typed starts. A surface box with a neutral-700 border, a ListBox of
+     the candidates (CommandLineViewModel.Completions, its selection bound to SelectedIndex) with the matched
+     characters lit and their meta at the right, and the footer. The text box keeps keyboard focus; ↑↓ and ⇥ are
+     the shell's, and a click on a candidate accepts it, as ⇥ does. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.CompletionPopup"
+                 x:DataType="sh:ShellViewModel">
+  <ov:OverlayPopup.Styles>
+    <StyleInclude Source="avares://HermitCrab.Tui/Views/Overlays/OverlayStyles.axaml" />
+  </ov:OverlayPopup.Styles>
+
+  <Popup Name="Popup" Placement="TopEdgeAlignedLeft" IsLightDismissEnabled="False">
+    <hc:Pane Classes="popup" Background="{DynamicResource Hc.Surface}">
+      <Grid RowDefinitions="*,1">
+        <ListBox Name="List" Grid.Row="0" Classes="popup" ItemsSource="{Binding CommandLine.Completions}"
+                 SelectedIndex="{Binding CommandLine.SelectedIndex, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="sh:Completion">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Margin="1,0,0,0" Orientation="Horizontal">
+                  <TextBlock Classes="meta" Text="{Binding Meta}" />
+                  <TextBlock Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}"
+                             Text="{Binding Group, Converter={x:Static hs:GroupConverter.Glyph}, StringFormat=' · {0}'}"
+                             IsVisible="{Binding Group, Converter={x:Static ov:OverlayConverters.ShowsGlyph}}" />
+                </StackPanel>
+                <TextBlock Classes="id" TextTrimming="CharacterEllipsis"
+                           ov:Highlight.Text="{Binding Text}"
+                           ov:Highlight.Query="{Binding $parent[ListBox].((sh:ShellViewModel)DataContext).CommandLine.CurrentWord}" />
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="1" Margin="1,0" Classes="dim" TextTrimming="CharacterEllipsis"
+                   Text="⇥ complete · ↑↓ choose · ^p for all commands" />
+      </Grid>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

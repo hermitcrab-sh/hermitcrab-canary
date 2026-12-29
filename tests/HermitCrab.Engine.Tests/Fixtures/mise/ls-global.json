@@ -1,0 +1,91 @@
+{
+  "node": [
+    {
+      "version": "22.11.0",
+      "requested_version": "22",
+      "install_path": "/Users/tester/.local/share/mise/installs/node/22.11.0",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "python": [
+    {
+      "version": "3.14.0",
+      "requested_version": "3.14",
+      "install_path": "/Users/tester/.local/share/mise/installs/python/3.14.0",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    },
+    {
+      "version": "3.13.7",
+      "requested_version": "3.13",
+      "install_path": "/Users/tester/.local/share/mise/installs/python/3.13.7",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": false,
+      "active": false
+    }
+  ],
+  "go": [
+    {
+      "version": "1.24.6",
+      "requested_version": "1.24",
+      "install_path": "/Users/tester/.local/share/mise/installs/go/1.24.6",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "ripgrep": [
+    {
+      "version": "15.1.0",
+      "requested_version": "15",
+      "install_path": "/Users/tester/.local/share/mise/installs/ripgrep/15.1.0",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "npm:prettier": [
+    {
+      "version": "3.6.2",
+      "requested_version": "latest",
+      "install_path": "/Users/tester/.local/share/mise/installs/npm-prettier/3.6.2",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "cargo:eza": [
+    {
+      "version": "0.23.4",
+      "requested_version": "0.23",
+      "install_path": "/Users/tester/.local/share/mise/installs/cargo-eza/0.23.4",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": false,
+      "active": false
+    }
+  ]
+}

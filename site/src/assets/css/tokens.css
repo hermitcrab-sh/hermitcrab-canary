@@ -1,0 +1,50 @@
+/*
+  The Nocturne palette, as the app's own theme file defines it
+  (src/HermitCrab.Tui/Themes/hermitcrab-nocturne.json). Every color on the site is one of
+  these properties: nothing else in the stylesheets names a hex value. Each property is the
+  theme's key (Hc.DriftedFg -> --hc-drifted-fg), so the two stay easy to compare.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Ground and text */
+  --hc-bg: #161826;
+  --hc-surface: #232532;
+  --hc-text: #e9e9ed;
+
+  /* Neutral ramp */
+  --hc-neutral-100: #f3f5fe;
+  --hc-neutral-200: #e4e7f5;
+  --hc-neutral-300: #cfd3e5;
+  --hc-neutral-400: #b2b6ca;
+  --hc-neutral-500: #9397ab;
+  --hc-neutral-600: #75798c;
+  --hc-neutral-700: #595d6c;
+  --hc-neutral-800: #3f424d;
+  --hc-neutral-900: #292b31;
+
+  /* Accent: focus and selection only, never a state */
+  --hc-accent: #9184d9;
+  --hc-accent-100: #f5f4ff;
+  --hc-accent-200: #e7e5fe;
+  --hc-accent-300: #d2cefd;
+  --hc-accent-600: #796cbf;
+  --hc-accent-800: #423a6a;
+  --hc-accent-900: #2b2741;
+
+  /* States: foreground and tinted background */
+  --hc-ok-fg: #72cf8e;
+  --hc-ok-bg: #16321f;
+  --hc-drifted-fg: #f2b95a;
+  --hc-drifted-bg: #3c2a0d;
+  --hc-missing-fg: #f47a81;
+  --hc-missing-bg: #451e20;
+  --hc-manual-fg: #6ac5e8;
+  --hc-manual-bg: #0a3341;
+  --hc-cant-check-fg: #9397ab;
+
+  --hc-brand: #f47a81;
+
+  /* Type */
+  --hc-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}

@@ -1,0 +1,3 @@
+.chezmoiscripts/caps-to-escape.sh
+.chezmoiscripts/install-packages.sh
+.chezmoiscripts/setup.sh

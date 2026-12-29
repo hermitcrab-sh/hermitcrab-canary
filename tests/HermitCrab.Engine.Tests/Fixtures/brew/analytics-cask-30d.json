@@ -1,0 +1,12 @@
+{"category":"cask_install","total_items":14761,"start_date":"2026-11-05","end_date":"2026-12-05","total_count":3977550,"items":[
+{"number":1,"cask":"codex","count":"589,095","percent":"14.81"},
+{"number":6,"cask":"google-chrome","count":"65,007","percent":"1.63"},
+{"number":17,"cask":"firefox","count":"36,755","percent":"0.92"},
+{"number":28,"cask":"ghostty","count":"22,346","percent":"0.56"},
+{"number":50,"cask":"github","count":"13,656","percent":"0.34"},
+{"number":305,"cask":"google-chrome@canary","count":"1,526","percent":"0.04"},
+{"number":487,"cask":"google-chrome@beta","count":"777","percent":"0.02"},
+{"number":747,"cask":"chrome-remote-desktop-host","count":"380","percent":"0.01"},
+{"number":1130,"cask":"firefox@esr","count":"201","percent":"0.01"},
+{"number":1958,"cask":"caligraltd/tap/google-chrome-linux","count":"73","percent":"0"}
+]}

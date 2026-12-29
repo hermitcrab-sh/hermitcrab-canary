@@ -1,0 +1,57 @@
+[
+  {
+    "short": "jq",
+    "backends": [
+      "aqua:jqlang/jq",
+      "asdf:mise-plugins/asdf-jq"
+    ],
+    "bins": [
+      "jq"
+    ],
+    "description": "Command-line JSON processor",
+    "url": "https://github.com/jqlang/jq"
+  },
+  {
+    "short": "node",
+    "backends": [
+      "core:node"
+    ],
+    "bins": [
+      "node",
+      "npm",
+      "npx"
+    ],
+    "description": "Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts (Builtin plugin)",
+    "aliases": [
+      "nodejs"
+    ]
+  },
+  {
+    "short": "ripgrep",
+    "backends": [
+      "aqua:BurntSushi/ripgrep",
+      "asdf:https://gitlab.com/wt0f/asdf-ripgrep"
+    ],
+    "bins": [
+      "rg"
+    ],
+    "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "aliases": [
+      "rg"
+    ]
+  },
+  {
+    "short": "ripgrep-all",
+    "backends": [
+      "aqua:phiresky/ripgrep-all"
+    ],
+    "description": "rga: ripgrep, but also search in PDFs, E-Books, Office documents, zip, tar.gz, etc."
+  },
+  {
+    "short": "usage",
+    "backends": [
+      "aqua:jdx/usage",
+      "asdf:mise-plugins/mise-usage"
+    ]
+  }
+]

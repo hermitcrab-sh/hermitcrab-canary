@@ -1,0 +1,44 @@
+<!-- The TUI's one window: the tab bar, the current screen, the command line and the status bar, over
+     ShellViewModel, with the overlays' popups over them. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+        xmlns:v="clr-namespace:HermitCrab.Tui.Views.Shell"
+        xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+        xmlns:vo="clr-namespace:HermitCrab.Tui.Views.Overlays"
+        xmlns:vl="clr-namespace:HermitCrab.Tui.Views.Log"
+        xmlns:vset="clr-namespace:HermitCrab.Tui.Views.Settings"
+        xmlns:vsp="clr-namespace:HermitCrab.Tui.Views.Spec"
+        xmlns:vst="clr-namespace:HermitCrab.Tui.Views.Startup"
+        xmlns:vp="clr-namespace:HermitCrab.Tui.Views.Pty"
+        xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+        x:Class="HermitCrab.Tui.Views.Shell.ShellWindow"
+        x:DataType="sh:ShellViewModel"
+        Background="{DynamicResource Hc.Bg}"
+        Foreground="{DynamicResource Hc.Text}">
+  <Panel>
+    <Grid Name="Screen" RowDefinitions="1,*,1,1" IsVisible="False">
+      <vb:StatusHeader Grid.Row="0" />
+      <vb:StatusLayouts Grid.Row="1" />
+      <vsp:SpecView Grid.Row="1"
+                    IsVisible="{Binding View, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Spec}" />
+      <vl:LogView Grid.Row="1"
+                  IsVisible="{Binding View, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Log}" />
+      <vset:SettingsView Grid.Row="1"
+                         IsVisible="{Binding View, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Settings}" />
+      <v:CleanupView Grid.Row="1"
+                     IsVisible="{Binding View, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Cleanup}" />
+      <!-- The terminal pane: installs, uninstalls, undos and setup run here, in a pseudo-terminal over the body
+           (Views/Pty/TerminalWork.cs). -->
+      <vp:TerminalPane Name="TerminalPane" Grid.Row="1" IsVisible="False" />
+      <v:CommandRow Name="CommandRow" Grid.Row="2" />
+      <v:StatusBar Grid.Row="3" />
+      <vo:OverlayLayer Grid.Row="0" Grid.RowSpan="4" />
+    </Grid>
+    <!-- Loading, the first-run welcome and the load error: before there's a shell. -->
+    <vst:StartupView Name="Startup" IsVisible="False" />
+    <!-- What to do once there's a repo: over the status screen until it's done. -->
+    <vst:GuideView Name="Guide" IsVisible="False" />
+    <vst:AddItemView Name="AddItem" IsVisible="False" />
+  </Panel>
+</Window>

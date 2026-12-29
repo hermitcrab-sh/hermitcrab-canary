@@ -1,0 +1,59 @@
+<!-- [5] chezmoi diff: the selected dotfile's unified diff in the design's colours, or why there isn't one. For a
+     package or toolchain, which has no diff, it's [5] Plan instead: where it comes from, installed, wanted and newest,
+     and what a fix does with the exact commands it runs (DetailViewModel.Plan).
+     A ScrollViewer that takes focus and scrolls itself, with where it is in the
+     caption (Controls/ScrollCaption). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Status.DiffPane"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Name="Frame" Title="{Binding Status.Detail.ShowsPlan, Converter={x:Static hs:ValueConverters.DiffTitle}}"
+           IsActive="{Binding Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Diff}">
+    <ScrollViewer Name="Scroller" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+      <Panel Margin="1,0">
+        <ItemsControl Name="Plan" IsVisible="{Binding Status.Detail.ShowsPlan}">
+          <ItemsControl.ItemsSource>
+            <MultiBinding Converter="{x:Static hs:MultiConverters.Facts}">
+              <Binding Path="Status.Detail.Plan" />
+              <Binding Path="Status.SelectedItem.Group" FallbackValue="{x:Null}" />
+              <Binding Path="Status.SelectedItem.HasUpdate" FallbackValue="False" />
+            </MultiBinding>
+          </ItemsControl.ItemsSource>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="hs:FactLine">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Left" MinWidth="10" Classes="key" Text="{Binding Key}" />
+                <TextBlock Classes="wrap" Text="{Binding Value}" Foreground="{Binding Foreground}" />
+              </DockPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Panel Name="DiffBody" IsVisible="{Binding !Status.Detail.ShowsPlan}">
+        <TextBlock Classes="dim" Text="Loading the diff…" IsVisible="{Binding Status.Detail.IsLoadingDiff}" />
+        <ItemsControl ItemsSource="{Binding Status.Detail.Diff, Converter={x:Static hs:ValueConverters.DiffLines}}"
+                      IsVisible="{Binding Status.Detail.Diff, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <ItemsControl.ItemTemplate>
+            <!-- Added and removed lines are shaded the full width. -->
+            <DataTemplate x:DataType="hs:DiffLine">
+              <Border Background="{Binding Background}">
+                <TextBlock TextTrimming="{Binding Trimming}" Text="{Binding Text}" Foreground="{Binding Foreground}" />
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock Classes="dim" Text="{Binding Status.SelectedItem, Converter={x:Static hs:ValueConverters.NoDiffReason}}">
+          <TextBlock.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="!Status.Detail.IsLoadingDiff" />
+              <Binding Path="Status.Detail.Diff" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+            </MultiBinding>
+          </TextBlock.IsVisible>
+        </TextBlock>
+        </Panel>
+      </Panel>
+    </ScrollViewer>
+  </hc:Pane>
+</UserControl>

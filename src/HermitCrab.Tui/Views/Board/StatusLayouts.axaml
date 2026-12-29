@@ -1,0 +1,39 @@
+<!-- The Status view's layout switch, by the design's breakpoints: the board on v (not under 60
+     columns), else wide at 120 columns and up, else narrow, and compact under 60. The shell's body rows. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.StatusLayouts"
+             x:DataType="sh:ShellViewModel">
+  <Panel>
+    <vs:WideStatusView>
+      <vs:WideStatusView.IsVisible>
+        <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.ScreenIs}" ConverterParameter="Wide">
+          <Binding Path="View" />
+          <Binding Path="Board" />
+          <Binding Path="Layout" />
+        </MultiBinding>
+      </vs:WideStatusView.IsVisible>
+    </vs:WideStatusView>
+    <vb:NarrowStatusView>
+      <vb:NarrowStatusView.IsVisible>
+        <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.ScreenIs}" ConverterParameter="Narrow">
+          <Binding Path="View" />
+          <Binding Path="Board" />
+          <Binding Path="Layout" />
+        </MultiBinding>
+      </vb:NarrowStatusView.IsVisible>
+    </vb:NarrowStatusView>
+    <vb:BoardView>
+      <vb:BoardView.IsVisible>
+        <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.ScreenIs}" ConverterParameter="Board">
+          <Binding Path="View" />
+          <Binding Path="Board" />
+          <Binding Path="Layout" />
+        </MultiBinding>
+      </vb:BoardView.IsVisible>
+    </vb:BoardView>
+  </Panel>
+</UserControl>
