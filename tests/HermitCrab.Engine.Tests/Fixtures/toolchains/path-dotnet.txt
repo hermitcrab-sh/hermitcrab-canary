@@ -1,0 +1,2 @@
+/opt/homebrew/bin/dotnet	/opt/homebrew/Cellar/dotnet/10.0.400/bin/dotnet
+/usr/local/share/dotnet/dotnet	/usr/local/share/dotnet/dotnet

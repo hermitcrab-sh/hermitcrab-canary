@@ -1,0 +1,29 @@
+<!-- The terminal pane: a command running in a pseudo-terminal, over the body (TerminalPane.axaml.cs). The title is what
+     runs; the caption says whether it's running (with the stop key, also a button) or how it ended. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:vp="clr-namespace:HermitCrab.Tui.Views.Pty"
+             x:Class="HermitCrab.Tui.Views.Pty.TerminalPane"
+             Background="{DynamicResource Hc.Bg}">
+  <UserControl.Styles>
+    <Style Selector="Button.stop">
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Margin" Value="1,0,0,0" />
+    </Style>
+  </UserControl.Styles>
+  <hc:Pane Name="Frame" Margin="0,1,0,0" IsActive="True">
+    <hc:Pane.Caption>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Name="State" Classes="muted" />
+        <Button Name="StopButton" Classes="stop" IsVisible="False">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Classes="hint-key" Text="^]" />
+            <TextBlock Classes="hint-label" Text=" stop" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </hc:Pane.Caption>
+    <vp:TerminalSurface Name="Surface" Margin="1,0" />
+  </hc:Pane>
+</UserControl>

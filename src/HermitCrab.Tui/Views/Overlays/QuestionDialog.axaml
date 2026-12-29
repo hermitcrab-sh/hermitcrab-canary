@@ -1,0 +1,75 @@
+<!-- A yes or no before an item leaves the spec, is uninstalled or is undone (ShellViewModel.Question) as a Popup: an
+     accent-framed box in the middle of the screen, as wide as its content, titled with the question. A short fixed shape:
+     what it does in one line, each command on one line, one line on how it runs, then the answers, Buttons running the
+     shell's AnswerYes, AnswerBoth, AnswerNo and ToggleQuestionDetails, which y, b, n/↵/esc and i run too. Nothing here wraps but the
+     details, which only i shows: the notes, the commands in full and a link. No is the default. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.QuestionDialog"
+                 x:DataType="ov:QuestionContent">
+  <ov:OverlayPopup.Styles>
+    <StyleInclude Source="avares://HermitCrab.Tui/Views/Overlays/OverlayStyles.axaml" />
+  </ov:OverlayPopup.Styles>
+
+  <Popup Name="Popup" Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight"
+         IsLightDismissEnabled="False">
+    <hc:Pane IsActive="True" Title="{Binding Question.Title}" Background="{DynamicResource Hc.Surface}">
+      <Grid Margin="1,0" RowDefinitions="*,1">
+        <ScrollViewer Name="Body" Grid.Row="0" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+          <StackPanel>
+            <TextBlock Classes="value" Text="{Binding What}" />
+            <ItemsControl Margin="2,1,0,0" ItemsSource="{Binding Commands}"
+                          IsVisible="{Binding Commands.Count, Converter={x:Static hs:ValueConverters.IsNonZero}}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Classes="id" Text="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Margin="0,1,0,0" Classes="note" Text="{Binding Footer}"
+                       IsVisible="{Binding Footer, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <ItemsControl Margin="0,1,0,0" ItemsSource="{Binding Details}"
+                          IsVisible="{Binding Details.Count, Converter={x:Static hs:ValueConverters.IsNonZero}}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Classes="value wrap" Text="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+          <Button Name="Yes" Classes="answer" Command="{Binding Yes}"
+                  IsVisible="{Binding Question.Yes, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="y" />
+              <TextBlock Classes="hint-label" Text="{Binding Question.Yes, StringFormat=' {0}'}" />
+            </StackPanel>
+          </Button>
+          <Button Name="Both" Classes="answer" Command="{Binding Both}"
+                  IsVisible="{Binding Question.Both, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="b" />
+              <TextBlock Classes="hint-label" Text="{Binding Question.Both, StringFormat=' {0}'}" />
+            </StackPanel>
+          </Button>
+          <Button Name="No" Classes="answer" Command="{Binding No}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="n" />
+              <TextBlock Classes="hint-label" Text="{Binding NoLabel}" />
+            </StackPanel>
+          </Button>
+          <Button Name="More" Classes="answer" Command="{Binding More}" IsVisible="{Binding Question.HasDetails}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="i" />
+              <TextBlock Classes="hint-label" Text="{Binding MoreLabel}" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

@@ -1,0 +1,63 @@
+<Project>
+
+  <!-- Porta.Pty's native shim linked into the AOT binary, so the tool ships as one file (README.md beside this). Only
+       for a Native AOT publish to macOS, the only platforms the tool ships for; everything else (JIT builds, tests)
+       loads Porta.Pty's own libporta_pty.dylib as before. -->
+
+  <PropertyGroup>
+    <PortaPtyStatic Condition="'$(PortaPtyStatic)' == '' and '$(PublishAot)' == 'true' and $(RuntimeIdentifier.StartsWith('osx-'))">true</PortaPtyStatic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PortaPtyStatic)' == 'true'">
+    <!-- The module name exactly as Porta.Pty's DllImports write it. -->
+    <DirectPInvoke Include="libporta_pty" />
+  </ItemGroup>
+
+  <!-- Compiled for the link's own target triple (ILCompiler's, set in SetupOSSpecificProps), so the object's minimum macOS
+       matches the binary's. One C file: built on every publish rather than tracked for staleness. -->
+  <Target Name="BuildPortaPtyStatic" Condition="'$(PortaPtyStatic)' == 'true'" DependsOnTargets="SetupOSSpecificProps" BeforeTargets="LinkNative">
+    <PropertyGroup>
+      <_PortaPtyDir>$(IntermediateOutputPath)porta_pty/</_PortaPtyDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(_PortaPtyDir)" />
+    <Exec Command="xcrun clang -c -O2 -std=gnu99 -fvisibility=hidden -target $(TargetTriple) &quot;$(MSBuildThisFileDirectory)porta_pty.c&quot; -o &quot;$(_PortaPtyDir)porta_pty.o&quot;" />
+    <Exec Command="xcrun libtool -static -no_warning_for_no_symbols -o &quot;$(_PortaPtyDir)libporta_pty.a&quot; &quot;$(_PortaPtyDir)porta_pty.o&quot;" />
+    <!-- SetupOSSpecificProps has already copied @(NativeLibrary) into @(LinkerArg) by now, so the archive goes into both:
+         LinkerArg puts it on the link line, NativeLibrary into LinkNative's up-to-date check. -->
+    <ItemGroup>
+      <NativeLibrary Include="$(_PortaPtyDir)libporta_pty.a" />
+      <LinkerArg Include="&quot;$(_PortaPtyDir)libporta_pty.a&quot;" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The package's dylib would otherwise ride along beside the binary, and in the RID tool package, unused. -->
+  <Target Name="DropPortaPtyDylib" Condition="'$(PortaPtyStatic)' == 'true'" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libporta_pty.dylib'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Every other build on a Mac (Debug, tests, dotnet run) loads a dylib at run time. It gets this shim too, built
+       as a universal dylib and copied over the package's wherever the build put that (the output root for a RID build,
+       runtimes/osx-*/native/ for a portable one), so what the tests run is what the AOT binary links. Imported by
+       HermitCrab.Cli and HermitCrab.Tui.Tests. -->
+  <PropertyGroup>
+    <PortaPtyDylib Condition="'$(PortaPtyDylib)' == '' and '$(PortaPtyStatic)' != 'true' and $([MSBuild]::IsOSPlatform('OSX'))">true</PortaPtyDylib>
+  </PropertyGroup>
+
+  <Target Name="BuildPortaPtyDylib" Condition="'$(PortaPtyDylib)' == 'true'" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <_PortaPtyPackageDylib Include="@(ReferenceCopyLocalPaths)" Condition="'%(Filename)%(Extension)' == 'libporta_pty.dylib'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_PortaPtyDylibPath>$(IntermediateOutputPath)porta_pty/libporta_pty.dylib</_PortaPtyDylibPath>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)porta_pty/" Condition="'@(_PortaPtyPackageDylib)' != ''" />
+    <Exec Condition="'@(_PortaPtyPackageDylib)' != ''"
+          Command="xcrun clang -dynamiclib -O2 -std=gnu99 -fvisibility=hidden -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -install_name @rpath/libporta_pty.dylib &quot;$(MSBuildThisFileDirectory)porta_pty.c&quot; -o &quot;$(_PortaPtyDylibPath)&quot;" />
+    <!-- One source per destination: a portable build has the package's dylib under each runtimes/osx-*/native/. -->
+    <Copy Condition="'@(_PortaPtyPackageDylib)' != ''" SourceFiles="@(_PortaPtyPackageDylib->'$(_PortaPtyDylibPath)')"
+          DestinationFiles="@(_PortaPtyPackageDylib->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
+  </Target>
+
+</Project>

@@ -1,0 +1,1 @@
+/Users/tester/.cargo/bin/rustc	/Users/tester/.cargo/bin/rustup

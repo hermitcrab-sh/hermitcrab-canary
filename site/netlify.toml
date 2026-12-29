@@ -1,0 +1,55 @@
+# Netlify reads this file from the site's base directory. In the Netlify UI set Base directory to `site`; the
+# paths below are relative to it.
+
+[build]
+  command = "npm run build"  # Netlify runs npm ci first, from package-lock.json
+  publish = "_site"
+  # Build when the site or an installer it serves (../install/install.sh, install.ps1, preview.sh and preview.ps1,
+  # copied to the site's root under the same names) or an example its recipes show (../docs/examples) changes.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ../install/install.sh ../install/install.ps1 ../install/preview.sh ../install/preview.ps1 ../docs/examples"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The site's address, which the one-line install command names. Set SITE_ORIGIN in Netlify's environment
+  # instead once the domain is decided, or change the default in src/_data/site.js.
+
+# Every page: no third-party content, no framing, no referrer beyond the origin. The one script is the site's own
+# /assets/js/site.js (OS detection for the download button, copy buttons on code blocks); nothing runs inline.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The installers: plain text, so a browser shows them rather than downloading them, and cached briefly so a changed
+# script reaches `curl | sh` and `irm | iex` within minutes.
+[[headers]]
+  for = "/install.sh"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/install.ps1"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+[[headers]]
+  for = "/preview.sh"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+[[headers]]
+  for = "/preview.ps1"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# Cached for an hour, not for ever: images keep fixed names. The pages ask for styles and the script with a hash of
+# the file (site.css?v=...), so a deploy that changes one gives it a new URL rather than waiting out the cache.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

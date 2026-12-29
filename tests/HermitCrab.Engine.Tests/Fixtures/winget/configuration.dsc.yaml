@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://aka.ms/configuration-dsc-schema/0.2
+# Spike fixture: one package the runner box has, one pinned to a version it doesn't have, one it lacks.
+properties:
+  configurationVersion: 0.2.0
+  resources:
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: git
+      directives:
+        description: Git
+        allowPrerelease: false
+      settings:
+        id: Git.Git
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: powershell
+      directives:
+        description: PowerShell, pinned to a version that isn't installed
+      settings:
+        id: Microsoft.PowerShell
+        version: 7.4.0.0
+        source: winget
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      id: jq
+      directives:
+        description: jq, not installed on the box
+      settings:
+        id: jqlang.jq
+        source: winget

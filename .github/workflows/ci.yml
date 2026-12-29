@@ -1,0 +1,69 @@
+name: CI
+
+# Builds the solution and runs the Engine, Ui and Tui test projects on every pull request and every push to main.
+#
+# Linux, for the cheapest minutes: the suite is developed on macOS, and release.yml runs it there again before a release,
+# so this is the everyday check, not the last one. chezmoi is installed so the tests that render scripts through it
+# (WindowsFoldersScriptTests, and ToolchainScriptsTests' Chezmoi_renders_...) run instead of coming back inconclusive;
+# they look for it at fixed paths, /usr/local/bin among them, not on PATH. pwsh, sh and shasum, which the rest of
+# ToolchainScriptsTests runs, come with the runner.
+#
+# On a pull request it first checks that no published library version (src/HermitCrab.Engine/Library) was changed or
+# removed against the base branch, which it fetches for that: specs pin those versions, so they never change.
+#
+# No secrets, and nothing is written: the workflow only reads the repository.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run still going for the one before. Each push to main gets a group of its
+# own: a group holds only one waiting run, and a newer one would replace it, skipping that commit.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  CHEZMOI_VERSION: v2.75.0
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      # Specs pin library versions (recipe: tailscale@1), so one published on the base branch never changes or goes away.
+      - name: Published library versions are unchanged
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          python3 -I tools/check-library-published.py FETCH_HEAD
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Into /usr/local/bin, where the render tests look for it.
+      - name: Install chezmoi
+        shell: bash
+        run: |
+          sudo sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin -t "$CHEZMOI_VERSION"
+          /usr/local/bin/chezmoi --version
+          pwsh --version
+          command -v sh shasum
+
+      - name: Build
+        run: dotnet build HermitCrab.slnx --configuration Release -p:ContinuousIntegrationBuild=true
+
+      - name: Test
+        run: dotnet test --solution HermitCrab.slnx --configuration Release --no-build

@@ -1,0 +1,29 @@
+<!-- The board view (v, design 1c, screenshot 05): four equal columns — Drifted, Missing, Can't check, Manual — each
+     a ListBox of cards, one-cell gaps between, the drawer below, and the not-in-setup line under that. Ok items are only counted, in the header. The
+     drawer's height follows the terminal's, and keyboard focus the selection (BoardView.axaml.cs). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.BoardView"
+             x:DataType="sh:ShellViewModel">
+  <Grid Name="Body" Margin="0,1,0,0" RowDefinitions="*,6,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="*,1,*,1,*,1,*">
+      <vb:BoardColumnView Name="Drifted" Grid.Column="0" Group="Drifted" />
+      <vb:BoardColumnView Name="Missing" Grid.Column="2" Group="Missing" />
+      <vb:BoardColumnView Name="CantCheck" Grid.Column="4" Group="CantCheck" />
+      <vb:BoardColumnView Name="Manual" Grid.Column="6" Group="Manual" />
+    </Grid>
+    <vb:BoardDrawer Grid.Row="1" />
+    <!-- Not in setup isn't a state, so it has no column: a line under the drawer says how many, and v goes to the list. -->
+    <TextBlock Grid.Row="2" Margin="1,0" Foreground="{DynamicResource Hc.Accent200}" TextTrimming="CharacterEllipsis"
+               IsVisible="{Binding Status.NotInSetupGroup, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock.Text>
+        <MultiBinding StringFormat="+ not in setup: {0}, left out here: {1}. v shows them in the list.">
+          <Binding Path="Status.NotInSetupGroup.CountText" />
+          <Binding Path="Status.LeftOutGroup.CountText" />
+        </MultiBinding>
+      </TextBlock.Text>
+    </TextBlock>
+  </Grid>
+</UserControl>

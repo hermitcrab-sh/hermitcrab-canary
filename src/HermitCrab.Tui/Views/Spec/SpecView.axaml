@@ -1,0 +1,142 @@
+<!-- The Spec view (] from Status): the spec repo's files as HermitCrab reads them, read-only. [1] Files is a TreeView
+     over Spec.Nodes, as [2] Repo is on the Status screen: the groups (Spec, Packages, mise, chezmoi scripts) fold with
+     ←→, a file for another OS or profile is muted, and its mark says ✓ applies here, + new or ~ changed since the last
+     commit. [2] is the chosen file: a focusable scroll viewer of its lines, numbered, the Status selection's lines on
+     the accent band and the uncommitted ones marked + (or - where lines were taken out). Wide: the two side by side;
+     narrow: the files over the file; compact: the focused pane alone (SpecView.axaml.cs places them).
+     In a repo with profiles each file is tagged with the profiles it's for (shared for every machine's), this
+     machine's in the accent, and so is the first line of an item or template block for other profiles than its file;
+     p steps the filter (all, shared, each profile), named on [1]'s top border, and the file mutes what's not for
+     it. Without profiles there are no tags and no caption: the view is as it was. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:sp="clr-namespace:HermitCrab.Ui.Spec;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Spec.SpecView"
+             x:DataType="sh:ShellViewModel">
+  <UserControl.Styles>
+    <!-- A group's name, above its files. -->
+    <Style Selector="TextBlock.group">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral400}" />
+    </Style>
+    <Style Selector="TextBlock.group.selected">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <!-- A file's mark: ✓ applies here, + new, ~ changed. -->
+    <Style Selector="TextBlock.mark">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.OkFg}" />
+    </Style>
+    <Style Selector="TextBlock.mark.new">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.DiffAddFg}" />
+    </Style>
+    <Style Selector="TextBlock.mark.changed">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.DriftedFg}" />
+    </Style>
+    <!-- The file's lines: the number dim, the text neutral-200; the Status selection's on the accent band. -->
+    <Style Selector="TextBlock.number">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+      <Setter Property="TextAlignment" Value="Right" />
+    </Style>
+    <Style Selector="TextBlock.line">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral200}" />
+    </Style>
+    <Style Selector="Border.item">
+      <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+    </Style>
+    <Style Selector="Border.item TextBlock.number">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+    <Style Selector="Border.item TextBlock.line">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+    </Style>
+    <Style Selector="TextBlock.change">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.DiffAddFg}" />
+    </Style>
+    <Style Selector="TextBlock.change.removed">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.DiffDelFg}" />
+    </Style>
+    <!-- The profiles a file or an item is for; this machine's in the accent. A line not for the filter is muted. -->
+    <Style Selector="TextBlock.tag">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+    </Style>
+    <Style Selector="TextBlock.tag.mine">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent300}" />
+    </Style>
+    <Style Selector="Border.muted TextBlock.line">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral600}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Name="Columns" Margin="0,1,0,0" ColumnDefinitions="40,1,*" RowDefinitions="*,0,0">
+    <hc:Pane Name="FilesPane" Title="[1] Files"
+             IsActive="{Binding Spec.Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Files}">
+      <hc:Pane.Caption>
+        <TextBlock Name="FilesCaption" Classes="muted" TextTrimming="CharacterEllipsis" Text="{Binding Spec.FilesCaption}" />
+      </hc:Pane.Caption>
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="1,0" Classes="muted" TextTrimming="CharacterEllipsis"
+                   Text="{Binding Status.SourceDisplay}" />
+        <TextBlock Name="Legend" DockPanel.Dock="Bottom" Margin="1,0" Classes="dim" TextTrimming="CharacterEllipsis"
+                   Text="✓ applies here · + new · ~ changed" />
+        <TreeView Name="Tree" ItemsSource="{Binding Spec.Nodes}" SelectedItem="{Binding Spec.Selected, Mode=TwoWay}">
+          <TreeView.Styles>
+            <Style Selector="TreeViewItem" x:DataType="sp:SpecNode">
+              <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            </Style>
+          </TreeView.Styles>
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate x:DataType="sp:SpecNode" ItemsSource="{Binding Children}">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="mark"
+                           Classes.new="{Binding Mark, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=+}"
+                           Classes.changed="{Binding Mark, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=~}"
+                           Text="{Binding Mark}" />
+                <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="tag" Classes.mine="{Binding IsMine}"
+                           IsVisible="{Binding Tag, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Tag}" />
+                <TextBlock Classes="file" Classes.group="{Binding IsGroup}" Classes.muted="{Binding IsMuted}"
+                           Classes.selected="{Binding $parent[TreeViewItem].IsSelected}"
+                           TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+              </DockPanel>
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+      </DockPanel>
+    </hc:Pane>
+
+    <hc:Pane Name="FilePane" Grid.Column="2" Title="{Binding Spec.ContentTitle}"
+             IsActive="{Binding Spec.Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Content}">
+      <hc:Pane.Caption>
+        <TextBlock Name="Caption" Classes="muted" TextTrimming="CharacterEllipsis" Text="{Binding Spec.Caption}" />
+      </hc:Pane.Caption>
+      <Panel>
+        <TextBlock Margin="1,0" Classes="note wrap" Text="{Binding Spec.About}"
+                   IsVisible="{Binding Spec.About, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ScrollViewer Name="Scroller" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+          <ItemsControl Name="Lines" ItemsSource="{Binding Spec.Lines}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <VirtualizingStackPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="sp:SpecLine">
+                <Border Classes.item="{Binding IsItem}" Classes.muted="{Binding IsMuted}">
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Width="5" Classes="number" Text="{Binding NumberText}" />
+                    <TextBlock DockPanel.Dock="Left" Width="3" Padding="1,0" Classes="change"
+                               Classes.removed="{Binding ShowsRemoval}" Text="{Binding Change}" />
+                    <TextBlock DockPanel.Dock="Right" Margin="1,0,1,0" Classes="tag" Classes.mine="{Binding IsMine}"
+                               IsVisible="{Binding Tag, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{Binding Tag}" />
+                    <TextBlock Classes="line" TextTrimming="CharacterEllipsis" Text="{Binding Text}" />
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Panel>
+    </hc:Pane>
+  </Grid>
+</UserControl>

@@ -1,0 +1,659 @@
+{
+  "revision": "3d9cf0438b3a9e09cf2d86bd78e9cc974913a1d3",
+  "categories": [
+    "Desktop & appearance",
+    "Start & taskbar",
+    "File Explorer",
+    "Privacy & tracking",
+    "AI & Copilot",
+    "Ads & recommendations",
+    "Apps & defaults",
+    "System & performance",
+    "Updates & security",
+    "Input & accessibility"
+  ],
+  "recommended": [
+    "windows-advertising-id-off",
+    "windows-tailored-experiences-off",
+    "windows-online-speech-off",
+    "windows-input-diagnostics-off",
+    "windows-input-personalization-off",
+    "windows-app-tracking-off",
+    "windows-feedback-frequency-never",
+    "windows-language-sharing-off",
+    "windows-diagnostic-data-minimum",
+    "windows-publish-activities-off",
+    "windows-upload-activities-off",
+    "windows-feedback-prompts-off",
+    "windows-application-telemetry-off",
+    "windows-edge-personalization-off",
+    "windows-edge-diagnostics-off",
+    "windows-welcome-off",
+    "windows-start-suggestions-off",
+    "windows-tips-off",
+    "windows-settings-suggestions-off",
+    "windows-settings-notifications-off",
+    "windows-finish-setup-off",
+    "windows-sync-provider-ads-off",
+    "windows-promoted-apps-off",
+    "windows-suggestion-toasts-off",
+    "windows-mobility-off",
+    "windows-start-account-notifications-off",
+    "windows-backup-reminders-off",
+    "windows-share-promotions-off",
+    "windows-copilot-pin-prompt-off",
+    "windows-get-started-off",
+    "windows-personalized-sites-off",
+    "windows-edge-new-tab-feed-off",
+    "windows-edge-top-sites-off",
+    "windows-edge-shopping-off",
+    "windows-edge-tab-services-off",
+    "windows-edge-error-pages-off",
+    "windows-edge-feedback-off",
+    "windows-edge-recommendations-off",
+    "windows-edge-donations-off",
+    "windows-edge-first-run-off",
+    "windows-edge-rewards-off",
+    "windows-edge-default-browser-off",
+    "windows-edge-default-campaign-off",
+    "windows-edge-spotlight-off",
+    "windows-edge-acrobat-off",
+    "windows-lock-screen-tips-off",
+    "windows-search-suggestions-off",
+    "windows-bing-search-off",
+    "windows-cortana-off",
+    "windows-cortana-consent-off",
+    "windows-store-suggestions-off",
+    "windows-copilot-off",
+    "windows-copilot-user-off",
+    "windows-copilot-device-off",
+    "windows-recall-pin-hidden",
+    "windows-click-to-do-off",
+    "windows-click-to-do-device-off",
+    "windows-ai-service-manual",
+    "windows-widgets-blocked",
+    "windows-chat-hidden",
+    "windows-meet-now-hidden",
+    "windows-file-extensions-shown",
+    "windows-3d-objects-hidden",
+    "windows-standby-ac-disconnected",
+    "windows-standby-dc-disconnected"
+  ],
+  "notes": [
+    "For a one-time restore point, open Create a restore point in Windows and choose Create before applying changes. HermitCrab won't create one.",
+    "Device settings and account policies need individual administrator approval. Windows may ignore policies depending on edition, build or hardware. Some changes need a restart.",
+    "This limits diagnostics and suggestions, including online speech, app tracking and backup reminders. Telemetry services and scheduled tasks stay unchanged.",
+    "Widgets uses a blocking policy. No apps are removed, and Copilot's shell extension and Store database permissions stay unchanged.",
+    "Recall pinning and Click to Do are turned off. Snapshot policies are skipped because Windows can delete existing snapshots.",
+    "Chat and hiding 3D Objects target older builds. AI service startup requires an existing automatic service. Standby network policies only affect PCs with Modern Standby."
+  ],
+  "guidance": [
+    {
+      "slot": "windows-game-mode",
+      "category": "System & performance",
+      "description": "Turn on to prioritize games. Try off if other apps stutter while you play."
+    },
+    {
+      "slot": "windows-mouse-acceleration",
+      "category": "Input & accessibility",
+      "description": "Acceleration moves farther on fast swipes. Constant speed gives repeatable movement."
+    },
+    {
+      "slot": "windows-scrollbars",
+      "category": "Input & accessibility",
+      "description": "Keep scrollbars visible to see your position at a glance. Auto-hide reduces clutter."
+    },
+    {
+      "slot": "windows-bing-search",
+      "category": "Start & taskbar",
+      "description": "Choose on for web results or off for local searches. Newer builds may ignore this preference."
+    },
+    {
+      "slot": "windows-sticky-keys",
+      "category": "Input & accessibility",
+      "description": "Both disable the Shift shortcut. Feedback also allows modifier locking if you later enable Sticky Keys."
+    },
+    {
+      "slot": "windows-battery-percentage",
+      "category": "Start & taskbar",
+      "description": "Show the remaining charge as a number on supported laptops without hovering over the icon."
+    },
+    {
+      "slot": "windows-taskbar-search",
+      "category": "Start & taskbar",
+      "description": "Keep the icon for mouse access. Hide it to save space if you use Win+S."
+    },
+    {
+      "slot": "windows-task-view",
+      "category": "Start & taskbar",
+      "description": "Show the button to switch desktops with the mouse. Hide it if you use Win+Tab."
+    },
+    {
+      "slot": "windows-window-snapping",
+      "category": "Desktop & appearance",
+      "description": "Turn on to tile windows at screen edges. Turn off for free placement near the edges."
+    },
+    {
+      "slot": "windows-end-task-on-taskbar",
+      "category": "Start & taskbar",
+      "description": "Show a shortcut to force quit frozen apps. Ending a task can discard unsaved work."
+    },
+    {
+      "slot": "windows-recall-pin",
+      "category": "AI & Copilot",
+      "description": "Hiding the pin does not stop snapshot collection. Snapshot policies are skipped because Windows can delete existing snapshots."
+    }
+  ],
+  "administrator": [
+    {
+      "id": "windows-long-paths-off",
+      "category": "Administrator",
+      "description": "Enable long paths for compatible apps working with deep folders. You may need to restart Windows."
+    },
+    {
+      "id": "windows-long-paths-on",
+      "category": "Administrator",
+      "description": "Enable long paths for compatible apps working with deep folders. You may need to restart Windows."
+    },
+    {
+      "id": "windows-verbose-logon-off",
+      "category": "Administrator",
+      "description": "Turn on to see startup and shutdown progress in detail. Turn off for the usual short messages."
+    },
+    {
+      "id": "windows-verbose-logon-on",
+      "category": "Administrator",
+      "description": "Turn on to see startup and shutdown progress in detail. Turn off for the usual short messages."
+    },
+    {
+      "id": "windows-login-blur-off",
+      "category": "Administrator",
+      "description": "Turn off for a clear sign-in background or on to blur it. Organization policies may override this."
+    },
+    {
+      "id": "windows-login-blur-on",
+      "category": "Administrator",
+      "description": "Turn off for a clear sign-in background or on to blur it. Organization policies may override this."
+    },
+    {
+      "id": "windows-widgets-blocked",
+      "category": "Administrator",
+      "description": "Windows 11 Pro or higher. Allow or block the Widgets board and taskbar entry for everyone. If Windows won't let apps set it, Group Policy can."
+    },
+    {
+      "id": "windows-widgets-allowed",
+      "category": "Administrator",
+      "description": "Windows 11 Pro or higher. Allow or block the Widgets board and taskbar entry for everyone. If Windows won't let apps set it, Group Policy can."
+    },
+    {
+      "id": "windows-clipboard-history-blocked",
+      "category": "Administrator",
+      "description": "Windows Pro or higher. Allow users to opt into Win+V history or block it on shared PCs. Ordinary paste still works."
+    },
+    {
+      "id": "windows-clipboard-history-allowed",
+      "category": "Administrator",
+      "description": "Windows Pro or higher. Allow users to opt into Win+V history or block it on shared PCs. Ordinary paste still works."
+    },
+    {
+      "id": "windows-clipboard-sync-blocked",
+      "category": "Administrator",
+      "description": "Windows Pro or higher. Allow users to opt into syncing copied text or block sync to keep it on this PC."
+    },
+    {
+      "id": "windows-clipboard-sync-allowed",
+      "category": "Administrator",
+      "description": "Windows Pro or higher. Allow users to opt into syncing copied text or block sync to keep it on this PC."
+    },
+    {
+      "id": "windows-settings-home-page-on",
+      "category": "Administrator",
+      "description": "Show or hide the Home page of the Settings app for your account. Windows keeps it as a policy, so changing it needs administrator approval."
+    },
+    {
+      "id": "windows-settings-home-page-off",
+      "category": "Administrator",
+      "description": "Show or hide the Home page of the Settings app for your account. Windows keeps it as a policy, so changing it needs administrator approval."
+    },
+    {
+      "id": "windows-search-suggestions-off",
+      "category": "Start & taskbar",
+      "description": "Disable Bing suggestions for your account. This can also hide search history."
+    },
+    {
+      "id": "windows-copilot-user-off",
+      "category": "AI & Copilot",
+      "description": "Disable Windows Copilot where supported. Keeps the app."
+    },
+    {
+      "id": "windows-click-to-do-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableClickToDo for your account where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-meet-now-hidden",
+      "category": "Start & taskbar",
+      "description": "Hide Meet Now on older taskbars through build 22621."
+    },
+    {
+      "id": "windows-desktop-spotlight-disabled",
+      "category": "Desktop & appearance",
+      "description": "Control the collection independently of the desktop icon."
+    },
+    {
+      "id": "windows-desktop-spotlight-allowed",
+      "category": "Desktop & appearance",
+      "description": "Control the collection independently of the desktop icon."
+    },
+    {
+      "id": "windows-start-recommended-off",
+      "category": "Start & taskbar",
+      "description": "Hide the Recommended section in Start where supported."
+    },
+    {
+      "id": "windows-start-all-apps-visibility-hidden",
+      "category": "Start & taskbar",
+      "description": "Hide All apps without changing its layout."
+    },
+    {
+      "id": "windows-diagnostic-data-minimum",
+      "category": "Privacy & tracking",
+      "description": "Request the lowest diagnostic data level the Windows edition permits."
+    },
+    {
+      "id": "windows-publish-activities-off",
+      "category": "Privacy & tracking",
+      "description": "Set PublishUserActivities for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-upload-activities-off",
+      "category": "Privacy & tracking",
+      "description": "Set UploadUserActivities for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-feedback-prompts-off",
+      "category": "Privacy & tracking",
+      "description": "Set DoNotShowFeedbackNotifications for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-application-telemetry-off",
+      "category": "Privacy & tracking",
+      "description": "Set AITEnable for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-personalization-off",
+      "category": "Privacy & tracking",
+      "description": "Set PersonalizationReportingEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-diagnostics-off",
+      "category": "Privacy & tracking",
+      "description": "Set DiagnosticData for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-copilot-pin-prompt-off",
+      "category": "Ads & recommendations",
+      "description": "Set DisableCopilotPinScreen for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-get-started-off",
+      "category": "Ads & recommendations",
+      "description": "Set DisableGetStarted for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-personalized-sites-off",
+      "category": "Ads & recommendations",
+      "description": "Set HideRecommendedPersonalizedSites for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-new-tab-feed-off",
+      "category": "Ads & recommendations",
+      "description": "Set NewTabPageContentEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-top-sites-off",
+      "category": "Ads & recommendations",
+      "description": "Set NewTabPageHideDefaultTopSites for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-shopping-off",
+      "category": "Ads & recommendations",
+      "description": "Set EdgeShoppingAssistantEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-tab-services-off",
+      "category": "Ads & recommendations",
+      "description": "Set TabServicesEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-error-pages-off",
+      "category": "Ads & recommendations",
+      "description": "Set AlternateErrorPagesEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-feedback-off",
+      "category": "Ads & recommendations",
+      "description": "Set UserFeedbackAllowed for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-recommendations-off",
+      "category": "Ads & recommendations",
+      "description": "Set ShowRecommendationsEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-donations-off",
+      "category": "Ads & recommendations",
+      "description": "Set WalletDonationEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-first-run-off",
+      "category": "Ads & recommendations",
+      "description": "Set HideFirstRunExperience for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-rewards-off",
+      "category": "Ads & recommendations",
+      "description": "Set ShowMicrosoftRewards for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-default-browser-off",
+      "category": "Ads & recommendations",
+      "description": "Set DefaultBrowserSettingEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-default-campaign-off",
+      "category": "Ads & recommendations",
+      "description": "Set DefaultBrowserSettingsCampaignEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-spotlight-off",
+      "category": "Ads & recommendations",
+      "description": "Set SpotlightExperiencesAndRecommendationsEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-acrobat-off",
+      "category": "Ads & recommendations",
+      "description": "Set ShowAcrobatSubscriptionButton for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-cortana-off",
+      "category": "Start & taskbar",
+      "description": "Set AllowCortana for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-cortana-consent-off",
+      "category": "Start & taskbar",
+      "description": "Set CortanaConsent for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-copilot-device-off",
+      "category": "AI & Copilot",
+      "description": "Set TurnOffWindowsCopilot for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-click-to-do-device-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableClickToDo for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-ai-service-manual",
+      "category": "AI & Copilot",
+      "description": "Switch the installed Windows AI service from automatic to manual startup. Does not stop a running service."
+    },
+    {
+      "id": "windows-standby-ac-disconnected",
+      "category": "System & performance",
+      "description": "Disconnect networking while plugged in on PCs with Modern Standby. Background updates may wait."
+    },
+    {
+      "id": "windows-standby-dc-disconnected",
+      "category": "System & performance",
+      "description": "Disconnect networking on battery on PCs with Modern Standby. Messages may arrive later."
+    },
+    {
+      "id": "windows-location-off",
+      "category": "Privacy & tracking",
+      "description": "Block location for all users. This can affect maps and device recovery."
+    },
+    {
+      "id": "windows-game-dvr-off",
+      "category": "Apps & defaults",
+      "description": "Set AllowGameDVR for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-settings-365-off",
+      "category": "Ads & recommendations",
+      "description": "Set DisableConsumerAccountStateContent for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-boost-off",
+      "category": "Apps & defaults",
+      "description": "Set StartupBoostEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-background-off",
+      "category": "Apps & defaults",
+      "description": "Set BackgroundModeEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-fast-startup-off",
+      "category": "System & performance",
+      "description": "Set HiberbootEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-early-updates-off",
+      "category": "Updates & security",
+      "description": "Set IsContinuousInnovationOptedIn for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-device-metadata-off",
+      "category": "Apps & defaults",
+      "description": "Set PreventDeviceMetadataFromNetwork for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-device-coinstallers-off",
+      "category": "Apps & defaults",
+      "description": "Block device co-installers. Some peripherals may need manual setup."
+    },
+    {
+      "id": "windows-firmware-apps-off",
+      "category": "Apps & defaults",
+      "description": "Block software delivered through the Windows Platform Binary Table. Check vendor requirements first."
+    },
+    {
+      "id": "windows-edge-copilot-cdp-off",
+      "category": "AI & Copilot",
+      "description": "Set CopilotCDPPageContext for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-copilot-context-off",
+      "category": "AI & Copilot",
+      "description": "Set CopilotPageContext for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-sidebar-off",
+      "category": "AI & Copilot",
+      "description": "Set HubsSidebarEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-copilot-icon-off",
+      "category": "AI & Copilot",
+      "description": "Set Microsoft365CopilotChatIconEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-entra-context-off",
+      "category": "AI & Copilot",
+      "description": "Set EdgeEntraCopilotPageContext for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-history-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set EdgeHistoryAISearchEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-compose-off",
+      "category": "AI & Copilot",
+      "description": "Set ComposeInlineEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-local-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set GenAILocalFoundationalModelSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-bing-chat-off",
+      "category": "AI & Copilot",
+      "description": "Set NewTabPageBingChatEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-ai-apis-off",
+      "category": "AI & Copilot",
+      "description": "Set BuiltInAIAPIsEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-ai-themes-off",
+      "category": "AI & Copilot",
+      "description": "Set AIGenThemesEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-edge-history-sharing-off",
+      "category": "AI & Copilot",
+      "description": "Set ShareBrowsingHistoryWithCopilotSearchAllowed for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-ai-mode-off",
+      "category": "AI & Copilot",
+      "description": "Set AIModeSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-autofill-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set AutofillPredictionSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-suggestions-off",
+      "category": "AI & Copilot",
+      "description": "Set ChromeSuggestionsSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-ai-themes-off",
+      "category": "AI & Copilot",
+      "description": "Set CreateThemesSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-devtools-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set DevToolsGenAiSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-gemini-fill-off",
+      "category": "AI & Copilot",
+      "description": "Set FindAndFillWithGeminiSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-gemini-off",
+      "category": "AI & Copilot",
+      "description": "Set GeminiSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-gemini-spark-off",
+      "category": "AI & Copilot",
+      "description": "Set GeminiSparkSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-local-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set GenAILocalFoundationalModelSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-writing-off",
+      "category": "AI & Copilot",
+      "description": "Set HelpMeWriteSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-history-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set HistorySearchSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-content-sharing-off",
+      "category": "AI & Copilot",
+      "description": "Set SearchContentSharingSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-tab-sharing-off",
+      "category": "AI & Copilot",
+      "description": "Set SmartTabSharingSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-tab-compare-off",
+      "category": "AI & Copilot",
+      "description": "Set TabCompareSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-ai-chat-off",
+      "category": "AI & Copilot",
+      "description": "Set ThirdPartyAiChatSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-chrome-voice-off",
+      "category": "AI & Copilot",
+      "description": "Set VoiceTypingSettings for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-paint-cocreator-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableCocreator for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-paint-fill-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableGenerativeFill for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-paint-creator-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableImageCreator for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-paint-erase-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableGenerativeErase for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-paint-background-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableRemoveBackground for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-notepad-ai-off",
+      "category": "AI & Copilot",
+      "description": "Set DisableAIFeatures for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-brave-wallet-off",
+      "category": "Apps & defaults",
+      "description": "Set BraveWalletDisabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-brave-chat-off",
+      "category": "AI & Copilot",
+      "description": "Set BraveAIChatEnabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-brave-rewards-off",
+      "category": "Apps & defaults",
+      "description": "Set BraveRewardsDisabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-brave-talk-off",
+      "category": "Apps & defaults",
+      "description": "Set BraveTalkDisabled for all users where supported. Undo restores the previous value."
+    },
+    {
+      "id": "windows-brave-news-off",
+      "category": "Apps & defaults",
+      "description": "Set BraveNewsDisabled for all users where supported. Undo restores the previous value."
+    }
+  ]
+}

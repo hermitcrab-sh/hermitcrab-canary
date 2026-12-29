@@ -1,0 +1,30 @@
+<!-- The ? help as a Popup: an accent-framed box in the middle of the screen, the navigation keys, a blank row, then
+     every command with a key, in a ScrollViewer that takes keyboard focus while it's open. Any key closes it
+     (ShellViewModel); what's on it comes from OverlayContentBuilder.Help. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.HelpDialog"
+                 x:DataType="ov:HelpContent">
+  <Popup Name="Popup" Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight"
+         IsLightDismissEnabled="False">
+    <hc:Pane IsActive="True" Title="Keys" Background="{DynamicResource Hc.Surface}">
+      <hc:Pane.Caption>
+        <TextBlock Classes="dim" Text="any key closes" />
+      </hc:Pane.Caption>
+      <ScrollViewer Name="Body" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+        <ItemsControl Margin="1,0" ItemsSource="{Binding Rows}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="ov:HelpRow">
+              <Grid ColumnDefinitions="9,*">
+                <TextBlock Grid.Column="0" Classes="hint-key" Text="{Binding Key}" />
+                <TextBlock Grid.Column="1" Classes="hint-label" TextTrimming="CharacterEllipsis" Text="{Binding Label}" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

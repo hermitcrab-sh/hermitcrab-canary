@@ -1,0 +1,11 @@
+{
+  "node": [
+    { "version": "22.11.0", "requested_version": "22", "install_path": "/Users/tester/.local/share/mise/installs/node/22.11.0",
+      "source": { "type": "mise.toml", "path": "/Users/tester/.config/mise/config.toml" }, "installed": true, "active": true },
+    { "version": "20.18.1", "install_path": "/Users/tester/.local/share/mise/installs/node/20.18.1", "installed": true, "active": false }
+  ],
+  "rust": [
+    { "version": "stable", "requested_version": "stable", "install_path": "/Users/tester/.rustup/toolchains/stable-aarch64-apple-darwin",
+      "source": { "type": "mise.toml", "path": "/Users/tester/.config/mise/config.toml" }, "installed": true, "active": true }
+  ]
+}

@@ -1,0 +1,15 @@
+/Users/tester/.local/state/fnm_multishells/2174_1794342017488/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/2172_1794342017475/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/opt/homebrew/bin/node	/opt/homebrew/Cellar/node/26.12.1/bin/node
+/Users/tester/.local/state/fnm_multishells/1908_1794341976514/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/1903_1794341976490/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/83890_1794322858685/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/83883_1794322858651/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/83662_1794322841659/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/83660_1794322841644/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/51038_1794275224800/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/51036_1794275224782/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/3993_1793407930998/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/3991_1793407930980/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/40558_1794274037576/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node
+/Users/tester/.local/state/fnm_multishells/40556_1794274037563/bin/node	/Users/tester/.local/share/fnm/node-versions/v24.16.0/installation/bin/node

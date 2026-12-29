@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!-- Microsoft Testing Platform rather than the VSTest bridge: the test project is its own executable. -->
+    <OutputType>Exe</OutputType>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="MSTest" Version="4.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+    <Using Include="AwesomeAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Real tool output captured on real machines; see each folder's README for how. -->
+    <None Include="../../tools/update-tweaks.py" Link="Fixtures/update-tweaks.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/HermitCrab.Engine/Setup/windows-settings.json" Link="Fixtures/windows-settings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/HermitCrab.Engine/Setup/windows-apps.json" Link="Fixtures/windows-apps.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/windows-settings.md" Link="Fixtures/windows-settings.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/examples/*.yaml" Link="Fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- What has been published of the library: PublishedLibraryTests holds library.json to it. -->
+    <None Include="../../src/HermitCrab.Engine/Library/published.lock" Link="Fixtures/published.lock" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\HermitCrab.Engine\HermitCrab.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

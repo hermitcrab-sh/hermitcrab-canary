@@ -1,0 +1,55 @@
+{
+  "dotnet": [
+    {
+      "version": "9.0.321",
+      "requested_version": "9",
+      "install_path": "/Users/tester/.local/share/mise/installs/dotnet/9.0.321",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "symlinked_to": "/Users/tester/.local/share/mise/installs/dotnet/9.0.321",
+      "installed": true,
+      "active": true
+    }
+  ],
+  "node": [
+    {
+      "version": "22.23.5",
+      "requested_version": "22",
+      "install_path": "/Users/tester/.local/share/mise/installs/node/22.23.5",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "python": [
+    {
+      "version": "3.12.16",
+      "requested_version": "3.12",
+      "install_path": "/Users/tester/.local/share/mise/installs/python/3.12.16",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ],
+  "shfmt": [
+    {
+      "version": "3.14.1",
+      "requested_version": "3",
+      "install_path": "/Users/tester/.local/share/mise/installs/shfmt/3.14.1",
+      "source": {
+        "type": "mise.toml",
+        "path": "/Users/tester/.config/mise/config.toml"
+      },
+      "installed": true,
+      "active": true
+    }
+  ]
+}

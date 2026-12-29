@@ -1,0 +1,4 @@
+stable-aarch64-apple-darwin (active, default)
+nightly-aarch64-apple-darwin
+1.88-aarch64-apple-darwin
+1.95.0-aarch64-apple-darwin

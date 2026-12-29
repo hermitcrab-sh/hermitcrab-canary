@@ -1,0 +1,14 @@
+The `msstore` source requires that you view the following agreements before using.
+Terms of Transaction: https://aka.ms/microsoft-store-terms-of-transaction
+The source requires the current machine's 2-letter geographic region to be sent to the backend service to function properly (ex. "US").
+
+Name             Id                      Version Match        Source
+--------------------------------------------------------------------
+IndexSearch      Abyss116.IndexSearch    0.5.0   Tag: ripgrep winget
+Searchmonkey III Axonara.Searchmonkey    0.4.2   Tag: ripgrep winget
+RipGrep GNU      BurntSushi.ripgrep.GNU  16.0.0  Tag: ripgrep winget
+RipGrep MSVC     BurntSushi.ripgrep.MSVC 16.0.0  Tag: ripgrep winget
+ugrep            Genivia.ugrep           7.8.5   Tag: ripgrep winget
+Glint            shadijhade.Glint        0.18.2  Tag: ripgrep winget
+trg              Tokalang.trg            0.22.0  Tag: ripgrep winget
+scout            willibrandon.scout      0.8.0   Tag: ripgrep winget

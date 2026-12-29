@@ -1,0 +1,33 @@
+<!-- A fix of the selected item (FixProgress), as every detail shows it: the shared spinner while it lasts, or the glyph it
+     ended with, and what is happening or how it ended in words, in its stage's colour; then chezmoi's latest lines, one
+     row each, and where the rest of its output is. The detail pane, the narrow and compact detail and the board's drawer
+     all use it. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Status.FixProgressView"
+             x:DataType="st:FixProgress">
+  <StackPanel>
+    <DockPanel>
+      <Panel DockPanel.Dock="Left" Width="2">
+        <TextBlock Classes="busy" IsVisible="{Binding IsActive}"
+                   Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+        <TextBlock IsVisible="{Binding !IsActive}"
+                   Text="{Binding Stage, Converter={x:Static hs:FixConverters.Glyph}}"
+                   Foreground="{Binding Stage, Converter={x:Static hs:FixConverters.Brush}}" />
+      </Panel>
+      <TextBlock Classes="wrap" Text="{Binding Text}" Foreground="{Binding Stage, Converter={x:Static hs:FixConverters.Brush}}" />
+    </DockPanel>
+    <ItemsControl Margin="2,0,0,0" ItemsSource="{Binding Output}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="x:String">
+          <TextBlock Classes="dim" TextTrimming="CharacterEllipsis" Text="{Binding}" />
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock Margin="2,0,0,0" Classes="dim wrap" Text="{Binding LogNote}"
+               IsVisible="{Binding LogNote, Converter={x:Static ObjectConverters.IsNotNull}}" />
+  </StackPanel>
+</UserControl>

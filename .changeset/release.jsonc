@@ -1,0 +1,21 @@
+{
+  // shiprig release pipeline. Building and publishing are DELEGATED TO CI: pushing the tag v<version> triggers
+  // .github/workflows/release.yml, which tests, compiles hermitcrab ahead of time for each Mac and Windows PC, and
+  // attaches the archives to a GitHub Release for the tag (docs/releasing.md).
+  //
+  // version: consume the changesets, bump <Version> in src/HermitCrab.Cli/HermitCrab.Cli.csproj, write CHANGELOG.md.
+  // commit:  commit the bump and the CHANGELOG together.
+  // tag:     tag v<version> (the tagTemplate in config.json).
+  // push:    push the commit and the tag; the tag starts the release workflow.
+  //
+  // No publish step and no release step: HermitCrab is not on any NuGet feed, and the GitHub Release is the
+  // workflow's, made once the binaries are built. shiprig has no way to mark a .NET package as tag-only, so
+  // `shiprig publish` would still try nuget.org; leave it out of `order`. config.json turns trusted publishing off, so
+  // it has no credential to push with.
+  "tool": "shiprig",
+  "order": ["version", "commit", "tag", "push"],
+  "steps": {
+    // Pause before the tag leaves the machine: it starts a public release.
+    "push": { "confirm": true }
+  }
+}

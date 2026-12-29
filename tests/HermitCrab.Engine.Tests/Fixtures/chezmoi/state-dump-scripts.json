@@ -1,0 +1,35 @@
+{
+  "entryState": {
+    "/home/tester/.chezmoiscripts/caps-to-escape.sh": {
+      "contentsSHA256": "030b7b753bdd2499ddd554c867c26ca2daa00c59e98d12bbe6082cf340464592",
+      "type": "script"
+    },
+    "/home/tester/.chezmoiscripts/install-packages.sh": {
+      "contentsSHA256": "22cd6abead5d2bb96df715cf60fa5bb37e97c1c8d2cda293733e067d8ec0b91b",
+      "type": "script"
+    },
+    "/home/tester/.chezmoiscripts/setup.sh": {
+      "contentsSHA256": "65c29e7c80984dbb5279db10f37e74bcf2c44c7910f1cde65f09cbeddc4149d1",
+      "type": "script"
+    },
+    "/home/tester/.zshrc": {
+      "contentsSHA256": "bd0f56b7a693b0d2ff0a98c8fc0bdc1e3cd558ba57afb607615bfb2a637d22b0",
+      "mode": 420,
+      "type": "file"
+    }
+  },
+  "scriptState": {
+    "030b7b753bdd2499ddd554c867c26ca2daa00c59e98d12bbe6082cf340464592": {
+      "name": ".chezmoiscripts/caps-to-escape.sh",
+      "runAt": "2026-10-25T23:46:38.742834Z"
+    },
+    "22cd6abead5d2bb96df715cf60fa5bb37e97c1c8d2cda293733e067d8ec0b91b": {
+      "name": ".chezmoiscripts/install-packages.sh",
+      "runAt": "2026-10-25T23:46:38.339365Z"
+    },
+    "65c29e7c80984dbb5279db10f37e74bcf2c44c7910f1cde65f09cbeddc4149d1": {
+      "name": ".chezmoiscripts/setup.sh",
+      "runAt": "2026-10-25T23:46:39.062558Z"
+    }
+  }
+}

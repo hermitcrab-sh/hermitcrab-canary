@@ -1,0 +1,11 @@
+Warning: Formulae dependency graph sorting found a circular dependency:
+  libtiff, webp
+This is usually caused by stale dependency data in installed keg tabs.
+If it persists, run the following commands and try again:
+  brew update
+  brew uninstall --ignore-dependencies --force libtiff webp
+  brew install libtiff webp
+brew bundle can't satisfy your Brewfile's dependencies.
+→ Cask hermitcrab-no-such-cask needs to be installed.
+→ Formula cowsay needs to be installed.
+Satisfy missing dependencies with `brew bundle install`.

@@ -1,0 +1,45 @@
+<Project>
+
+  <!-- A Native AOT publish for Windows (win-x64, win-arm64) compiles in Consolonia.PlatformSupport's Win32 console,
+       which calls Vanara 4.0.4. ILC finds exactly two trim warnings in Vanara and nothing else, from Consolonia or from
+       HermitCrab (docs/windows.md has the list and how it was found). With TreatWarningsAsErrors they fail the publish.
+
+       This lets those two codes through, as warnings that still print, as narrowly as ILC allows:
+       - only for a Windows target, and only on ILC's command line;
+       - of the packages, only Vanara.Core and Vanara.PInvoke.Shared have their warnings listed one by one. Every other
+         package keeps the SDK's default of one IL2104 per assembly, which stays an error, so a new trim warning in
+         any other package (a newer Consolonia, another Vanara assembly) still fails the publish;
+       - ILC's switch for it (nowarnaserr) can't be given per assembly, and the SDK already lists HermitCrab's own
+         assemblies' warnings one by one, so an IL2070 or IL2075 that only ILC finds in HermitCrab's code would pass
+         too. What guards HermitCrab's code is the C# compiler's trim analyzers (IsAotCompatible, PublishAot), which
+         still fail on both codes in every build.
+       A Vanara bump means reading the publish's warnings again: a new IL2070 or IL2075 in these two would pass.
+
+       Why each is safe:
+       - IL2075, Vanara.PInvoke.HRESULT.GetException(string): given a non-empty message, it re-creates the framework
+         exception through Type.GetConstructor(string), and under Native AOT that throws a NullReferenceException
+         instead (the constructor is trimmed; shown on Windows). With null it returns the exception
+         Marshal.GetExceptionForHR made, which works. The only caller compiled into hermitcrab.exe is
+         Win32Error.GetException from Consolonia.GuiCS's WindowsConsole.set_ConsoleMode, which passes null, and no
+         Consolonia call passes a message (WindowsConsoleBuffer, Win32Console, WindowsConsole), so that line never
+         runs here. HermitCrab must not call Vanara's GetException or ThrowIfFailed with a message itself.
+       - IL2070, Vanara.Extensions.Reflection.ReflectionExtensions.InheritsFrom(Type, Type): reached only from
+         HANDLEConverter.CanConvertFrom, a TypeConverter that HWND names in [TypeConverter]. ILC keeps it because
+         HWND's attribute is in metadata (Consolonia calls GetConsoleWindow). Only TypeDescriptor.GetConverter on
+         HWND or another Vanara handle runs it: Avalonia's value conversion would, for a binding to or from a Win32
+         handle, and HermitCrab binds none. Even then it works under Native AOT: GetConverter(typeof(HWND)) and
+         CanConvertFrom gave the right answers on Windows. The warning is that a trimmed interface could be missing
+         from GetInterfaces, which can only turn a "can convert" into "can't". -->
+  <Target Name="AllowVanaraTrimWarnings" AfterTargets="PrepareForILLink"
+          Condition="'$(PublishAot)' == 'true' and $(RuntimeIdentifier.StartsWith('win-'))">
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="'%(Filename)' == 'Vanara.Core' or '%(Filename)' == 'Vanara.PInvoke.Shared'">
+        <TrimmerSingleWarn>false</TrimmerSingleWarn>
+      </ManagedAssemblyToLink>
+    </ItemGroup>
+    <PropertyGroup>
+      <WarningsNotAsErrors>$(WarningsNotAsErrors);IL2070;IL2075</WarningsNotAsErrors>
+    </PropertyGroup>
+  </Target>
+
+</Project>

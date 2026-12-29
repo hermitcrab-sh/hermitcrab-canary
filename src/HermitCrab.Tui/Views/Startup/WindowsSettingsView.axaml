@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:su="clr-namespace:HermitCrab.Ui.Setup;assembly=HermitCrab.Ui"
+             x:Class="HermitCrab.Tui.Views.Startup.WindowsSettingsView"
+             x:DataType="su:WindowsSettingsPicker" Focusable="True">
+  <UserControl.Styles>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="1,0" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent100}" />
+      <Setter Property="Background" Value="{DynamicResource Hc.Surface}" />
+    </Style>
+    <Style Selector="CheckBox:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.OkFg}" />
+    </Style>
+    <Style Selector="TextBlock.accent">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid Margin="1,0" RowDefinitions="Auto,*,Auto,1">
+    <DockPanel>
+      <Button Name="Back" DockPanel.Dock="Right" Content="Esc Back" />
+      <Button Name="Review" DockPanel.Dock="Right" Content="{Binding ReviewText}" IsEnabled="{Binding HasChanges}" IsVisible="{Binding Browsing}" />
+      <Button Name="Confirm" DockPanel.Dock="Right" Content="Y Save to profile" IsVisible="{Binding IsReview}" />
+      <Button Name="Preset" HorizontalAlignment="Left" Content="p Win11Debloat Recommended" IsVisible="{Binding CanPreview}" />
+      <TextBlock Classes="accent" Text="{Binding Heading}" TextTrimming="CharacterEllipsis" IsVisible="{Binding !CanPreview}" />
+    </DockPanel>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" IsVisible="{Binding ShowsNotes}">
+      <StackPanel Margin="1,1">
+        <TextBlock Classes="accent wrap" Text="{Binding Attribution}" />
+        <TextBlock Classes="wrap" Text="Preview only. Existing choices stay unless you select a replacement." />
+        <TextBlock Classes="wrap" Text="Hiding the Recall pin leaves snapshot capture unchanged." />
+      </StackPanel>
+      <ScrollViewer Name="Notes" Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+        <TextBlock Classes="wrap" Margin="1,0" Text="{Binding Notes}" />
+      </ScrollViewer>
+      <Button Name="Customize" Grid.Row="2" HorizontalAlignment="Left" Content="Enter Customize settings" IsEnabled="{Binding CanCustomize}" />
+    </Grid>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" IsVisible="{Binding ShowsRows}">
+      <Border Classes="field" Classes.editing="{Binding SearchFocused}" BorderThickness="1" IsVisible="{Binding Browsing}">
+        <TextBox Name="Search" Classes="field" Text="{Binding Query, Mode=TwoWay}" Margin="1,0"
+                 PlaceholderText="Search Windows settings · ads, Bing, spyware…" />
+      </Border>
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+        <Grid Name="Sidebar" Width="26" RowDefinitions="1,*" Margin="0,0,1,0">
+          <TextBlock Classes="label" Classes.editing="{Binding CategoriesFocused}" Text="  Categories" />
+          <ListBox Name="Sections" Grid.Row="1" ItemsSource="{Binding Sections}" SelectedItem="{Binding Section, Mode=TwoWay}" Focusable="False">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          </ListBox>
+        </Grid>
+        <Grid Grid.Column="1" RowDefinitions="Auto,1,*">
+          <StackPanel Name="Compact" Orientation="Horizontal">
+            <Button Name="Previous" Content="‹" />
+            <Button Name="Category" Content="{Binding Section}" />
+            <Button Name="Next" Content="›" />
+          </StackPanel>
+          <Grid Grid.Row="1" ColumnDefinitions="*,13,13,10">
+            <TextBlock Classes="label" Margin="1,0" Text="Setting" />
+            <TextBlock Classes="label" Grid.Column="1" Text="Current" />
+            <TextBlock Classes="label" Grid.Column="2" Text="Desired" />
+            <TextBlock Classes="label" Grid.Column="3" Text="Plan" />
+          </Grid>
+          <ListBox Grid.Row="2" Name="Rows" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected, Mode=TwoWay}" Focusable="False">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="su:WindowsSettingRow">
+                <Grid ColumnDefinitions="*,13,13,9">
+                  <DockPanel>
+                    <CheckBox DockPanel.Dock="Left" Focusable="False" IsChecked="{Binding IsChecked, Mode=TwoWay}" IsEnabled="{Binding CanToggle}" />
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  </DockPanel>
+                  <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Current}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="2" Text="{Binding Proposed}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Grid.Column="3" Classes="accent" Text="{Binding Status}" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="2" Classes="muted" Text="No matching settings" IsVisible="{Binding !HasRows}" />
+        </Grid>
+      </Grid>
+
+      <StackPanel Grid.Row="2" IsVisible="{Binding HasRows}">
+        <DockPanel>
+          <Button Name="Single" DockPanel.Dock="Right" Content="Single…" IsVisible="{Binding CanPreview}" />
+          <Button Name="Forward" DockPanel.Dock="Right" Content="Choice ›" IsVisible="{Binding Browsing}" />
+          <TextBlock Classes="accent" Text="{Binding Selected.Candidate.Title}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+        <TextBlock Text="{Binding Selected.Options}" Classes="wrap" MaxHeight="2" />
+        <TextBlock Text="{Binding Selected.Facts}" Classes="accent wrap" MaxHeight="2" />
+        <TextBlock Text="{Binding Selected.Comparison}" Classes="wrap" MaxHeight="2" />
+        <TextBlock Text="{Binding Selected.Requirement}" Classes="accent" />
+        <TextBlock Text="{Binding Selected.Advice}" Classes="wrap" MaxHeight="3" />
+        <StackPanel Name="Commands">
+          <TextBlock Classes="wrap dim" Text="{Binding Selected.Candidate.Set}" MaxHeight="2" />
+          <TextBlock Classes="wrap dim" Text="{Binding Selected.Candidate.Check}" MaxHeight="2" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+    <TextBlock Grid.Row="2" Classes="wrap" Foreground="{DynamicResource Hc.MissingFg}" Text="{Binding Error}" />
+    <TextBlock Grid.Row="3" Classes="muted" Text="{Binding Hint}" TextTrimming="CharacterEllipsis" />
+  </Grid>
+</UserControl>

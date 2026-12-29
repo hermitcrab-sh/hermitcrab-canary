@@ -1,0 +1,76 @@
+<!-- The fix confirmation (StatusViewModel.PendingFix) as a Popup: an accent-framed box in the middle of the screen,
+     titled for the fix. What chezmoi apply will do, what it leaves alone and the dry-run diff are in a ScrollViewer
+     that has keyboard focus (↑↓ j/k PgUp/PgDn scroll it; where it is shows in the caption), and the answers are
+     Buttons running ShellViewModel's ConfirmFix and CancelFix, which y/↵ and n/esc run too. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.ConfirmDialog"
+                 x:DataType="ov:ConfirmContent">
+  <ov:OverlayPopup.Styles>
+    <StyleInclude Source="avares://HermitCrab.Tui/Views/Overlays/OverlayStyles.axaml" />
+  </ov:OverlayPopup.Styles>
+
+  <Popup Name="Popup" Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight"
+         IsLightDismissEnabled="False">
+    <hc:Pane Name="Frame" IsActive="True" Title="{Binding Title}" Background="{DynamicResource Hc.Surface}">
+      <Grid Margin="1,0" RowDefinitions="*,1">
+        <ScrollViewer Name="Body" Grid.Row="0" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+          <StackPanel>
+            <TextBlock Classes="value" Text="chezmoi apply will:" />
+            <ItemsControl ItemsSource="{Binding Actions}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Classes="dim" Text="• " />
+                    <TextBlock Classes="note wrap" Text="{Binding}" />
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Margin="0,1,0,0" IsVisible="{Binding LeftAlone.Count, Converter={x:Static hs:ValueConverters.IsNonZero}}">
+              <TextBlock Classes="value" Text="{Binding LeftAloneTitle}" />
+              <ItemsControl ItemsSource="{Binding LeftAlone}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" Classes="dim" Text="• " />
+                      <TextBlock Classes="muted" TextTrimming="CharacterEllipsis" Text="{Binding}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <!-- The dry run, after a blank line; added and removed lines shaded the full width. -->
+            <ItemsControl Margin="0,1,0,0" ItemsSource="{Binding DryRun}"
+                          IsVisible="{Binding DryRun.Count, Converter={x:Static hs:ValueConverters.IsNonZero}}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="hs:DiffLine">
+                  <Border Background="{Binding Background}">
+                    <TextBlock TextTrimming="{Binding Trimming}" Text="{Binding Text}" Foreground="{Binding Foreground}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+          <Button Name="Apply" Classes="answer" Command="{Binding Apply}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="y" />
+              <TextBlock Classes="hint-label" Text=" apply" />
+            </StackPanel>
+          </Button>
+          <Button Name="Cancel" Classes="answer" Command="{Binding Cancel}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Classes="hint-key" Text="n" />
+              <TextBlock Classes="hint-label" Text=" cancel" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

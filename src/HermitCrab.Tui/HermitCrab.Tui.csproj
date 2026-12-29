@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The terminal UI: Consolonia views over HermitCrab.Ui's view models, colored only through theme
+       tokens (Theming/, copied from Avalloy). A library: `hermitcrab` with no command opens it (HermitCrab.Cli). -->
+
+  <PropertyGroup>
+    <!-- The CLI ships as a Native AOT binary, so nothing here may need runtime reflection or code generation. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Compiled into the hermitcrab tool, never released on its own (docs/releasing.md). -->
+    <IsPackable>false</IsPackable>
+    <!-- Host/OwnedGlyphRenderInterface.cs wraps Avalonia's IPlatformRenderInterface, which only code opted in to its
+         unstable APIs may implement. Nothing else here uses them. AVA3001 is the warning that says so,
+         acknowledged here; Avalonia is pinned at 12.1.4 through Consolonia. -->
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);AVA3001</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HermitCrab.Tui.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Consolonia's 12.1 line is on Avalonia 12.1.4, which Theming/ is built against. -->
+    <PackageReference Include="Consolonia" Version="12.1.4.21" />
+    <PackageReference Include="Porta.Pty" Version="2.2.6" />
+    <PackageReference Include="XTerm.NET" Version="3.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Theme presets in Avalloy's format, found by Theming/PresetCatalog under this prefix. -->
+    <EmbeddedResource Include="Themes\*.json" LogicalName="HermitCrab.Tui.Themes.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HermitCrab.Ui\HermitCrab.Ui.csproj" />
+  </ItemGroup>
+
+</Project>

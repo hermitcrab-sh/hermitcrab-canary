@@ -1,0 +1,130 @@
+# Copy the items you use. Match package IDs in configuration.dsc.yaml.
+# Replace sample paths and Projects with an existing synced folder.
+items:
+  - { id: Git.Git, kind: package, backend: winget, os: windows, stage: 10 }
+
+  - id: Dropbox.Dropbox
+    kind: package
+    backend: winget
+    os: windows
+    stage: 30
+    setup-wait: true
+    # Optional. Uncomment both fields and choose existing paths to read before continuing.
+    # sync-root: 'D:\Dropbox'
+    # sync-first:
+    #   - Projects/Settings.json
+    #   - Documents/Templates
+    setup-check: |
+      $expected = 'D:\Dropbox'
+      $ErrorActionPreference = 'Stop'
+      try {
+        foreach ($base in @($env:LOCALAPPDATA, $env:APPDATA)) {
+          $file = Join-Path $base 'Dropbox/info.json'
+          if (Test-Path -LiteralPath $file -PathType Leaf) {
+            $info = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
+            $folder = $info.personal.path
+            if ($folder -and ($folder.TrimEnd('\') -ieq $expected.TrimEnd('\'))) { exit 0 }
+            if ($folder) {
+              Write-Output "Move the personal folder to $expected in Dropbox Preferences > Sync."
+              exit 1
+            }
+            break
+          }
+        }
+      } catch {
+        Write-Output 'Could not read Dropbox account settings.'
+        exit 2
+      }
+      Write-Output "Sign in to Dropbox and choose $expected in Advanced Settings."
+      exit 1
+    setup-launch: |
+      if (Get-Process -Name Dropbox -ErrorAction SilentlyContinue) { exit 0 }
+      foreach ($base in @($env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)) {
+        if (!$base) { continue }
+        $exe = Join-Path $base 'Dropbox\Client\Dropbox.exe'
+        if (Test-Path -LiteralPath $exe -PathType Leaf) {
+          Start-Process -FilePath $exe -ErrorAction Stop
+          exit 0
+        }
+      }
+      exit 1
+
+  - id: Microsoft.OneDrive
+    kind: package
+    backend: winget
+    os: windows
+    stage: 30
+    setup-wait: true
+    # Optional. Uncomment both fields and choose existing paths to read before continuing.
+    # sync-root: '~/OneDrive'
+    # sync-first:
+    #   - Projects/Settings.json
+    #   - Documents/Templates
+    setup-check: |
+      $expected = Join-Path $env:USERPROFILE 'OneDrive'
+      $account = 'HKCU:\Software\Microsoft\OneDrive\Accounts\Personal'
+      $folder = Get-ItemPropertyValue -LiteralPath $account -Name UserFolder -ErrorAction SilentlyContinue
+      if ($folder -and $folder.TrimEnd('\') -ieq $expected.TrimEnd('\') -and (Test-Path -LiteralPath $expected -PathType Container)) { exit 0 }
+      Write-Output "Sign in to OneDrive Personal. Choose Change location and confirm $expected."
+      exit 1
+    setup-launch: |
+      foreach ($base in @($env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+        if (!$base) { continue }
+        $exe = Join-Path $base 'Microsoft\OneDrive\OneDrive.exe'
+        if (-not (Test-Path -LiteralPath $exe)) { $exe = Join-Path $base 'Microsoft OneDrive\OneDrive.exe' }
+        if (Test-Path -LiteralPath $exe -PathType Leaf) {
+          Start-Process -FilePath $exe -ErrorAction Stop
+          exit 0
+        }
+      }
+      exit 1
+
+  - id: Google.GoogleDrive
+    kind: package
+    backend: winget
+    os: windows
+    stage: 30
+    setup-wait: true
+    setup-check: |
+      $expected = 'G:\My Drive\Projects'
+      if (Test-Path -LiteralPath $expected -PathType Container) { exit 0 }
+      Write-Output "Sign in to Google Drive and check the streaming location. Waiting for $expected."
+      exit 1
+    setup-launch: |
+      $root = Join-Path $env:ProgramFiles 'Google\Drive File Stream'
+      $exe = Get-ChildItem -LiteralPath $root -Directory | ForEach-Object {
+        Join-Path $_.FullName 'GoogleDriveFS.exe'
+      } | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Sort-Object { [version](Split-Path (Split-Path $_) -Leaf) } -Descending | Select-Object -First 1
+      if (!$exe) { exit 1 }
+      Start-Process -FilePath $exe -ErrorAction Stop
+
+  - id: Box.Box
+    kind: package
+    backend: winget
+    os: windows
+    stage: 30
+    setup-wait: true
+    setup-check: |
+      $expected = Join-Path $env:USERPROFILE 'Box\Projects'
+      if (Test-Path -LiteralPath $expected -PathType Container) { exit 0 }
+      Write-Output "Sign in to Box Drive and confirm $expected is available."
+      exit 1
+    setup-launch: Start-Process -FilePath (Join-Path $env:ProgramFiles 'Box\Box\Box.exe') -ErrorAction Stop
+
+  # Microsoft Store app. This checkpoint also works with an existing installation.
+  - id: icloud-windows
+    kind: setting
+    os: windows
+    stage: 30
+    setup-wait: true
+    check: |
+      $expected = Join-Path $env:USERPROFILE 'iCloudDrive\Projects'
+      if (Test-Path -LiteralPath $expected -PathType Container) { exit 0 }
+      Write-Output "Install or open iCloud for Windows, enable iCloud Drive and confirm $expected."
+      exit 1
+    setup-launch: |
+      $app = Get-StartApps | Where-Object { $_.Name -eq 'iCloud' } | Select-Object -First 1
+      if ($app) { Start-Process explorer.exe -ArgumentList "shell:AppsFolder\$($app.AppID)" }
+      else { Start-Process 'ms-windows-store://search/?query=iCloud' }
+
+  - { id: Microsoft.VisualStudioCode, kind: package, backend: winget, os: windows, stage: 40 }

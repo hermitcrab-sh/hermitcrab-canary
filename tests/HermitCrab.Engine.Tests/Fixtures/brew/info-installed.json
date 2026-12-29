@@ -1,0 +1,980 @@
+{
+  "formulae": [
+    {
+      "name": "asciiquarium",
+      "full_name": "asciiquarium",
+      "tap": "homebrew/core",
+      "oldnames": [],
+      "aliases": [],
+      "versioned_formulae": [],
+      "desc": "Aquarium animation in ASCII art",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://robobunny.com/projects/asciiquarium/html/",
+      "versions": {
+        "stable": "1.1",
+        "head": null,
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://robobunny.com/projects/asciiquarium/asciiquarium_1.1.tar.gz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "1b08c6613525e75e87546f4e8984ab3b33f1e922080268c749f1777d56c9d361"
+        }
+      },
+      "patches": [],
+      "local_patch_checksums": {},
+      "revision": 7,
+      "version_scheme": 0,
+      "compatibility_version": null,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_golden_gate": {
+              "cellar": ":any",
+              "url": "https://ghcr.io/v2/homebrew/core/asciiquarium/blobs/sha256:87cd5f6d40aeddab0aedaa98883a35967c9fad8c062795dc3c5e685b7e9b5999",
+              "sha256": "87cd5f6d40aeddab0aedaa98883a35967c9fad8c062795dc3c5e685b7e9b5999"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [],
+      "dependencies": [
+        "ncurses"
+      ],
+      "test_dependencies": [],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [
+        "perl"
+      ],
+      "uses_from_macos_bounds": [
+        {}
+      ],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/asciiquarium/1.1_7/sbom.spdx.json",
+          "version": "1.1_7",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1788108395,
+          "runtime_dependencies": [
+            {
+              "full_name": "ncurses",
+              "version": "6.6",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "6.6",
+              "declared_directly": true
+            }
+          ],
+          "installed_on_request": true
+        }
+      ],
+      "linked_keg": "1.1_7",
+      "pinned": false,
+      "outdated": false,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+      "ruby_source_path": "Formula/a/asciiquarium.rb",
+      "ruby_source_checksum": {
+        "sha256": "8570185dea75894dc4bc592c011312e519607b7eb3b106ea61480147f40e5cf3"
+      }
+    },
+    {
+      "name": "aws-c-auth",
+      "full_name": "aws-c-auth",
+      "tap": "homebrew/core",
+      "oldnames": [],
+      "aliases": [],
+      "versioned_formulae": [],
+      "desc": "C99 library implementation of AWS client-side authentication",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/awslabs/aws-c-auth",
+      "versions": {
+        "stable": "1.0.3",
+        "head": null,
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.0.3.tar.gz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "c3accbe5df51610a320de103c18f16efa17fc7269e0bdbe5ef093b14671f9f6c"
+        }
+      },
+      "patches": [],
+      "local_patch_checksums": {},
+      "revision": 1,
+      "version_scheme": 0,
+      "compatibility_version": 3,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_golden_gate": {
+              "cellar": ":any",
+              "url": "https://ghcr.io/v2/homebrew/core/aws-c-auth/blobs/sha256:85b0afa9e796e8a6b76a09b900392aeac7af5ef0db9222d91a5b0782c2f08f8e",
+              "sha256": "85b0afa9e796e8a6b76a09b900392aeac7af5ef0db9222d91a5b0782c2f08f8e"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [
+        "cmake"
+      ],
+      "dependencies": [
+        "aws-c-cal",
+        "aws-c-common",
+        "aws-c-http",
+        "aws-c-io",
+        "aws-c-sdkutils"
+      ],
+      "test_dependencies": [],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [],
+      "uses_from_macos_bounds": [],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/aws-c-auth/1.0.0/sbom.spdx.json",
+          "version": "1.0.0",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1788524453,
+          "runtime_dependencies": [
+            {
+              "full_name": "aws-c-common",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": true
+            },
+            {
+              "full_name": "ca-certificates",
+              "version": "2026-08-13",
+              "revision": 0,
+              "bottle_rebuild": 1,
+              "pkg_version": "2026-08-13",
+              "declared_directly": false
+            },
+            {
+              "full_name": "openssl@3",
+              "version": "3.6.4",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "3.6.4",
+              "declared_directly": false
+            },
+            {
+              "full_name": "aws-c-cal",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": true
+            },
+            {
+              "full_name": "aws-c-compression",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": false
+            },
+            {
+              "full_name": "s2n",
+              "version": "1.7.9",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.7.9",
+              "declared_directly": false
+            },
+            {
+              "full_name": "aws-c-io",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": true
+            },
+            {
+              "full_name": "aws-c-http",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": true
+            },
+            {
+              "full_name": "aws-c-sdkutils",
+              "version": "1.0.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0.0",
+              "declared_directly": true
+            }
+          ],
+          "installed_on_request": false
+        }
+      ],
+      "linked_keg": "1.0.0",
+      "pinned": false,
+      "outdated": true,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+      "ruby_source_path": "Formula/a/aws-c-auth.rb",
+      "ruby_source_checksum": {
+        "sha256": "ebfd6cbaf078499fa0bcf091a4e4b5a81dcb171a73523217c69a13e042e3b66b"
+      }
+    },
+    {
+      "name": "depot",
+      "full_name": "depot/tap/depot",
+      "tap": "depot/tap",
+      "oldnames": [],
+      "aliases": [],
+      "versioned_formulae": [],
+      "desc": "The official CLI for Depot.",
+      "license": "MIT",
+      "homepage": "https://depot.dev",
+      "versions": {
+        "stable": "2.103.10",
+        "head": null,
+        "bottle": false
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/depot/cli/releases/download/v2.103.10/depot_2.103.10_darwin_arm64.tar.gz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "f25696d8e14f76ff1466ec6aa9c71fb66ba855bf160fc9195536ede5ee5ce11f"
+        }
+      },
+      "patches": [],
+      "local_patch_checksums": {},
+      "revision": 0,
+      "version_scheme": 0,
+      "compatibility_version": null,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {},
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [],
+      "dependencies": [],
+      "test_dependencies": [],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [],
+      "uses_from_macos_bounds": [],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/depot/2.102.4/sbom.spdx.json",
+          "version": "2.102.4",
+          "used_options": [],
+          "built_as_bottle": false,
+          "poured_from_bottle": false,
+          "time": 1787261234,
+          "runtime_dependencies": [],
+          "installed_on_request": true
+        }
+      ],
+      "linked_keg": "2.102.4",
+      "pinned": false,
+      "outdated": true,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "6259efbf0f4ca3b2732cf1c553ea5ae935a512f1",
+      "ruby_source_path": "depot.rb",
+      "ruby_source_checksum": {
+        "sha256": "afe824a0699c1146c6ea4a027e74ecab269ebf3ca8058bb77ec38bbc7716934a"
+      }
+    },
+    {
+      "name": "gh",
+      "full_name": "gh",
+      "tap": "homebrew/core",
+      "oldnames": [],
+      "aliases": [],
+      "versioned_formulae": [],
+      "desc": "GitHub command-line tool",
+      "license": "MIT",
+      "homepage": "https://cli.github.com/",
+      "versions": {
+        "stable": "2.103.3",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/cli/cli/archive/refs/tags/v2.103.3.tar.gz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "bb148138a3a2fe023e57c78042fe3b42fc09171c0e8fff4cf983b227b7a2eade"
+        },
+        "head": {
+          "url": "https://github.com/cli/cli.git",
+          "branch": "trunk",
+          "using": null
+        }
+      },
+      "patches": [],
+      "local_patch_checksums": {},
+      "revision": 0,
+      "version_scheme": 0,
+      "compatibility_version": 1,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_golden_gate": {
+              "cellar": ":any_skip_relocation",
+              "url": "https://ghcr.io/v2/homebrew/core/gh/blobs/sha256:3a6c3b09eca8a065522c78d3c2ba739e866afd64eb2b0a6280527b05e5539151",
+              "sha256": "3a6c3b09eca8a065522c78d3c2ba739e866afd64eb2b0a6280527b05e5539151"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [
+        "go"
+      ],
+      "dependencies": [],
+      "test_dependencies": [],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [],
+      "uses_from_macos_bounds": [],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/gh/2.103.3/sbom.spdx.json",
+          "version": "2.103.3",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1793484747,
+          "runtime_dependencies": [],
+          "installed_on_request": true
+        }
+      ],
+      "linked_keg": "2.103.3",
+      "pinned": false,
+      "outdated": false,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+      "ruby_source_path": "Formula/g/gh.rb",
+      "ruby_source_checksum": {
+        "sha256": "0939bb6e8799e9f1cd70e45e7954e70b1101c2e75d8f582223114e819d1225e6"
+      }
+    },
+    {
+      "name": "glib",
+      "full_name": "glib",
+      "tap": "homebrew/core",
+      "oldnames": [
+        "glib-utils"
+      ],
+      "aliases": [],
+      "versioned_formulae": [],
+      "desc": "Core application library for C",
+      "license": "LGPL-2.1-or-later",
+      "homepage": "https://docs.gtk.org/glib/",
+      "versions": {
+        "stable": "2.90.1",
+        "head": null,
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396"
+        }
+      },
+      "patches": [
+        {
+          "strip": "p1",
+          "file": "Patches/glib/hardcoded-paths.diff"
+        }
+      ],
+      "local_patch_checksums": {
+        "Patches/glib/hardcoded-paths.diff": "d846efd0bf62918350da94f850db33b0f8727fece9bfaf8164566e3094e80c97"
+      },
+      "revision": 0,
+      "version_scheme": 0,
+      "compatibility_version": 1,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 1,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_golden_gate": {
+              "cellar": "/opt/homebrew/Cellar",
+              "url": "https://ghcr.io/v2/homebrew/core/glib/blobs/sha256:5ccb7a549258ed35cddc280882a11a854bd0ef1b2329a1ce77e43e39d2d98e3a",
+              "sha256": "5ccb7a549258ed35cddc280882a11a854bd0ef1b2329a1ce77e43e39d2d98e3a"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [
+        "bison",
+        "gettext",
+        "meson",
+        "ninja",
+        "pkgconf",
+        "python-setuptools",
+        "python@3.15"
+      ],
+      "dependencies": [
+        "pcre2",
+        "gettext"
+      ],
+      "test_dependencies": [
+        "pkgconf"
+      ],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [
+        {
+          "flex": "build"
+        },
+        "libffi",
+        "python"
+      ],
+      "uses_from_macos_bounds": [
+        {},
+        {},
+        {}
+      ],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [
+        "bin/gdbus-codegen",
+        "bin/glib-genmarshal",
+        "bin/glib-mkenums",
+        "bin/gtester-report",
+        "share/glib-2.0/codegen",
+        "share/glib-2.0/gdb",
+        "lib/girepository-1.0/GLib-2.0.typelib",
+        "lib/girepository-1.0/GModule-2.0.typelib",
+        "lib/girepository-1.0/GObject-2.0.typelib",
+        "lib/girepository-1.0/Gio-2.0.typelib",
+        "share/gir-1.0/GLib-2.0.gir",
+        "share/gir-1.0/GModule-2.0.gir",
+        "share/gir-1.0/GObject-2.0.gir",
+        "share/gir-1.0/Gio-2.0.gir"
+      ],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/glib/2.88.1/sbom.spdx.json",
+          "version": "2.88.1",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1782051652,
+          "runtime_dependencies": [
+            {
+              "full_name": "pcre2",
+              "version": "10.47",
+              "revision": 1,
+              "bottle_rebuild": 0,
+              "pkg_version": "10.47_1",
+              "declared_directly": true
+            },
+            {
+              "full_name": "libunistring",
+              "version": "1.4.2",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.4.2",
+              "declared_directly": false
+            },
+            {
+              "full_name": "gettext",
+              "version": "1.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.0",
+              "declared_directly": true
+            }
+          ],
+          "installed_on_request": false
+        },
+        {
+          "sbom": "/opt/homebrew/Cellar/glib/2.88.3/sbom.spdx.json",
+          "version": "2.88.3",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1789346405,
+          "runtime_dependencies": [
+            {
+              "full_name": "pcre2",
+              "version": "10.48",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "10.48",
+              "declared_directly": true
+            },
+            {
+              "full_name": "json-c",
+              "version": "0.19",
+              "revision": 0,
+              "bottle_rebuild": 1,
+              "pkg_version": "0.19",
+              "declared_directly": false
+            },
+            {
+              "full_name": "libunistring",
+              "version": "1.4.2",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.4.2",
+              "declared_directly": false
+            },
+            {
+              "full_name": "gettext",
+              "version": "1.0",
+              "revision": 0,
+              "bottle_rebuild": 1,
+              "pkg_version": "1.0",
+              "declared_directly": true
+            }
+          ],
+          "installed_on_request": false
+        },
+        {
+          "sbom": "/opt/homebrew/Cellar/glib/2.90.0/sbom.spdx.json",
+          "version": "2.90.0",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1791344311,
+          "runtime_dependencies": [
+            {
+              "full_name": "pcre2",
+              "version": "10.49",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "10.49",
+              "declared_directly": true
+            },
+            {
+              "full_name": "json-c",
+              "version": "0.19",
+              "revision": 0,
+              "bottle_rebuild": 1,
+              "pkg_version": "0.19",
+              "declared_directly": false
+            },
+            {
+              "full_name": "libunistring",
+              "version": "1.4.2",
+              "revision": 0,
+              "bottle_rebuild": 1,
+              "pkg_version": "1.4.2",
+              "declared_directly": false
+            },
+            {
+              "full_name": "gettext",
+              "version": "1.0",
+              "revision": 0,
+              "bottle_rebuild": 2,
+              "pkg_version": "1.0",
+              "declared_directly": true
+            }
+          ],
+          "installed_on_request": false
+        }
+      ],
+      "linked_keg": "2.90.0",
+      "pinned": false,
+      "outdated": true,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [
+        {
+          "path": {
+            "path": "{{HOMEBREW_PREFIX}}/lib/gio/modules"
+          },
+          "type": "mkdir_p"
+        }
+      ],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "0270ff3708451b37a058af83280cdbf54d0d1b5e",
+      "ruby_source_path": "Formula/g/glib.rb",
+      "ruby_source_checksum": {
+        "sha256": "e6c6094ef287cd9dd51af16a4e69cb899b732cdf92da900eb9371339099df005"
+      }
+    }
+  ],
+  "casks": [
+    {
+      "token": "antigravity-cli",
+      "full_token": "antigravity-cli",
+      "old_tokens": [],
+      "tap": "homebrew/cask",
+      "name": [
+        "Google Antigravity CLI"
+      ],
+      "desc": "Terminal interface for Antigravity agents",
+      "homepage": "https://antigravity.google/product/antigravity-cli",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.3-6604829099950080/darwin-arm/cli_mac_arm64.tar.gz",
+      "url_specs": {},
+      "version": "1.5.3,6604829099950080",
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "installed": "1.2.10,4751581200121856",
+      "installed_time": 1790290600,
+      "bundle_version": null,
+      "bundle_short_version": null,
+      "pinned": false,
+      "pinned_version": null,
+      "outdated": false,
+      "sha256": "b47034e1367fc3c9f2856f1e1ae30bf12819a7213821ba3cce2123b090f2df8a",
+      "artifacts": [
+        {
+          "binary": [
+            "antigravity",
+            {
+              "target": "agy"
+            }
+          ],
+          "target": "/opt/homebrew/bin/agy"
+        },
+        {
+          "zap": [
+            {
+              "trash": "~/.gemini/antigravity-cli"
+            }
+          ]
+        }
+      ],
+      "caveats": null,
+      "caveats_rosetta": null,
+      "depends_on": {
+        "macos": {
+          ">=": [
+            "12"
+          ]
+        }
+      },
+      "conflicts_with": null,
+      "container": null,
+      "rename": [],
+      "auto_updates": true,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "tap_git_head": "58112fed33fcfcf1145849aabf3c4d5eef12bb1c",
+      "languages": [],
+      "ruby_source_path": "Casks/a/antigravity-cli.rb",
+      "ruby_source_checksum": {
+        "sha256": "dede5ae653c375150f9ff09d653f7a380922a8613f22a4f42da0d927044288c1"
+      }
+    },
+    {
+      "token": "claude-code",
+      "full_token": "claude-code",
+      "old_tokens": [],
+      "tap": "homebrew/cask",
+      "name": [
+        "Claude Code"
+      ],
+      "desc": "Terminal-based AI coding assistant",
+      "homepage": "https://claude.com/product/claude-code",
+      "url": "https://downloads.claude.ai/claude-code-releases/2.1.311/darwin-arm64/claude",
+      "url_specs": {},
+      "version": "2.1.311",
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "installed": "2.1.308",
+      "installed_time": 1793418198,
+      "bundle_version": null,
+      "bundle_short_version": null,
+      "pinned": false,
+      "pinned_version": null,
+      "outdated": true,
+      "sha256": "85d8c08707fcfd1e78ffa0204eefbc6ec9e4fe22f375fb2767ef85d957ed3161",
+      "artifacts": [
+        {
+          "binary": [
+            "claude"
+          ],
+          "target": "/opt/homebrew/bin/claude"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/.cache/claude",
+                "~/.claude.json*",
+                "~/.config/claude",
+                "~/.local/bin/claude",
+                "~/.local/share/claude",
+                "~/.local/state/claude",
+                "~/Library/Caches/claude-cli-nodejs"
+              ],
+              "rmdir": "~/.claude"
+            }
+          ]
+        }
+      ],
+      "caveats": null,
+      "caveats_rosetta": null,
+      "depends_on": {},
+      "conflicts_with": {
+        "cask": [
+          "claude-code@latest"
+        ]
+      },
+      "container": null,
+      "rename": [],
+      "auto_updates": null,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "tap_git_head": "58112fed33fcfcf1145849aabf3c4d5eef12bb1c",
+      "languages": [],
+      "ruby_source_path": "Casks/c/claude-code.rb",
+      "ruby_source_checksum": {
+        "sha256": "c04066c2a4f771c8bac604d50855c3e54cc396d4caf3c0b1a69ce89d4bf51b70"
+      }
+    },
+    {
+      "token": "clauderig-ui",
+      "full_token": "rigsmith/tap/clauderig-ui",
+      "old_tokens": [],
+      "tap": "rigsmith/tap",
+      "name": [
+        "claudeRigUi"
+      ],
+      "desc": "Menu bar app for claudeRig: sync status and your Claude Code sessions",
+      "homepage": "https://rigsmith.dev/clauderig/",
+      "url": "https://github.com/rigsmith/rigsmith/releases/download/ui/v0.4.0/claudeRigUi_0.4.0_darwin_universal.zip",
+      "url_specs": {},
+      "version": "0.4.0",
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "installed": "0.3.0",
+      "installed_time": 1789152614,
+      "bundle_version": "0.3.0",
+      "bundle_short_version": "0.3.0",
+      "pinned": false,
+      "pinned_version": null,
+      "outdated": true,
+      "sha256": "3afa234eb3bb8deb76c20d57b81ca707161cec9b721b80349f099fb8e98b9d33",
+      "artifacts": [
+        {
+          "app": [
+            "claudeRigUi.app"
+          ],
+          "target": "/Applications/claudeRigUi.app"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/Library/Application Support/claudeRigUi",
+                "~/Library/Caches/dev.rigsmith.clauderig-ui",
+                "~/Library/Preferences/dev.rigsmith.clauderig-ui.plist",
+                "~/Library/Saved Application State/dev.rigsmith.clauderig-ui.savedState"
+              ]
+            }
+          ]
+        }
+      ],
+      "caveats": null,
+      "caveats_rosetta": null,
+      "depends_on": {
+        "macos": {
+          ">=": [
+            "12"
+          ]
+        }
+      },
+      "conflicts_with": null,
+      "container": null,
+      "rename": [],
+      "auto_updates": null,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "tap_git_head": "3e46b4ae11353350934f96550957c093bb5aa69e",
+      "languages": [],
+      "ruby_source_path": "Casks/clauderig-ui.rb",
+      "ruby_source_checksum": {
+        "sha256": "b245bf433fdbd807f863f78eae0f0418905f5a0843f752dedc22be7b3a3c8ba4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<!-- The narrow Status screen (design 2a, 60–119 columns, screenshot 02) and the compact one (under 60): no States
+     or Repo panes; the Items ListBox unframed at the full width with glyph, id and backend, a blank row above it;
+     when narrow, the detail as a bottom split about 9 rows tall. Compact has no split: Enter opens the same detail
+     over the whole body. The list and the detail take keyboard focus, and ShellViewModel.Focus follows it both
+     ways (NarrowStatusView.axaml.cs). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.NarrowStatusView"
+             x:DataType="sh:ShellViewModel">
+  <!-- The split's height, and the compact detail, follow the terminal and the overlay (NarrowStatusView.axaml.cs). -->
+  <Grid Name="Rows" RowDefinitions="1,*,9">
+    <vs:ItemsList Name="Items" Grid.Row="1" ShowKind="False" />
+    <vb:NarrowDetail Name="Detail" Grid.Row="2" />
+  </Grid>
+</UserControl>

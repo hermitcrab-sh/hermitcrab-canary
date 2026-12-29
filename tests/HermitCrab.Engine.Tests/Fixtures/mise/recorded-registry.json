@@ -1,0 +1,97 @@
+[
+  {
+    "short": "1password",
+    "backends": [
+      "vfox:mise-plugins/vfox-1password",
+      "aqua:1password/cli"
+    ],
+    "bins": [
+      "op"
+    ],
+    "description": "Password manager developed by AgileBits Inc",
+    "aliases": [
+      "1password-cli",
+      "op"
+    ]
+  },
+  {
+    "short": "dotnet",
+    "backends": [
+      "core:dotnet",
+      "vfox:mise-plugins/vfox-dotnet",
+      "asdf:mise-plugins/mise-dotnet"
+    ],
+    "description": ".NET SDK",
+    "aliases": [
+      "dotnet-core"
+    ]
+  },
+  {
+    "short": "node",
+    "backends": [
+      "core:node"
+    ],
+    "bins": [
+      "node",
+      "npm",
+      "npx"
+    ],
+    "description": "Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts (Builtin plugin)"
+  },
+  {
+    "short": "python",
+    "backends": [
+      "core:python"
+    ],
+    "bins": [
+      "idle3",
+      "pip",
+      "pip3",
+      "pydoc3",
+      "python",
+      "python3",
+      "python3-config"
+    ],
+    "description": "python language"
+  },
+  {
+    "short": "ripgrep",
+    "backends": [
+      "aqua:BurntSushi/ripgrep",
+      "asdf:https://gitlab.com/wt0f/asdf-ripgrep",
+      "cargo:ripgrep"
+    ],
+    "bins": [
+      "rg"
+    ],
+    "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "aliases": [
+      "rg"
+    ]
+  },
+  {
+    "short": "shfmt",
+    "backends": [
+      "aqua:mvdan/sh",
+      "asdf:luizm/asdf-shfmt",
+      "go:mvdan.cc/sh/v3/cmd/shfmt"
+    ],
+    "bins": [
+      "shfmt"
+    ],
+    "description": "A shell parser, formatter, and interpreter with bash support; includes shfmt"
+  },
+  {
+    "short": "usage",
+    "backends": [
+      "packslip:github.com/jdx/usage",
+      "aqua:jdx/usage",
+      "asdf:mise-plugins/mise-usage",
+      "cargo:usage-cli"
+    ],
+    "bins": [
+      "usage"
+    ],
+    "description": "A specification for CLIs"
+  }
+]

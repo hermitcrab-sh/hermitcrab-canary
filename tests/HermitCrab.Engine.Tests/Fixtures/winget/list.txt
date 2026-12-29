@@ -1,0 +1,16 @@
+Name                                                            Id                                                                                      Version              Available           Source
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ABS PDF Install                                                 ARP\Machine\X86\{C42DD564-7DCD-4555-A7F3-15C0F46221D0}                                  4.6.0                                    
+Copilot                                                         ARP\Machine\X86\Microsoft Copilot                                                       157.0.4341.42                            
+Git                                                             Git.Git                                                                                 2.56.0.3             2.56.0.4            winget
+GitHub CLI                                                      GitHub.cli                                                                              2.103.3                                  winget
+Microsoft Teams                                                 Microsoft.Teams                                                                         26134.1702.4747.7366 26276.513.5241.9675 winget
+Microsoft Visual C++ 2015 Redistributable (x86) - 14.0.23026    Microsoft.VCRedist.2015+.x86                                                            14.0.23026.0         14.51.36247.0       winget
+Microsoft Visual C++ 2022 Redistributable (Arm64) - 14.42.34438 Microsoft.VCRedist.2015+.arm64                                                          14.42.34438.0        14.51.36247.0       winget
+Microsoft.UI.Xaml.2.8                                           Microsoft.UI.Xaml.2.8                                                                   8.2511.26001.0                           winget
+Microsoft.UI.Xaml.2.8                                           Microsoft.UI.Xaml.2.8                                                                   8.2501.31001.0                           winget
+PowerShell 7-arm64                                              Microsoft.PowerShell                                                                    7.6.9.0                                  winget
+Python Launcher                                                 Python.Launcher                                                                         3.12.10              3.15.2              winget
+WinAppRuntime.Main.1.8                                          MSIX\MicrosoftCorporationII.WinAppRuntime.Main.1.8_8000.994.2142.0_arm64__8wekyb3d8bbwe 8000.994.2142.0                          
+Windows Terminal                                                Microsoft.WindowsTerminal                                                               1.24.12741.0         1.25.2733.0         winget
+WindowsAppRuntime.1.8                                           Microsoft.WindowsAppRuntime.1.8                                                         > 1.8.10                                 winget

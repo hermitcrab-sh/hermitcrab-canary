@@ -1,0 +1,17 @@
+{
+  "name": "hermitcrab-site",
+  "private": true,
+  "description": "The public website for HermitCrab, built with Eleventy and hosted on Netlify.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "markdown-it-anchor": "10.1.1"
+  }
+}

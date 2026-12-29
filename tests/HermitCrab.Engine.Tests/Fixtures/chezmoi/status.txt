@@ -1,0 +1,4 @@
+DA .gitconfig
+ A .newfile
+MM .zshrc
+ R install-packages.sh

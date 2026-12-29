@@ -1,0 +1,2336 @@
+[
+{
+"token": "1password",
+"full_token": "1password",
+"name": [
+"1Password"
+],
+"old_tokens": [],
+"desc": "Password manager that keeps all passwords secure behind one password",
+"homepage": "https://1password.com/",
+"version": "8.12.50",
+"url": "https://downloads.1password.com/mac/1Password-8.12.50-aarch64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "1password-cli",
+"full_token": "1password-cli",
+"name": [
+"1Password CLI"
+],
+"old_tokens": [],
+"desc": "Command-line interface for 1Password",
+"homepage": "https://developer.1password.com/docs/cli",
+"version": "2.44.0",
+"url": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_darwin_arm64_v2.44.0.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "1password-cli@1",
+"full_token": "1password-cli@1",
+"name": [
+"1Password CLI"
+],
+"old_tokens": [],
+"desc": "Command-line helper for the 1Password password manager",
+"homepage": "https://developer.1password.com/docs/cli/v1/usage/",
+"version": "1.12.9",
+"url": "https://cache.agilebits.com/dist/1P/op/pkg/v1.12.9/op_apple_universal_v1.12.9.pkg",
+"deprecated": true,
+"disabled": true
+},
+{
+"token": "1password-cli@beta",
+"full_token": "1password-cli@beta",
+"name": [
+"1Password CLI"
+],
+"old_tokens": [],
+"desc": "Command-line helper for the 1Password password manager",
+"homepage": "https://developer.1password.com/docs/cli",
+"version": "2.45.0-beta.02",
+"url": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.45.0-beta.02/op_darwin_arm64_v2.45.0-beta.02.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "1password@7",
+"full_token": "1password@7",
+"name": [
+"1Password"
+],
+"old_tokens": [],
+"desc": "Password manager that keeps all passwords secure behind one password",
+"homepage": "https://1password.com/",
+"version": "7.10.4",
+"url": "https://c.1password.com/dist/1P/mac7/1Password-7.10.4.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "1password@beta",
+"full_token": "1password@beta",
+"name": [
+"1Password"
+],
+"old_tokens": [],
+"desc": "Password manager",
+"homepage": "https://1password.com/",
+"version": "8.12.50-23.BETA",
+"url": "https://downloads.1password.com/mac/1Password-8.12.50-23.BETA-aarch64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "alacritty",
+"full_token": "alacritty",
+"name": [
+"Alacritty"
+],
+"old_tokens": [],
+"desc": "GPU-accelerated terminal emulator",
+"homepage": "https://github.com/alacritty/alacritty/",
+"version": "0.17.0",
+"url": "https://github.com/alacritty/alacritty/releases/download/v0.17.0/Alacritty-v0.17.0.dmg",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "alfred",
+"full_token": "alfred",
+"name": [
+"Alfred"
+],
+"old_tokens": [],
+"desc": "Application launcher and productivity software",
+"homepage": "https://www.alfredapp.com/",
+"version": "6.0.6,3247",
+"url": "https://cachefly.alfredapp.com/Alfred_6.0.6_3247.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "alpha",
+"full_token": "alpha",
+"name": [
+"Alpha"
+],
+"old_tokens": [],
+"desc": "Text editor based on Apple's Cocoa framework",
+"homepage": "https://alphacocoa.sourceforge.io/",
+"version": "9.2.3",
+"url": "https://downloads.sourceforge.net/alphacocoa/Alpha_9.2.3.dmg.zip",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "alt-tab",
+"full_token": "alt-tab",
+"name": [
+"AltTab"
+],
+"old_tokens": [],
+"desc": "Enable Windows-like alt-tab",
+"homepage": "https://alt-tab.app/",
+"version": "11.12.0",
+"url": "https://github.com/lwouis/alt-tab-macos/releases/download/v11.12.0/AltTab-11.12.0.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "anaconda",
+"full_token": "anaconda",
+"name": [
+"Anaconda Distribution"
+],
+"old_tokens": [],
+"desc": "Distribution of the Python and R programming languages for scientific computing",
+"homepage": "https://www.anaconda.com/",
+"version": "2026.07-1",
+"url": "https://repo.anaconda.com/archive/Anaconda3-2026.07-1-MacOSX-arm64.sh",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "android-platform-tools",
+"full_token": "android-platform-tools",
+"name": [
+"Android SDK Platform-Tools"
+],
+"old_tokens": [],
+"desc": "Android SDK component",
+"homepage": "https://developer.android.com/tools/releases/platform-tools",
+"version": "37.0.3",
+"url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "android-studio",
+"full_token": "android-studio",
+"name": [
+"Android Studio"
+],
+"old_tokens": [],
+"desc": "Tools for building Android applications",
+"homepage": "https://developer.android.com/studio/",
+"version": "2026.2.3.7,rabbit3-patch1",
+"url": "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-mac_arm.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "audacity",
+"full_token": "audacity",
+"name": [
+"Audacity"
+],
+"old_tokens": [],
+"desc": "Multi-track audio editor and recorder",
+"homepage": "https://www.audacityteam.org/",
+"version": "4.0.2",
+"url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "audacity@3",
+"full_token": "audacity@3",
+"name": [
+"Audacity"
+],
+"old_tokens": [],
+"desc": "Multi-track audio editor and recorder",
+"homepage": "https://www.audacityteam.org/",
+"version": "3.7.9",
+"url": "https://github.com/audacity/audacity/releases/download/Audacity-3.7.9/audacity-macOS-3.7.9-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "azure-cli",
+"full_token": "azure-cli",
+"name": [
+"Azure CLI"
+],
+"old_tokens": [],
+"desc": "Microsoft Azure CLI 2.0",
+"homepage": "https://docs.microsoft.com/cli/azure/overview",
+"version": "2.94.1",
+"url": "https://github.com/Azure/azure-cli/releases/download/azure-cli-2.94.1/azure-cli-2.94.1-macos-arm64.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "bettertouchtool",
+"full_token": "bettertouchtool",
+"name": [
+"BetterTouchTool"
+],
+"old_tokens": [],
+"desc": "Tool to customise input devices and automate computer systems",
+"homepage": "https://folivora.ai/",
+"version": "6.1253,2026122204",
+"url": "https://folivora.ai/releases/btt6.1253-2026122204.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "bitwarden",
+"full_token": "bitwarden",
+"name": [
+"Bitwarden"
+],
+"old_tokens": [],
+"desc": "Open source desktop password manager with encrypted vault and autofilling",
+"homepage": "https://bitwarden.com/",
+"version": "2026.11.2",
+"url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-universal.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "blender",
+"full_token": "blender",
+"name": [
+"Blender"
+],
+"old_tokens": [],
+"desc": "3D creation suite",
+"homepage": "https://www.blender.org/",
+"version": "5.3.1",
+"url": "https://download.blender.org/release/Blender5.3/blender-5.3.1-macos-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "brave-browser",
+"full_token": "brave-browser",
+"name": [
+"Brave"
+],
+"old_tokens": [],
+"desc": "Web browser focusing on privacy",
+"homepage": "https://brave.com/",
+"version": "1.101.68.0,201.68",
+"url": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/201.68/Brave-Browser-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "calibre",
+"full_token": "calibre",
+"name": [
+"calibre"
+],
+"old_tokens": [],
+"desc": "E-books management software",
+"homepage": "https://calibre-ebook.com/",
+"version": "9.21.0",
+"url": "https://download.calibre-ebook.com/9.21.0/calibre-9.21.0.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "chatgpt",
+"full_token": "chatgpt",
+"name": [
+"ChatGPT"
+],
+"old_tokens": [],
+"desc": "OpenAI's official ChatGPT desktop app",
+"homepage": "https://chatgpt.com/",
+"version": "26.1218.51550",
+"url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.51550.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "cherry-studio",
+"full_token": "cherry-studio",
+"name": [
+"Cherry Studio"
+],
+"old_tokens": [],
+"desc": "Desktop client that supports multiple LLM providers",
+"homepage": "https://www.cherry-ai.com/",
+"version": "2.2.12",
+"url": "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-mac-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "claude",
+"full_token": "claude",
+"name": [
+"Claude"
+],
+"old_tokens": [],
+"desc": "Anthropic's official Claude AI desktop app",
+"homepage": "https://claude.com/download",
+"version": "20.3155.1,36341367c8cb1f07dc05a61b28902830e86018f4",
+"url": "https://downloads.claude.ai/releases/darwin/universal/20.3155.1/Claude-36341367c8cb1f07dc05a61b28902830e86018f4.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "claude-code",
+"full_token": "claude-code",
+"name": [
+"Claude Code"
+],
+"old_tokens": [],
+"desc": "Terminal-based AI coding assistant",
+"homepage": "https://claude.com/product/claude-code",
+"version": "2.1.352",
+"url": "https://downloads.claude.ai/claude-code-releases/2.1.352/darwin-arm64/claude",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "claude-code@latest",
+"full_token": "claude-code@latest",
+"name": [
+"Claude Code"
+],
+"old_tokens": [],
+"desc": "Terminal-based AI coding assistant",
+"homepage": "https://claude.com/product/claude-code",
+"version": "2.1.358",
+"url": "https://downloads.claude.ai/claude-code-releases/2.1.358/darwin-arm64/claude",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "cmake-app",
+"full_token": "cmake-app",
+"name": [
+"CMake"
+],
+"old_tokens": [
+"cmake"
+],
+"desc": "Family of tools to build, test and package software",
+"homepage": "https://cmake.org/",
+"version": "4.5.2",
+"url": "https://cmake.org/files/v4.5/cmake-4.5.2-macos-universal.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "coderabbit",
+"full_token": "coderabbit",
+"name": [
+"CodeRabbit"
+],
+"old_tokens": [],
+"desc": "AI code review CLI",
+"homepage": "https://www.coderabbit.ai/cli",
+"version": "1.20261221.1",
+"url": "https://cli.coderabbit.ai/releases/1.20261221.1/coderabbit-darwin-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "codex",
+"full_token": "codex",
+"name": [
+"Codex"
+],
+"old_tokens": [],
+"desc": "OpenAI's coding agent that runs in your terminal",
+"homepage": "https://github.com/openai/codex",
+"version": "0.180.0",
+"url": "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-package-aarch64-apple-darwin.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "codex-app",
+"full_token": "codex-app",
+"name": [
+"Codex"
+],
+"old_tokens": [],
+"desc": "OpenAI's Codex desktop app for managing coding agents",
+"homepage": "https://openai.com/codex",
+"version": "26.623.141536",
+"url": "https://persistent.oaistatic.com/codex-app-prod/Codex-darwin-arm64-26.623.141536.zip",
+"deprecated": true,
+"disabled": false
+},
+{
+"token": "cyberduck",
+"full_token": "cyberduck",
+"name": [
+"Cyberduck"
+],
+"old_tokens": [],
+"desc": "Server and cloud storage browser",
+"homepage": "https://cyberduck.io/",
+"version": "9.7.0,46636",
+"url": "https://update.cyberduck.io/Cyberduck-9.7.0.46636.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dbeaver-community",
+"full_token": "dbeaver-community",
+"name": [
+"DBeaver Community Edition"
+],
+"old_tokens": [],
+"desc": "Universal database tool and SQL client",
+"homepage": "https://dbeaver.io/",
+"version": "26.3.1",
+"url": "https://dbeaver.io/files/26.3.1/dbeaver-ce-26.3.1-macos-aarch64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dbeaver-enterprise",
+"full_token": "dbeaver-enterprise",
+"name": [
+"DBeaver Enterprise Edition"
+],
+"old_tokens": [],
+"desc": "Universal database tool and SQL client",
+"homepage": "https://dbeaver.com/dbeaver-enterprise/",
+"version": "26.3.0",
+"url": "https://downloads.dbeaver.net/enterprise/26.3.0/dbeaver-ee-26.3.0-macos-aarch64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "discord",
+"full_token": "discord",
+"name": [
+"Discord"
+],
+"old_tokens": [],
+"desc": "Voice and text chat software",
+"homepage": "https://discord.com/",
+"version": "0.0.429",
+"url": "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/0.0.429/Discord.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "docker-desktop",
+"full_token": "docker-desktop",
+"name": [
+"Docker Desktop",
+"Docker Community Edition",
+"Docker CE"
+],
+"old_tokens": [
+"docker"
+],
+"desc": "App to build and share containerised applications and microservices",
+"homepage": "https://www.docker.com/products/docker-desktop",
+"version": "4.103.0,249122",
+"url": "https://desktop.docker.com/mac/main/arm64/249122/Docker.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dotnet-sdk",
+"full_token": "dotnet-sdk",
+"name": [
+".NET SDK"
+],
+"old_tokens": [],
+"desc": "Developer platform",
+"homepage": "https://www.microsoft.com/net/core#macos",
+"version": "11.0.101",
+"url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-osx-arm64.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dotnet-sdk@10",
+"full_token": "dotnet-sdk@10",
+"name": [
+".NET SDK"
+],
+"old_tokens": [],
+"desc": "Developer platform",
+"homepage": "https://www.microsoft.com/net/core#macos",
+"version": "10.0.405",
+"url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-osx-arm64.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dotnet-sdk@8",
+"full_token": "dotnet-sdk@8",
+"name": [
+".NET SDK"
+],
+"old_tokens": [],
+"desc": "Developer platform",
+"homepage": "https://www.microsoft.com/net/core#macos",
+"version": "8.0.428",
+"url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-osx-arm64.pkg",
+"deprecated": true,
+"disabled": false
+},
+{
+"token": "dotnet-sdk@9",
+"full_token": "dotnet-sdk@9",
+"name": [
+".NET SDK"
+],
+"old_tokens": [],
+"desc": "Developer platform",
+"homepage": "https://www.microsoft.com/net/core#macos",
+"version": "9.0.321",
+"url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.321/dotnet-sdk-9.0.321-osx-arm64.pkg",
+"deprecated": true,
+"disabled": false
+},
+{
+"token": "dotnet-sdk@preview",
+"full_token": "dotnet-sdk@preview",
+"name": [
+".NET SDK"
+],
+"old_tokens": [],
+"desc": "Developer platform",
+"homepage": "https://dotnet.microsoft.com/en-us/",
+"version": "11.0.101",
+"url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-osx-arm64.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "downie",
+"full_token": "downie",
+"name": [
+"Downie"
+],
+"old_tokens": [],
+"desc": "Downloads videos from different websites",
+"homepage": "https://software.charliemonroe.net/downie.php",
+"version": "4.13.9,5325",
+"url": "https://software.charliemonroe.net/trial/downie/v4/Downie_4_5325.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "drawio",
+"full_token": "drawio",
+"name": [
+"draw.io Desktop"
+],
+"old_tokens": [],
+"desc": "Online diagram software",
+"homepage": "https://www.diagrams.net/",
+"version": "33.0.9",
+"url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dropbox",
+"full_token": "dropbox",
+"name": [
+"Dropbox"
+],
+"old_tokens": [],
+"desc": "Client for the Dropbox cloud storage service",
+"homepage": "https://www.dropbox.com/",
+"version": "283.4.6250",
+"url": "https://edge.dropboxstatic.com/dbx-releng/client/Dropbox%20283.4.6250.arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "dropbox@beta",
+"full_token": "dropbox@beta",
+"name": [
+"Dropbox"
+],
+"old_tokens": [],
+"desc": "Client for the Dropbox cloud storage service",
+"homepage": "https://www.dropboxforum.com/t5/Dropbox-desktop-client-builds/bd-p/101003016",
+"version": "284.3.5285",
+"url": "https://www.dropbox.com/download?build=284.3.5285&plat=mac&rtoken=&type=full&arch=arm64",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "element",
+"full_token": "element",
+"name": [
+"Element"
+],
+"old_tokens": [],
+"desc": "Matrix collaboration client",
+"homepage": "https://element.io/get-started",
+"version": "1.12.38",
+"url": "https://packages.element.io/desktop/update/macos/Element-1.12.38-universal-mac.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "etcher",
+"full_token": "etcher",
+"name": [
+"Etcher"
+],
+"old_tokens": [
+"balenaetcher"
+],
+"desc": "Tool to flash OS images to SD cards & USB drives",
+"homepage": "https://balena.io/etcher",
+"version": "2.1.12",
+"url": "https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-2.1.12-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "figma",
+"full_token": "figma",
+"name": [
+"Figma"
+],
+"old_tokens": [],
+"desc": "Collaborative team software",
+"homepage": "https://www.figma.com/",
+"version": "126.13.7",
+"url": "https://desktop.figma.com/mac-arm/Figma-126.13.7.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "firefox",
+"full_token": "firefox",
+"name": [
+"Mozilla Firefox"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.mozilla.org/firefox/",
+"version": "162.0.2",
+"url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/162.0.2/mac/en-US/Firefox%20162.0.2.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "firefox@developer-edition",
+"full_token": "firefox@developer-edition",
+"name": [
+"Mozilla Firefox Developer Edition"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.mozilla.org/firefox/developer/",
+"version": "163.0b7",
+"url": "https://download-installer.cdn.mozilla.net/pub/devedition/releases/163.0b7/mac/en-US/Firefox%20163.0b7.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "firefox@esr",
+"full_token": "firefox@esr",
+"name": [
+"Mozilla Firefox ESR",
+"Mozilla Firefox Extended Support Release"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.mozilla.org/en-US/firefox/all/#product-desktop-esr",
+"version": "153.9.0",
+"url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/153.9.0esr/mac/en-US/Firefox%20153.9.0esr.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "firefox@nightly",
+"full_token": "firefox@nightly",
+"name": [
+"Mozilla Firefox Nightly"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.mozilla.org/firefox/channel/desktop/#nightly",
+"version": "164.0a1,2026-12-26-21-08-55",
+"url": "https://ftp.mozilla.org/pub/firefox/nightly/2026/12/2026-12-26-21-08-55-mozilla-central/firefox-164.0a1.en-US.mac.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-cubic-11",
+"full_token": "font-cubic-11",
+"name": [
+"Cubic 11",
+"\u4fd0\u65b9\u9ad411\u865f"
+],
+"old_tokens": [],
+"desc": "Chinese pixel typeface drawn on an 11-pixel grid",
+"homepage": "https://github.com/ACh-K/Cubic-11",
+"version": "1.500",
+"url": "https://github.com/ACh-K/Cubic-11/archive/refs/tags/v1.500.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-go",
+"full_token": "font-go",
+"name": [
+"Go"
+],
+"old_tokens": [],
+"desc": "Type family designed by Bigelow and Holmes for the Go project",
+"homepage": "https://go.dev/blog/go-fonts",
+"version": "0.49.0",
+"url": "https://github.com/golang/image/archive/refs/tags/v0.49.0.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-iosevka",
+"full_token": "font-iosevka",
+"name": [
+"Iosevka"
+],
+"old_tokens": [],
+"desc": "Narrow monospaced coding typeface with configurable character shapes",
+"homepage": "https://github.com/be5invis/Iosevka/",
+"version": "34.9.2",
+"url": "https://github.com/be5invis/Iosevka/releases/download/v34.9.2/SuperTTC-Iosevka-34.9.2.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-jetbrains-mono-nerd-font",
+"full_token": "font-jetbrains-mono-nerd-font",
+"name": [
+"JetBrainsMono Nerd Font families (JetBrains Mono)"
+],
+"old_tokens": [],
+"desc": "JetBrains Mono patched with Nerd Fonts developer icons",
+"homepage": "https://github.com/ryanoasis/nerd-fonts",
+"version": "3.5.1",
+"url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.tar.xz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-source-code-pro",
+"full_token": "font-source-code-pro",
+"name": [
+"Source Code Pro"
+],
+"old_tokens": [],
+"desc": "Monospaced Adobe typeface designed for coding",
+"homepage": "https://fonts.google.com/specimen/Source+Code+Pro",
+"version": "latest",
+"url": "https://github.com/google/fonts.git",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "font-symbols-only-nerd-font",
+"full_token": "font-symbols-only-nerd-font",
+"name": [
+"Symbols Nerd Font (Symbols Only)"
+],
+"old_tokens": [],
+"desc": "Icon-only font providing Nerd Fonts symbols for terminal fallback",
+"homepage": "https://github.com/ryanoasis/nerd-fonts",
+"version": "3.5.1",
+"url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.tar.xz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "freelens",
+"full_token": "freelens",
+"name": [
+"Freelens"
+],
+"old_tokens": [],
+"desc": "Kubernetes IDE",
+"homepage": "https://freelens.app/",
+"version": "2.2.0",
+"url": "https://github.com/freelensapp/freelens/releases/download/v2.2.0/Freelens-2.2.0-macos-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "gcloud-cli",
+"full_token": "gcloud-cli",
+"name": [
+"Google Cloud CLI"
+],
+"old_tokens": [
+"google-cloud-sdk"
+],
+"desc": "Set of tools to manage resources and applications hosted on Google Cloud",
+"homepage": "https://cloud.google.com/cli/",
+"version": "596.0.2",
+"url": "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-596.0.2-darwin-arm.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "ghostty",
+"full_token": "ghostty",
+"name": [
+"Ghostty"
+],
+"old_tokens": [],
+"desc": "Terminal emulator that uses platform-native UI and GPU acceleration",
+"homepage": "https://ghostty.org/",
+"version": "1.4.0",
+"url": "https://release.files.ghostty.org/1.4.0/Ghostty.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "gimp",
+"full_token": "gimp",
+"name": [
+"GIMP",
+"GNU Image Manipulation Program"
+],
+"old_tokens": [],
+"desc": "Free and open-source image editor",
+"homepage": "https://www.gimp.org/",
+"version": "3.2.8",
+"url": "https://download.gimp.org/gimp/v3.2/macos/gimp-3.2.8-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "git-credential-manager",
+"full_token": "git-credential-manager",
+"name": [
+"Git Credential Manager"
+],
+"old_tokens": [],
+"desc": "Cross-platform Git credential storage for multiple hosting providers",
+"homepage": "https://aka.ms/gcm",
+"version": "3.0.2",
+"url": "https://github.com/git-ecosystem/git-credential-manager/releases/download/v3.0.2/gcm-osx-arm64-3.0.2.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "github",
+"full_token": "github",
+"name": [
+"GitHub Desktop"
+],
+"old_tokens": [],
+"desc": "Desktop client for GitHub repositories",
+"homepage": "https://desktop.github.com/",
+"version": "4.0.1-53be01da",
+"url": "https://desktop.githubusercontent.com/releases/4.0.1-53be01da/GitHubDesktop-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "github@beta",
+"full_token": "github@beta",
+"name": [
+"GitHub Desktop"
+],
+"old_tokens": [],
+"desc": "Desktop client for GitHub repositories",
+"homepage": "https://desktop.github.com/",
+"version": "4.0.2-beta1-b96a8734",
+"url": "https://desktop.githubusercontent.com/releases/4.0.2-beta1-b96a8734/GitHubDesktop-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "godot",
+"full_token": "godot",
+"name": [
+"Godot Engine"
+],
+"old_tokens": [],
+"desc": "2D and 3D game engine",
+"homepage": "https://godotengine.org/",
+"version": "4.8",
+"url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_macos.arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "godot-mono",
+"full_token": "godot-mono",
+"name": [
+"Godot Engine"
+],
+"old_tokens": [],
+"desc": "C# scripting capable version of Godot game engine",
+"homepage": "https://godotengine.org/",
+"version": "4.8",
+"url": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_mono_macos.arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "godot@3",
+"full_token": "godot@3",
+"name": [
+"Godot Engine"
+],
+"old_tokens": [],
+"desc": "Game development engine",
+"homepage": "https://godotengine.org/",
+"version": "3.6.3",
+"url": "https://github.com/godotengine/godot/releases/download/3.6.3-stable/Godot_v3.6.3-stable_osx.universal.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "google-chrome",
+"full_token": "google-chrome",
+"name": [
+"Google Chrome"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.google.com/chrome/",
+"version": "159.0.8154.113",
+"url": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "google-chrome@beta",
+"full_token": "google-chrome@beta",
+"name": [
+"Google Chrome Beta"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.google.com/chrome/beta/",
+"version": "161.0.8219.4",
+"url": "https://dl.google.com/chrome/mac/universal/beta/googlechromebeta.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "google-chrome@canary",
+"full_token": "google-chrome@canary",
+"name": [
+"Google Chrome Canary"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://www.google.com/chrome/canary/",
+"version": "162.0.8241.0",
+"url": "https://dl.google.com/chrome/mac/universal/canary/googlechromecanary.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "google-drive",
+"full_token": "google-drive",
+"name": [
+"Google Drive"
+],
+"old_tokens": [],
+"desc": "Client for the Google Drive storage service",
+"homepage": "https://www.google.com/drive/",
+"version": "135.0.1",
+"url": "https://dl.google.com/drive-file-stream/5-percent/GoogleDrive.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "handbrake-app",
+"full_token": "handbrake-app",
+"name": [
+"HandBrake"
+],
+"old_tokens": [
+"handbrake"
+],
+"desc": "Open-source video transcoder",
+"homepage": "https://handbrake.fr/",
+"version": "1.12.0",
+"url": "https://handbrake.fr/rotation.php?file=HandBrake-1.12.0.dmg&update=true",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "headlamp",
+"full_token": "headlamp",
+"name": [
+"Headlamp"
+],
+"old_tokens": [],
+"desc": "UI for Kubernetes",
+"homepage": "https://headlamp.dev/",
+"version": "0.47.0",
+"url": "https://github.com/headlamp-k8s/headlamp/releases/download/v0.47.0/Headlamp-0.47.0-mac-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "iina",
+"full_token": "iina",
+"name": [
+"IINA"
+],
+"old_tokens": [],
+"desc": "Free and open-source media player",
+"homepage": "https://iina.io/",
+"version": "1.5.2",
+"url": "https://dl.iina.io/IINA.v1.5.2.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "inkscape",
+"full_token": "inkscape",
+"name": [
+"Inkscape"
+],
+"old_tokens": [],
+"desc": "Vector graphics editor",
+"homepage": "https://inkscape.org/",
+"version": "1.4.4",
+"url": "https://media.inkscape.org/dl/resources/file/Inkscape-1.4.4_arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "intellij-idea",
+"full_token": "intellij-idea",
+"name": [
+"IntelliJ IDEA Ultimate"
+],
+"old_tokens": [],
+"desc": "Java IDE by JetBrains",
+"homepage": "https://www.jetbrains.com/idea/",
+"version": "2026.3.2,263.9005.84",
+"url": "https://download.jetbrains.com/idea/ideaIU-2026.3.2-aarch64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "intellij-idea-ce",
+"full_token": "intellij-idea-ce",
+"name": [
+"IntelliJ IDEA Community Edition",
+"IntelliJ IDEA CE"
+],
+"old_tokens": [],
+"desc": "IDE for Java development - community edition",
+"homepage": "https://www.jetbrains.com/idea/",
+"version": "2025.2.5,252.28238.7",
+"url": "https://download.jetbrains.com/idea/ideaIC-2025.2.5-aarch64.dmg",
+"deprecated": true,
+"disabled": true
+},
+{
+"token": "jetbrains-toolbox",
+"full_token": "jetbrains-toolbox",
+"name": [
+"JetBrains Toolbox"
+],
+"old_tokens": [],
+"desc": "JetBrains tools manager",
+"homepage": "https://www.jetbrains.com/toolbox-app/",
+"version": "3.10.2,3.10.2.90612",
+"url": "https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "keepassxc",
+"full_token": "keepassxc",
+"name": [
+"KeePassXC"
+],
+"old_tokens": [],
+"desc": "Password manager app",
+"homepage": "https://keepassxc.org/",
+"version": "2.8.0,2.8.0-1",
+"url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-1-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "keepassxc@beta",
+"full_token": "keepassxc@beta",
+"name": [
+"KeePassXC"
+],
+"old_tokens": [],
+"desc": "Password manager app",
+"homepage": "https://keepassxc.org/",
+"version": "2.8.0-beta1",
+"url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0-beta1/KeePassXC-2.8.0-beta1-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "keepassxc@snapshot",
+"full_token": "keepassxc@snapshot",
+"name": [
+"KeePassXC"
+],
+"old_tokens": [],
+"desc": "Password manager app",
+"homepage": "https://keepassxc.org/",
+"version": "2.8.0,290601",
+"url": "https://snapshot.keepassxc.org/build-290601/KeePassXC-2.8.0-snapshot.dmg",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "keka",
+"full_token": "keka",
+"name": [
+"Keka"
+],
+"old_tokens": [],
+"desc": "File archiver",
+"homepage": "https://www.keka.io/",
+"version": "1.6.8",
+"url": "https://github.com/aonez/Keka/releases/download/v1.6.8/Keka-1.6.8.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "kitty",
+"full_token": "kitty",
+"name": [
+"kitty"
+],
+"old_tokens": [],
+"desc": "GPU-based terminal emulator",
+"homepage": "https://github.com/kovidgoyal/kitty",
+"version": "0.51.1",
+"url": "https://github.com/kovidgoyal/kitty/releases/download/v0.51.1/kitty-0.51.1.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "libreoffice",
+"full_token": "libreoffice",
+"name": [
+"LibreOffice"
+],
+"old_tokens": [],
+"desc": "Free cross-platform office suite, fresh version",
+"homepage": "https://www.libreoffice.org/",
+"version": "26.8.4",
+"url": "https://download.documentfoundation.org/libreoffice/stable/26.8.4/mac/aarch64/LibreOffice_26.8.4_MacOS_aarch64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "librewolf",
+"full_token": "librewolf",
+"name": [
+"LibreWolf"
+],
+"old_tokens": [],
+"desc": "Web browser",
+"homepage": "https://librewolf.net/",
+"version": "162.0.1,1",
+"url": "https://dl.librewolf.net/librewolf/162.0.1-1/librewolf-162.0.1-1-macos-arm64-package.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "lm-studio",
+"full_token": "lm-studio",
+"name": [
+"LM Studio"
+],
+"old_tokens": [],
+"desc": "Discover, download, and run local LLMs",
+"homepage": "https://lmstudio.ai/",
+"version": "0.4.32,3",
+"url": "https://installers.lmstudio.ai/darwin/arm64/0.4.32-3/LM-Studio-0.4.32-3-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "localsend",
+"full_token": "localsend",
+"name": [
+"LocalSend"
+],
+"old_tokens": [],
+"desc": "Open-source cross-platform alternative to AirDrop",
+"homepage": "https://localsend.org/",
+"version": "1.19.1",
+"url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "logi-options+",
+"full_token": "logi-options+",
+"name": [
+"Logitech Options+"
+],
+"old_tokens": [
+"logi-options-plus"
+],
+"desc": "Software for Logitech devices",
+"homepage": "https://www.logitech.com/en-us/software/logi-options-plus.html",
+"version": "3.0.1033034",
+"url": "https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "maccy",
+"full_token": "maccy",
+"name": [
+"Maccy"
+],
+"old_tokens": [],
+"desc": "Clipboard manager",
+"homepage": "https://maccy.app/",
+"version": "2.8.0",
+"url": "https://github.com/p0deje/Maccy/releases/download/2.8.0/Maccy.app.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "macdown-3000",
+"full_token": "macdown-3000",
+"name": [
+"MacDown 3000"
+],
+"old_tokens": [],
+"desc": "Markdown editor with live preview and syntax highlighting",
+"homepage": "https://macdown.app/",
+"version": "3000.0.9",
+"url": "https://github.com/schuyler/macdown3000/releases/download/v3000.0.9/MacDown-3000.0.9.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "mattermost",
+"full_token": "mattermost",
+"name": [
+"Mattermost"
+],
+"old_tokens": [],
+"desc": "Open-source, self-hosted Slack-alternative",
+"homepage": "https://mattermost.com/",
+"version": "6.4.3",
+"url": "https://releases.mattermost.com/desktop/6.4.3/mattermost-desktop-6.4.3-mac-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "microsoft-auto-update",
+"full_token": "microsoft-auto-update",
+"name": [
+"Microsoft Auto Update"
+],
+"old_tokens": [],
+"desc": "Provides updates to various Microsoft products",
+"homepage": "https://docs.microsoft.com/officeupdates/release-history-microsoft-autoupdate",
+"version": "4.87.26121439",
+"url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_AutoUpdate_4.87.26121439_Updater.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "microsoft-edge",
+"full_token": "microsoft-edge",
+"name": [
+"Microsoft Edge"
+],
+"old_tokens": [],
+"desc": "Multi-platform web browser",
+"homepage": "https://www.microsoft.com/en-us/edge?form=",
+"version": "159.0.4402.72,4a9e0f88-49ce-4355-8c11-c6c0d56cc807",
+"url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/4a9e0f88-49ce-4355-8c11-c6c0d56cc807/MicrosoftEdge-159.0.4402.72.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "microsoft-edge@beta",
+"full_token": "microsoft-edge@beta",
+"name": [
+"Microsoft Edge Beta"
+],
+"old_tokens": [],
+"desc": "Multi-platform web browser",
+"homepage": "https://www.microsoft.com/en-us/edge/download/insider?form=",
+"version": "160.0.4443.35,3141eba2-6dd9-49f2-af9a-3072ac08ae9b",
+"url": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/3141eba2-6dd9-49f2-af9a-3072ac08ae9b/MicrosoftEdgeBeta-160.0.4443.35.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "microsoft-outlook",
+"full_token": "microsoft-outlook",
+"name": [
+"Microsoft Outlook"
+],
+"old_tokens": [],
+"desc": "Email client",
+"homepage": "https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-business",
+"version": "16.118.26121439",
+"url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.118.26121439_Installer.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "microsoft-teams",
+"full_token": "microsoft-teams",
+"name": [
+"Microsoft Teams"
+],
+"old_tokens": [],
+"desc": "Meet, chat, call, and collaborate in just one place",
+"homepage": "https://www.microsoft.com/en/microsoft-teams/group-chat-software/",
+"version": "26334.2006.5488.1498",
+"url": "https://statics.teams.cdn.office.net/production-osx/26334.2006.5488.1498/MicrosoftTeams.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "miro",
+"full_token": "miro",
+"name": [
+"Miro",
+"RealtimeBoard"
+],
+"old_tokens": [],
+"desc": "Online collaborative whiteboard platform",
+"homepage": "https://miro.com/",
+"version": "0.11.215",
+"url": "https://desktop.miro.com/platforms/darwin-arm64/Install-Miro.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "mitmproxy",
+"full_token": "mitmproxy",
+"name": [
+"mitmproxy"
+],
+"old_tokens": [],
+"desc": "Intercept, modify, replay, save HTTP/S traffic",
+"homepage": "https://mitmproxy.org/",
+"version": "12.3.2",
+"url": "https://downloads.mitmproxy.org/12.3.2/mitmproxy-12.3.2-macos-arm64.tar.gz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "monitorcontrol",
+"full_token": "monitorcontrol",
+"name": [
+"MonitorControl"
+],
+"old_tokens": [],
+"desc": "Tool to control external monitor brightness & volume",
+"homepage": "https://github.com/MonitorControl/MonitorControl",
+"version": "4.4.0",
+"url": "https://github.com/MonitorControl/MonitorControl/releases/download/v4.4.0/MonitorControl.4.4.0.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "moonlight",
+"full_token": "moonlight",
+"name": [
+"Moonlight"
+],
+"old_tokens": [],
+"desc": "GameStream client",
+"homepage": "https://moonlight-stream.org/",
+"version": "6.2.0",
+"url": "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/Moonlight-6.2.0.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "mullvad-vpn",
+"full_token": "mullvad-vpn",
+"name": [
+"Mullvad VPN"
+],
+"old_tokens": [
+"mullvadvpn"
+],
+"desc": "VPN client",
+"homepage": "https://mullvad.net/",
+"version": "2026.6",
+"url": "https://cdn.mullvad.net/app/desktop/releases/2026.6/MullvadVPN-2026.6.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "mullvad-vpn@beta",
+"full_token": "mullvad-vpn@beta",
+"name": [
+"Mullvad VPN"
+],
+"old_tokens": [
+"mullvadvpn@beta"
+],
+"desc": "VPN client",
+"homepage": "https://mullvad.net/",
+"version": "2026.7-beta1",
+"url": "https://cdn.mullvad.net/app/desktop/releases/2026.7-beta1/MullvadVPN-2026.7-beta1.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "netnewswire",
+"full_token": "netnewswire",
+"name": [
+"NetNewsWire"
+],
+"old_tokens": [],
+"desc": "Free and open-source RSS reader",
+"homepage": "https://netnewswire.com/",
+"version": "7.4.1",
+"url": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.4.1/NetNewsWire7.4.1.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "notion",
+"full_token": "notion",
+"name": [
+"Notion"
+],
+"old_tokens": [],
+"desc": "App to write, plan, collaborate, and get organised",
+"homepage": "https://www.notion.com/",
+"version": "7.48.0",
+"url": "https://desktop-release.notion-static.com/Notion-7.48.0-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "obs",
+"full_token": "obs",
+"name": [
+"OBS"
+],
+"old_tokens": [],
+"desc": "Open-source software for live streaming and screen recording",
+"homepage": "https://obsproject.com/",
+"version": "33.0.3",
+"url": "https://cdn-fastly.obsproject.com/downloads/obs-studio-33.0.3-macos-apple.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "obsidian",
+"full_token": "obsidian",
+"name": [
+"Obsidian"
+],
+"old_tokens": [],
+"desc": "Knowledge base that works on top of a local folder of plain text Markdown files",
+"homepage": "https://obsidian.md/",
+"version": "1.16.2",
+"url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "ollama-app",
+"full_token": "ollama-app",
+"name": [
+"Ollama"
+],
+"old_tokens": [
+"ollama"
+],
+"desc": "Get up and running with large language models locally",
+"homepage": "https://ollama.com/",
+"version": "0.40.26",
+"url": "https://github.com/ollama/ollama/releases/download/v0.40.26/Ollama-darwin.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "ollama-binary",
+"full_token": "ollama-binary",
+"name": [
+"Ollama"
+],
+"old_tokens": [],
+"desc": "Get up and running with large language models locally",
+"homepage": "https://ollama.com/",
+"version": "0.40.26",
+"url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-darwin.tgz",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "opendisplay",
+"full_token": "opendisplay",
+"name": [
+"OpenDisplay"
+],
+"old_tokens": [],
+"desc": "Second-display utility for iPhone and iPad over USB and Wi-Fi",
+"homepage": "https://opendisplay.app/",
+"version": "1.37.1",
+"url": "https://github.com/peetzweg/opendisplay/releases/download/v1.37.1/OpenDisplay.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "orbstack",
+"full_token": "orbstack",
+"name": [
+"OrbStack"
+],
+"old_tokens": [],
+"desc": "Replacement for Docker Desktop",
+"homepage": "https://orbstack.dev/",
+"version": "2.3.1,25428",
+"url": "https://cdn-updates.orbstack.dev/arm64/OrbStack_v2.3.1_25428_arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "pgadmin4",
+"full_token": "pgadmin4",
+"name": [
+"pgAdmin4"
+],
+"old_tokens": [],
+"desc": "Administration and development platform for PostgreSQL",
+"homepage": "https://www.pgadmin.org/",
+"version": "9.20",
+"url": "https://ftp.postgresql.org/pub/pgadmin/pgadmin4/v9.20/macos/pgadmin4-9.20-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "photocraft",
+"full_token": "photocraft",
+"name": [
+"PhotoCraft"
+],
+"old_tokens": [],
+"desc": "Image editor",
+"homepage": "https://getartcraft.com/apps/photocraft",
+"version": "0.24.6",
+"url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "podman-desktop",
+"full_token": "podman-desktop",
+"name": [
+"Podman Desktop"
+],
+"old_tokens": [],
+"desc": "Browse, manage, inspect containers and images",
+"homepage": "https://podman-desktop.io/",
+"version": "1.31.0",
+"url": "https://github.com/containers/podman-desktop/releases/download/v1.31.0/podman-desktop-1.31.0-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "postman",
+"full_token": "postman",
+"name": [
+"Postman"
+],
+"old_tokens": [],
+"desc": "Collaboration platform for API development",
+"homepage": "https://www.postman.com/",
+"version": "12.42.3",
+"url": "https://dl.pstmn.io/download/version/12.42.3/osx_arm64",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "powershell@preview",
+"full_token": "powershell@preview",
+"name": [
+"PowerShell"
+],
+"old_tokens": [],
+"desc": "Command-line shell and scripting language",
+"homepage": "https://github.com/PowerShell/PowerShell",
+"version": "7.7.0-rc.1",
+"url": "https://github.com/PowerShell/PowerShell/releases/download/v7.7.0-rc.1/powershell-7.7.0-rc.1-osx-arm64.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "procexp",
+"full_token": "procexp",
+"name": [
+"Process Explorer"
+],
+"old_tokens": [],
+"desc": "Jonathan Levin's procexp utility",
+"homepage": "https://www.newosxbook.com/tools/procexp.html",
+"version": "1.0.0",
+"url": "https://newosxbook.com/tools/procexp.tgz",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "pycharm-ce",
+"full_token": "pycharm-ce",
+"name": [
+"Jetbrains PyCharm Community Edition",
+"PyCharm CE"
+],
+"old_tokens": [],
+"desc": "IDE for Python programming - Community Edition",
+"homepage": "https://www.jetbrains.com/pycharm/",
+"version": "2025.2.5,252.28238.29",
+"url": "https://download.jetbrains.com/python/pycharm-community-2025.2.5-aarch64.dmg",
+"deprecated": true,
+"disabled": true
+},
+{
+"token": "qbittorrent",
+"full_token": "qbittorrent",
+"name": [
+"qBittorrent"
+],
+"old_tokens": [],
+"desc": "Peer to peer Bitorrent client",
+"homepage": "https://www.qbittorrent.org/",
+"version": "5.2.3",
+"url": "https://downloads.sourceforge.net/qbittorrent/qbittorrent-mac/qbittorrent-5.2.3/qbittorrent-5.2.3.dmg",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "qbittorrent@lt20",
+"full_token": "qbittorrent@lt20",
+"name": [
+"qBittorrent"
+],
+"old_tokens": [],
+"desc": "Edition of qBittorrent based on libtorrent-rasterbar 2.0.x",
+"homepage": "https://www.qbittorrent.org/",
+"version": "5.2.3",
+"url": "https://downloads.sourceforge.net/qbittorrent/qbittorrent-mac/qbittorrent-5.2.3/qbittorrent-5.2.3_lt20.dmg",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "quicklook-video",
+"full_token": "quicklook-video",
+"name": [
+"QuickLook Video"
+],
+"old_tokens": [
+"qlvideo"
+],
+"desc": "Thumbnails, static previews, cover art and metadata for video files",
+"homepage": "https://github.com/Marginal/QuickLookVideo",
+"version": "3.14",
+"url": "https://github.com/Marginal/QuickLookVideo/releases/download/rel-314/QLVideo_314.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "raspberry-pi-imager",
+"full_token": "raspberry-pi-imager",
+"name": [
+"Raspberry Pi Imager"
+],
+"old_tokens": [],
+"desc": "Imaging utility to install operating systems to a microSD card",
+"homepage": "https://www.raspberrypi.com/software/",
+"version": "2.1.0",
+"url": "https://github.com/raspberrypi/rpi-imager/releases/download/v2.1.0/imager_2.1.0.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "raycast",
+"full_token": "raycast",
+"name": [
+"Raycast"
+],
+"old_tokens": [],
+"desc": "Control your tools with a few keystrokes",
+"homepage": "https://raycast.com/",
+"version": "2.18.1.0",
+"url": "https://x.raycast-releases.com/download?platform=macos&architecture=arm64&version=2.18.1.0",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "rectangle",
+"full_token": "rectangle",
+"name": [
+"Rectangle"
+],
+"old_tokens": [],
+"desc": "Move and resize windows using keyboard shortcuts or snap areas",
+"homepage": "https://rectangleapp.com/",
+"version": "2.0.7",
+"url": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "rex-app",
+"full_token": "rex-app",
+"name": [
+"Rex"
+],
+"old_tokens": [],
+"desc": "Terminal multiplexer with persistent sessions",
+"homepage": "https://www.superlogical.com/rex",
+"version": "1.0.2,2522",
+"url": "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.2-2522.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "rscode",
+"full_token": "rscode",
+"name": [
+"RSCode"
+],
+"old_tokens": [],
+"desc": "Code editor",
+"homepage": "https://rscode.app/",
+"version": "1.151.0.6",
+"url": "https://github.com/rokartur/rscode/releases/download/v1.151.0.6/RSCode-1.151.0.6-darwin-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "signal",
+"full_token": "signal",
+"name": [
+"Signal"
+],
+"old_tokens": [],
+"desc": "Instant messaging application focusing on security",
+"homepage": "https://signal.org/",
+"version": "8.39.3",
+"url": "https://updates.signal.org/desktop/signal-desktop-mac-arm64-8.39.3.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "slack",
+"full_token": "slack",
+"name": [
+"Slack"
+],
+"old_tokens": [],
+"desc": "Team communication and collaboration software",
+"homepage": "https://slack.com/",
+"version": "4.53.304",
+"url": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "slack@beta",
+"full_token": "slack@beta",
+"name": [
+"Slack"
+],
+"old_tokens": [],
+"desc": "Team communication and collaboration software",
+"homepage": "https://slack.com/beta/osx",
+"version": "4.53.304",
+"url": "https://downloads.slack-edge.com/desktop-releases/mac/arm64/4.53.304/Slack-4.53.304-macOS.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "spotify",
+"full_token": "spotify",
+"name": [
+"Spotify"
+],
+"old_tokens": [],
+"desc": "Music streaming service",
+"homepage": "https://www.spotify.com/",
+"version": "1.3.14.3042",
+"url": "https://download.scdn.co/SpotifyARM64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "steam",
+"full_token": "steam",
+"name": [
+"Steam"
+],
+"old_tokens": [],
+"desc": "Video game digital distribution service",
+"homepage": "https://store.steampowered.com/about/",
+"version": "6.1,1791918634,984652b88a9737e3f4e77c656d9ffa67d5042c2c",
+"url": "https://client-update.steamstatic.com/appdmg_osx.zip.984652b88a9737e3f4e77c656d9ffa67d5042c2c",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "sublime-text",
+"full_token": "sublime-text",
+"name": [
+"Sublime Text"
+],
+"old_tokens": [],
+"desc": "Text editor for code, markup and prose",
+"homepage": "https://www.sublimetext.com/",
+"version": "4215",
+"url": "https://download.sublimetext.com/sublime_text_build_4215_mac.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "sublime-text@dev",
+"full_token": "sublime-text@dev",
+"name": [
+"Sublime Text"
+],
+"old_tokens": [],
+"desc": "Text editor for code, markup and prose",
+"homepage": "https://www.sublimetext.com/dev",
+"version": "4214",
+"url": "https://download.sublimetext.com/sublime_text_build_4214_mac.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "tailscale-app",
+"full_token": "tailscale-app",
+"name": [
+"Tailscale"
+],
+"old_tokens": [
+"tailscale"
+],
+"desc": "Mesh VPN based on WireGuard",
+"homepage": "https://tailscale.com/",
+"version": "1.106.7",
+"url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "telegram",
+"full_token": "telegram",
+"name": [
+"Telegram for macOS"
+],
+"old_tokens": [],
+"desc": "Messaging app with a focus on speed and security",
+"homepage": "https://macos.telegram.org/",
+"version": "13.5.0,283726",
+"url": "https://osx.telegram.org/updates/Telegram-13.5.0.283726.app.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "telegram-desktop",
+"full_token": "telegram-desktop",
+"name": [
+"Telegram Desktop"
+],
+"old_tokens": [],
+"desc": "Desktop client for Telegram messenger",
+"homepage": "https://desktop.telegram.org/",
+"version": "7.5.3",
+"url": "https://td.telegram.org/mac/td-setup-mac-7.5.3.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "telegram-desktop@beta",
+"full_token": "telegram-desktop@beta",
+"name": [
+"Telegram Desktop"
+],
+"old_tokens": [],
+"desc": "Desktop client for Telegram messenger",
+"homepage": "https://desktop.telegram.org/",
+"version": "7.5.4",
+"url": "https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.4/td-setup-mac-7.5.4.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "temurin",
+"full_token": "temurin",
+"name": [
+"Eclipse Temurin Java Development Kit"
+],
+"old_tokens": [],
+"desc": "JDK from the Eclipse Foundation (Adoptium)",
+"homepage": "https://adoptium.net/",
+"version": "27.0.1.1,4",
+"url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "temurin@17",
+"full_token": "temurin@17",
+"name": [
+"Eclipse Temurin Java Development Kit"
+],
+"old_tokens": [],
+"desc": "JDK from the Eclipse Foundation (Adoptium)",
+"homepage": "https://adoptium.net/",
+"version": "17.0.21.1,2",
+"url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "temurin@21",
+"full_token": "temurin@21",
+"name": [
+"Eclipse Temurin 21"
+],
+"old_tokens": [],
+"desc": "JDK from the Eclipse Foundation (Adoptium)",
+"homepage": "https://adoptium.net/",
+"version": "21.0.13.1,2",
+"url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13.1_2.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "the-unarchiver",
+"full_token": "the-unarchiver",
+"name": [
+"The Unarchiver"
+],
+"old_tokens": [],
+"desc": "Unpacks archive files",
+"homepage": "https://theunarchiver.com/",
+"version": "4.3.9,147,1742287964",
+"url": "https://dl.devmate.com/com.macpaw.site.theunarchiver/147/1742287964/TheUnarchiver-147.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "thunderbird",
+"full_token": "thunderbird",
+"name": [
+"Mozilla Thunderbird"
+],
+"old_tokens": [],
+"desc": "Customizable email client",
+"homepage": "https://www.thunderbird.net/en-US/",
+"version": "162.0",
+"url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "tofu",
+"full_token": "tofu",
+"name": [
+"Tofu"
+],
+"old_tokens": [],
+"desc": "E-reader software",
+"homepage": "https://amarsagoo.info/tofu/",
+"version": "3.1",
+"url": "https://amarsagoo.info/tofu/Tofu.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "tuist",
+"full_token": "tuist",
+"name": [
+"Tuist"
+],
+"old_tokens": [],
+"desc": "Build caching and analytics tool",
+"homepage": "https://tuist.dev/",
+"version": "4.220.3",
+"url": "https://github.com/tuist/tuist/releases/download/4.220.3/tuist.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "unity-hub",
+"full_token": "unity-hub",
+"name": [
+"Unity Hub"
+],
+"old_tokens": [],
+"desc": "Management tool for Unity",
+"homepage": "https://docs.unity.com/en-us/hub",
+"version": "4.0.4",
+"url": "https://public-cdn.cloud.unity3d.com/hub/prod/4.0.4/UnityHubSetup-4.0.4-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "utm",
+"full_token": "utm",
+"name": [
+"UTM"
+],
+"old_tokens": [],
+"desc": "Virtual machines UI using QEMU",
+"homepage": "https://mac.getutm.app/",
+"version": "5.0.9-2",
+"url": "https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "vagrant",
+"full_token": "vagrant",
+"name": [
+"Vagrant"
+],
+"old_tokens": [],
+"desc": "Development environment",
+"homepage": "https://www.vagrantup.com/",
+"version": "2.4.9",
+"url": "https://releases.hashicorp.com/vagrant/2.4.9/vagrant_2.4.9_darwin_arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "virtualbox",
+"full_token": "virtualbox",
+"name": [
+"Oracle VirtualBox"
+],
+"old_tokens": [],
+"desc": "Virtualiser for arm64 hardware",
+"homepage": "https://www.virtualbox.org/",
+"version": "7.2.24,175303",
+"url": "https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24-175303-macOSArm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "virtualbox@beta",
+"full_token": "virtualbox@beta",
+"name": [
+"Oracle VirtualBox"
+],
+"old_tokens": [],
+"desc": "Virtualiser for arm64 hardware",
+"homepage": "https://www.virtualbox.org/wiki/Testbuilds",
+"version": "7.2.15-174740",
+"url": "https://www.virtualbox.org/download/testcase/VirtualBox-7.2.15-174740-macOSArm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "visual-studio-code",
+"full_token": "visual-studio-code",
+"name": [
+"Microsoft Visual Studio Code",
+"VS Code"
+],
+"old_tokens": [],
+"desc": "Open-source code editor",
+"homepage": "https://code.visualstudio.com/",
+"version": "1.151.1",
+"url": "https://update.code.visualstudio.com/1.151.1/darwin-arm64/stable",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "visual-studio-code@insiders",
+"full_token": "visual-studio-code@insiders",
+"name": [
+"Microsoft Visual Studio Code Insiders",
+"VS Code Insiders"
+],
+"old_tokens": [],
+"desc": "Open-source code editor",
+"homepage": "https://code.visualstudio.com/insiders/",
+"version": "1.152.0-insider,1797637087370,c8a9e84ff2ee7145a054e64601e1e08d43ac3951",
+"url": "https://vscode.download.prss.microsoft.com/dbazure/download/insider/c8a9e84ff2ee7145a054e64601e1e08d43ac3951/VSCode-darwin-arm64.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "vlc",
+"full_token": "vlc",
+"name": [
+"VLC media player"
+],
+"old_tokens": [],
+"desc": "Multimedia player",
+"homepage": "https://www.videolan.org/vlc/",
+"version": "3.0.24",
+"url": "https://get.videolan.org/vlc/3.0.24/macosx/vlc-3.0.24-arm64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "vlc@nightly",
+"full_token": "vlc@nightly",
+"name": [
+"VLC media player"
+],
+"old_tokens": [],
+"desc": "Open-source cross-platform multimedia player",
+"homepage": "https://www.videolan.org/vlc/",
+"version": "4.0.0,20260831-0413,5dd4aebd",
+"url": "https://artifacts.videolan.org/vlc/nightly-macos-arm64/20260831-0413/vlc-4.0.0-dev-arm64-5dd4aebd.dmg",
+"deprecated": false,
+"disabled": true
+},
+{
+"token": "warp",
+"full_token": "warp",
+"name": [
+"Warp"
+],
+"old_tokens": [],
+"desc": "Rust-based terminal",
+"homepage": "https://www.warp.dev/terminal",
+"version": "0.2026.12.16.08.18.stable_00",
+"url": "https://app.warp.dev/download/brew?version=v0.2026.12.16.08.18.stable_00&package=dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "wezterm",
+"full_token": "wezterm",
+"name": [
+"WezTerm"
+],
+"old_tokens": [],
+"desc": "GPU-accelerated cross-platform terminal emulator and multiplexer",
+"homepage": "https://wezterm.org/",
+"version": "20240203-110809,5046fc22",
+"url": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "wezterm@nightly",
+"full_token": "wezterm@nightly",
+"name": [
+"WezTerm"
+],
+"old_tokens": [],
+"desc": "GPU-accelerated cross-platform terminal emulator and multiplexer",
+"homepage": "https://wezterm.org/",
+"version": "latest",
+"url": "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-macos-nightly.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "whatsapp",
+"full_token": "whatsapp",
+"name": [
+"WhatsApp"
+],
+"old_tokens": [],
+"desc": "Native desktop client for WhatsApp",
+"homepage": "https://www.whatsapp.com/",
+"version": "27.1.19",
+"url": "https://web.whatsapp.com/desktop/mac_native/release/?version=2.27.1.19&extension=zip&configuration=Release&branch=master&is_buck=true",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "wireshark-app",
+"full_token": "wireshark-app",
+"name": [
+"Wireshark"
+],
+"old_tokens": [
+"wireshark"
+],
+"desc": "Network protocol analyzer",
+"homepage": "https://www.wireshark.org/",
+"version": "5.0.1",
+"url": "https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.1.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "xcodes-app",
+"full_token": "xcodes-app",
+"name": [
+"Xcodes"
+],
+"old_tokens": [
+"xcodes"
+],
+"desc": "Install and switch between multiple versions of Xcode",
+"homepage": "https://github.com/XcodesOrg/XcodesApp",
+"version": "4.2.1b43",
+"url": "https://github.com/XcodesOrg/XcodesApp/releases/download/v4.2.1b43/Xcodes.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "yubico-authenticator",
+"full_token": "yubico-authenticator",
+"name": [
+"Yubico Authenticator"
+],
+"old_tokens": [],
+"desc": "Full-featured companion app to the YubiKey",
+"homepage": "https://developers.yubico.com/yubioath-flutter/",
+"version": "7.5.2",
+"url": "https://developers.yubico.com/yubioath-flutter/Releases/yubico-authenticator-7.5.2-macos.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "zed",
+"full_token": "zed",
+"name": [
+"Zed"
+],
+"old_tokens": [],
+"desc": "Multiplayer code editor",
+"homepage": "https://zed.dev/",
+"version": "1.33.0",
+"url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "zed-delta",
+"full_token": "zed-delta",
+"name": [
+"Delta"
+],
+"old_tokens": [],
+"desc": "Multiplayer environment for coding with agents",
+"homepage": "https://delta.dev/",
+"version": "0.33.0",
+"url": "https://releases.delta.dev/releases/stable/0.33.0/macos/aarch64/Delta.app.zip",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "zen",
+"full_token": "zen",
+"name": [
+"Zen Browser"
+],
+"old_tokens": [
+"zen-browser"
+],
+"desc": "Gecko based web browser",
+"homepage": "https://zen-browser.app/",
+"version": "1.28b",
+"url": "https://github.com/zen-browser/desktop/releases/download/1.28b/zen.macos-universal.dmg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "zoom",
+"full_token": "zoom",
+"name": [
+"Zoom"
+],
+"old_tokens": [],
+"desc": "Video communication and virtual meeting platform",
+"homepage": "https://www.zoom.us/",
+"version": "7.3.0.93366",
+"url": "https://cdn.zoom.us/prod/7.3.0.93366/arm64/zoomusInstallerFull.pkg",
+"deprecated": false,
+"disabled": false
+},
+{
+"token": "zulu@17",
+"full_token": "zulu@17",
+"name": [
+"Azul Zulu Java Standard Edition Development Kit"
+],
+"old_tokens": [],
+"desc": "OpenJDK distribution from Azul",
+"homepage": "https://www.azul.com/downloads/",
+"version": "17.0.21.1,17.70.201",
+"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-macosx_aarch64.dmg",
+"deprecated": false,
+"disabled": false
+}
+]

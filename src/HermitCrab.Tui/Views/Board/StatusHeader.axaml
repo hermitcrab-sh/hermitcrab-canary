@@ -1,0 +1,29 @@
+<!-- The shell's first row: the tab bar, or the board's own header in its place. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:v="clr-namespace:HermitCrab.Tui.Views.Shell"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.StatusHeader"
+             x:DataType="sh:ShellViewModel">
+  <Panel>
+    <v:TabBar>
+      <v:TabBar.IsVisible>
+        <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.ShowsTabs}">
+          <Binding Path="View" />
+          <Binding Path="Board" />
+          <Binding Path="Layout" />
+        </MultiBinding>
+      </v:TabBar.IsVisible>
+    </v:TabBar>
+    <vb:BoardHeader>
+      <vb:BoardHeader.IsVisible>
+        <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.ScreenIs}" ConverterParameter="Board">
+          <Binding Path="View" />
+          <Binding Path="Board" />
+          <Binding Path="Layout" />
+        </MultiBinding>
+      </vb:BoardHeader.IsVisible>
+    </vb:BoardHeader>
+  </Panel>
+</UserControl>

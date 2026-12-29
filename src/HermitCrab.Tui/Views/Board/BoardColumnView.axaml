@@ -1,0 +1,96 @@
+<!-- One board column (design 1c): a pane titled with its state's glyph, name and card count in the state's colour
+     (the column holding the selection has the accent border), a ListBox of its cards, and its bulk action on the
+     last row. A card is a ListBoxItem whose theme draws it as a bordered box of two lines: glyph and id, then
+     kind · backend, with the stage (stage 10) and ↑ at its end when it has one and when the package has an update. Selected, its border is accent-600 on the accent-900 band; in the Can't check column the
+     border is neutral-700 and the text dimmed. Corners are square and the can't-check border solid, not dashed:
+     Consolonia's Border draws neither (docs/consolonia-findings.md, 4 and 10). The cards, title and selection are
+     kept by BoardColumnView.axaml.cs. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.BoardColumnView">
+  <UserControl.Resources>
+    <ControlTheme x:Key="HcCard" TargetType="ListBoxItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Height" Value="4" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <!-- The band is inside the border, not under it (design 1c). -->
+          <Border Name="PART_Card" BorderThickness="1" BorderBrush="{DynamicResource Hc.Neutral800}" Background="Transparent">
+            <ContentPresenter Name="PART_ContentPresenter" Background="{TemplateBinding Background}" Padding="1,0"
+                              Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:selected">
+        <Setter Property="Background" Value="{DynamicResource Hc.Accent900}" />
+      </Style>
+      <Style Selector="^:selected /template/ Border#PART_Card">
+        <Setter Property="BorderBrush" Value="{DynamicResource Hc.Accent600}" />
+      </Style>
+    </ControlTheme>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <!-- The title is in its state's colour, focused or not. -->
+    <Style Selector="hc|Pane.Drifted /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.DriftedFg}" />
+    </Style>
+    <Style Selector="hc|Pane.Missing /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.MissingFg}" />
+    </Style>
+    <Style Selector="hc|Pane.CantCheck /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.CantCheckFg}" />
+    </Style>
+    <Style Selector="hc|Pane.Manual /template/ ContentPresenter#PART_HeaderPresenter">
+      <Setter Property="Foreground" Value="{DynamicResource Hc.ManualFg}" />
+    </Style>
+    <Style Selector="hc|Pane.CantCheck ListBoxItem:not(:selected) /template/ Border#PART_Card">
+      <Setter Property="BorderBrush" Value="{DynamicResource Hc.Neutral700}" />
+    </Style>
+  </UserControl.Styles>
+
+  <hc:Pane Name="Frame">
+    <Grid RowDefinitions="*,1">
+      <!-- Focusable itself, so an empty column, selected, can hold the keys. -->
+      <ListBox Name="Cards" Grid.Row="0" Margin="1,0" Focusable="True" ItemContainerTheme="{StaticResource HcCard}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="st:ItemViewModel">
+            <DockPanel Classes="row"
+                       Classes.cantcheck="{Binding Group, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=CantCheck}">
+              <DockPanel DockPanel.Dock="Top">
+                <Panel DockPanel.Dock="Left" Width="2">
+                  <TextBlock IsVisible="{Binding !IsBusy}"
+                             Text="{Binding Glyph, Converter={x:Static hs:ValueConverters.GlyphText}}"
+                             Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}" />
+                  <TextBlock Classes="busy" IsVisible="{Binding IsBusy}"
+                             Text="{Binding Frame, Source={x:Static hc:BusySpinner.Shared}}" />
+                </Panel>
+                <TextBlock Classes="id" TextTrimming="CharacterEllipsis" Text="{Binding Id}" />
+              </DockPanel>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="update" Text="↑" IsVisible="{Binding HasUpdate}" />
+                <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta" Text="{Binding StageLabel}"
+                           IsVisible="{Binding StageLabel, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Classes="meta" TextTrimming="CharacterEllipsis">
+                  <TextBlock.Text>
+                    <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.CardMeta}">
+                      <Binding Path="KindLabel" />
+                      <Binding Path="BackendLabel" />
+                    </MultiBinding>
+                  </TextBlock.Text>
+                </TextBlock>
+              </DockPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Name="Footer" Grid.Row="1" Margin="1,0" Classes="dim" TextTrimming="CharacterEllipsis" />
+    </Grid>
+  </hc:Pane>
+</UserControl>

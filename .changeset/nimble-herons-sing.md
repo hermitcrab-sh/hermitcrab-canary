@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+Pressing f now shows on the item what the fix is doing: the row spins from the key, and the detail says whether it's working out what to run, waiting for another fix, running (with chezmoi's latest lines and how long so far) or checking again, then keeps how it went until the item's next check. Fixes run one at a time, in order: a second f while one ran used to fail with chezmoi's "timeout obtaining persistent state lock", shown only at the bottom of the screen. f on an item it can't fix says why on the item. A built-in Windows administrator setting that isn't in place is now drifted, not manual, and f fixes it after its own yes; F and Fix all leave it out and say so. If Windows refuses the change even as an administrator, the item says so with reg.exe's exit code; for Widgets, which current Windows 11 doesn't let apps change, it names the Group Policy to set instead.

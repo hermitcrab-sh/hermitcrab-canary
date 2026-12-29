@@ -1,0 +1,5 @@
+---
+"HermitCrab": patch
+---
+
+A repo made on another OS can have this OS's versions of all its packages found in one review. `E`, or **Find Windows packages for all N…** in the Enter menu (and a What's next step with the real count), looks up every Homebrew package at once, skipping the ones marked as having no Windows version and the ones whose Windows package the repo has already. Only a match pairing is sure of is picked; the rest are searched for by name for you to choose. A package that couldn't be looked up (offline, or a search that failed) shows as "couldn't look", together at the end, never as not found, and `r` looks again. In the review, `x` leaves one out, `n` marks one as having no Windows version and `N` marks every one not found; nothing is written until `a`, which adds the ready ones and writes the marks together and says how many were found and not found. The same works on a Mac or Linux for WinGet packages. After a mark, an add or anything else that loads the repo again, the status list stays on the item it was on.

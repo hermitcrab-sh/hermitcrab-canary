@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HermitCrab.Cli/HermitCrab.Cli.csproj" />
+    <Project Path="src/HermitCrab.Engine/HermitCrab.Engine.csproj" />
+    <Project Path="src/HermitCrab.Tui/HermitCrab.Tui.csproj" />
+    <Project Path="src/HermitCrab.Ui/HermitCrab.Ui.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HermitCrab.Engine.Tests/HermitCrab.Engine.Tests.csproj" />
+    <Project Path="tests/HermitCrab.Tui.Tests/HermitCrab.Tui.Tests.csproj" />
+    <Project Path="tests/HermitCrab.Ui.Tests/HermitCrab.Ui.Tests.csproj" />
+  </Folder>
+</Solution>

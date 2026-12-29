@@ -1,0 +1,160 @@
+---
+layout: base.njk
+title: HermitCrab
+---
+<div class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-top">
+      <div>
+        <p class="muted"><span class="prompt">:</span>status</p>
+        <h1 id="hero-title">Does this machine match how you want it set up?</h1>
+        <p class="lede">
+          HermitCrab is a terminal app that answers that on one screen, and fixes what has drifted.
+          It reads your machine's spec from your chezmoi repo, asks chezmoi, Homebrew and WinGet
+          whether everything is in place, and puts things right through <code>chezmoi apply</code>.
+        </p>
+        {#- site.js picks the button for this machine's OS; without it, the generic one shows. #}
+        <div class="cta">
+          <a class="button" href="/docs/install/#macos" data-os-only="macos">Download for macOS</a>
+          <a class="button" href="/docs/install/#windows" data-os-only="windows">Download for Windows</a>
+          <a class="button" href="/docs/install/" data-os-only="other linux">Download</a>
+          <a class="button secondary" href="/docs/how-it-works/">How it works</a>
+        </div>
+        <p class="muted cta-note" data-os-only="linux">For macOS and Windows. Linux builds aren't available yet.</p>
+      </div>
+      <img class="hero-icon" src="/assets/img/crab-icon-mac.svg" width="260" height="260" alt="">
+    </div>
+
+    <figure class="shot">
+      <img src="/assets/img/status-drifted-zshrc.png" width="982" height="560"
+           alt="HermitCrab's status screen in a terminal. The Items pane groups ten items by state: two drifted (.zshrc and caps-to-escape), three missing, one can't check here (Microsoft.PowerToys), two manual steps, and two ok. The selected .zshrc shows its note and a chezmoi diff with one line changed and one added.">
+      <figcaption>The status screen: every item grouped by state, with the selected item's note and its <code>chezmoi diff</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="backends">
+    <h2 id="backends">Three tools you already use, one list</h2>
+    <p class="intro">
+      HermitCrab orchestrates; it doesn't rebuild. Each tool checks its own part of the machine, and HermitCrab
+      merges the answers into one list. It never installs a package or writes a dotfile itself.
+    </p>
+    <div class="grid">
+      <div class="pane">
+        <h3 class="pane-title">chezmoi</h3>
+        <p>Dotfiles. Checked with <code>chezmoi status</code> and <code>chezmoi diff</code>; fixed with <code>chezmoi apply</code> for that file alone.</p>
+        <p class="tool">Every fix goes through chezmoi.</p>
+      </div>
+      <div class="pane">
+        <h3 class="pane-title">Homebrew</h3>
+        <p>Mac packages from your <code>Brewfile</code>. Checked with <code>brew bundle check</code>; installed by a chezmoi script that runs <code>brew bundle</code>.</p>
+        <p class="tool">Shows installed and newest versions, with ↑ for an update.</p>
+      </div>
+      <div class="pane">
+        <h3 class="pane-title">WinGet</h3>
+        <p>Windows packages from <code>configuration.dsc.yaml</code>. Checked with <code>winget configure test</code>; installed by a chezmoi script that runs <code>winget configure</code>.</p>
+        <p class="tool">Same spec repo as the Mac.</p>
+      </div>
+    </div>
+    <p class="intro">
+      The same list holds <a href="/docs/mise/">mise's tools</a>, OS settings with a check command of your own,
+      <a href="/docs/toolchains/">toolchains</a> that name who installs each runtime, and the manual steps no script
+      can do, each with a note on why it's there.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="loop">
+    <h2 id="loop">Check, then fix</h2>
+    <ol class="loop">
+      <li>
+        <strong>Check</strong>
+        <p>Every backend runs its own check, in parallel, and the results stream into the list.</p>
+      </li>
+      <li>
+        <strong>See</strong>
+        <p>Items are grouped by state, drifted first. The detail pane shows the note, the diff and what a fix would do.</p>
+      </li>
+      <li>
+        <strong>Fix</strong>
+        <p><kbd>f</kbd> fixes the selected item, <kbd>F</kbd> its group, <kbd>⇧A</kbd> everything after a confirm. Each runs <code>chezmoi apply</code>.</p>
+      </li>
+      <li>
+        <strong>Check again</strong>
+        <p>Fixed items are checked again, and this machine's results go in <code>fleet/&lt;hostname&gt;.yaml</code> in the repo.</p>
+      </li>
+    </ol>
+    <p class="intro">
+      chezmoi alone can't see that you uninstalled an app by hand: the script that installed it hasn't changed, so
+      <code>chezmoi apply</code> does nothing. HermitCrab's check notices, clears that script's state, and asks chezmoi to
+      run it again. <a href="/docs/how-it-works/#how-a-fix-gets-past-run_onchange_">More on that</a>.
+    </p>
+
+    <div class="pane">
+      <h3 class="pane-title">Item states</h3>
+      <ul class="states">
+        <li><span class="st-drifted" aria-hidden="true">~</span><span class="st-drifted">drifted</span><span>Present but different: a dotfile edited by hand, a setting changed back, the wrong version.</span></li>
+        <li><span class="st-missing" aria-hidden="true">✗</span><span class="st-missing">missing</span><span>Should be there and isn't.</span></li>
+        <li><span class="st-cant" aria-hidden="true">⊘</span><span class="st-cant">can't check</span><span>Doesn't apply to this OS or profile, or the check couldn't answer (the tool isn't installed, or timed out). It always says which, and why.</span></li>
+        <li><span class="st-manual" aria-hidden="true">☐</span><span class="st-manual">manual</span><span>A manual step or wish nobody has ticked on this machine yet.</span></li>
+        <li><span class="st-ok" aria-hidden="true">✓</span><span class="st-ok">ok</span><span>Matches the spec.</span></li>
+      </ul>
+    </div>
+
+    <figure class="shot">
+      <img src="/assets/img/status-cant-check.png" width="982" height="380" loading="lazy"
+           alt="The status screen with Microsoft.PowerToys selected. Its state is can't check, and the detail pane explains: WinGet packages are checked on Windows; this machine runs macOS.">
+      <figcaption>Honest status: a Windows package on a Mac says why it can't be checked, instead of failing.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="files">
+    <h2 id="files">Plain files in your own repo</h2>
+    <p class="intro">
+      The spec is one file, <code>hermitcrab.yaml</code>, at the root of your chezmoi source repo, beside your
+      <code>Brewfile</code> and WinGet configuration. Packages and dotfiles stay in their own files; the spec only adds
+      notes, settings, toolchains and manual steps. Delete HermitCrab and everything still works.
+    </p>
+<pre><code><span class="dim"># hermitcrab.yaml</span>
+items:
+  - id: caps-to-escape
+    kind: setting
+    os: [macos]
+    note: Caps Lock is Escape; I live in Vim keys.
+    check: hidutil property --get UserKeyMapping | grep -q 0x700000029
+    apply: .chezmoiscripts/run_onchange_caps-to-escape.sh
+
+  - id: ghostty
+    kind: package
+    backend: brew      <span class="dim"># listed in the Brewfile; this only adds the note</span>
+    note: The terminal.
+
+  - id: 1password-signin
+    kind: manual
+    note: Sign in to 1Password before chezmoi apply.</code></pre>
+    <p class="intro">
+      You rarely write it by hand: <kbd>a</kbd> on the status screen searches Homebrew, WinGet and mise, and adds a
+      package, toolchain, setting or manual step to the right file.
+      <a href="/docs/spec-repo/">The spec repo</a> has the details.
+    </p>
+
+    <figure class="shot">
+      <img src="/assets/img/command-line-fix.png" width="520" height="240" loading="lazy"
+           alt="HermitCrab's command line with :fix typed, and an autocomplete list of items, each with its kind, backend and state glyph.">
+      <figcaption>The <kbd>:</kbd> command line completes item ids, missing and drifted first.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <p>On a Mac, Apple silicon or Intel:</p>
+    <pre><code>{{ site.install.command }}</code></pre>
+    <p>On Windows, x64 or Arm64, in PowerShell:</p>
+    <pre><code>{{ site.installWindows.command }}</code></pre>
+    <p class="muted">Linux builds aren't available yet.</p>
+    <p>
+      Or download it directly:
+      {% for d in site.downloads %}<a href="{{ d.url }}">{{ d.label }}</a> · {% endfor %}<a href="{{ site.checksums.url }}">{{ site.checksums.name }}</a>
+    </p>
+    <p><a href="/docs/install/">Verifying, building from source, and what the installer does</a></p>
+    <p class="muted">To try what's coming before it's released: <a href="/docs/install/#preview-builds">preview builds</a>, untested and replaced by each new one.</p>
+  </section>
+</div>

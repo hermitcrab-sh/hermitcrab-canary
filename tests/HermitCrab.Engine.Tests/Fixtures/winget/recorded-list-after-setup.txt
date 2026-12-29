@@ -1,0 +1,16 @@
+Name                                                         Id                                                                   Version          Available Source
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+App Installer                                                Microsoft.AppInstaller                                               1.29.380.0                 winget
+chezmoi                                                      twpayne.chezmoi                                                      2.74.2                     winget
+Fast Node Manager                                            Schniz.fnm                                                           1.39.0                     winget
+jq                                                           jqlang.jq                                                            1.8.2                      winget
+Microsoft .NET SDK 9.0.321 (x64)                             Microsoft.DotNet.SDK.9                                               9.0.321                    winget
+Microsoft Edge                                               Microsoft.Edge                                                       158.0.4370.45              winget
+Microsoft Edge WebView2 Runtime                              Microsoft.EdgeWebView2Runtime                                        158.0.4370.45              winget
+Microsoft Visual C++ 2015 UWP Desktop Runtime Package        Microsoft.VCLibs.Desktop.14                                          14.0.33728.0               winget
+Microsoft Visual C++ 2015 UWP Runtime Package                Microsoft.VCLibs.14                                                  14.0.33519.0               winget
+Microsoft Visual C++ v14 Redistributable (x64) - 14.52.37029 Microsoft.VCRedist.2015+.x64                                         14.52.37029.0              winget
+mise-en-place                                                jdx.mise                                                             2026.11.14                 winget
+Rustup: the Rust toolchain installer                         Rustlang.Rustup                                                      1.29.3                     winget
+Windows Package Manager Source (winget) V2                   MSIX\Microsoft.Winget.Source_2026.1201.1629.9_neutral__8wekyb3d8bbwe 2026.1201.1629.9
+WindowsAppRuntime.1.8                                        Microsoft.WindowsAppRuntime.1.8                                      1.8.0            1.8.12    winget

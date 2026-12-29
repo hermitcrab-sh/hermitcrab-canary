@@ -1,0 +1,22 @@
+<!-- The wide Status screen (design 2a, 120 columns and up): States over Repo on the left, Items in the centre,
+     the detail over the diff on the right, one cell of padding above and one-cell gaps between. Each pane's control
+     takes keyboard focus, and ShellViewModel.Focus follows it both ways (WideStatusView.axaml.cs). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             x:Class="HermitCrab.Tui.Views.Status.WideStatusView"
+             x:DataType="sh:ShellViewModel">
+  <!-- The right column's width follows the terminal's (WideStatusView.axaml.cs). -->
+  <Grid Name="Columns" Margin="0,1,0,0" ColumnDefinitions="30,1,*,1,48">
+    <Grid Name="Left" Grid.Column="0" RowDefinitions="7,*">
+      <vs:StatesPane Name="States" Grid.Row="0" />
+      <vs:RepoPane Name="Repo" Grid.Row="1" />
+    </Grid>
+    <vs:ItemsPane Name="Items" Grid.Column="2" />
+    <vs:DetailSplit Grid.Column="4">
+      <vs:DetailPane Name="Detail" />
+      <vs:DiffPane Name="Diff" />
+    </vs:DetailSplit>
+  </Grid>
+</UserControl>

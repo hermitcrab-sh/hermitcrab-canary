@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- View models shared by the TUI and the later GUI. No views and no terminal: the TUI's views live in
+       HermitCrab.Tui. Settings/ and Palette/ hold the preferences service and command palette view model copied from
+       Avalloy (docs/avalloy-components.md). -->
+
+  <PropertyGroup>
+    <!-- The CLI ships as a Native AOT binary, so nothing here may need runtime reflection or code generation. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Compiled into the hermitcrab tool, never released on its own (docs/releasing.md). -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HermitCrab.Ui.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- PreferencesService reads and writes through IFileSystem, so its tests run on MockFileSystem. -->
+    <PackageReference Include="System.IO.Abstractions" Version="23.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HermitCrab.Engine\HermitCrab.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

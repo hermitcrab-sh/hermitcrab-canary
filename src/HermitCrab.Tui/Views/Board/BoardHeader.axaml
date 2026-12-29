@@ -1,0 +1,91 @@
+<!-- The board's header row (design 1c, screenshot 05), in place of the tab bar: the host, how many items there
+     are and how many are ok, a bar split ok / drifted / missing on a neutral-900 track, and the view tabs (a TabStrip). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:v="clr-namespace:HermitCrab.Tui.Views.Shell"
+             xmlns:vb="clr-namespace:HermitCrab.Tui.Views.Board"
+             x:Class="HermitCrab.Tui.Views.Board.BoardHeader"
+             x:DataType="sh:ShellViewModel">
+  <Grid ColumnDefinitions="Auto,*,Auto">
+    <StackPanel Grid.Column="0" Orientation="Horizontal">
+      <TextBlock Foreground="{DynamicResource Hc.Neutral100}" Text="{Binding Status.Host, StringFormat=' {0} '}" />
+      <TextBlock Classes="muted">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardTotal}">
+            <Binding Path="Status" />
+            <Binding Path="Status.Items.Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Foreground="{DynamicResource Hc.Neutral300}" Text="{Binding Status.Groups[4].Count, StringFormat='{}{0} ok'}" />
+      <TextBlock Classes="muted">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardPercent}">
+            <Binding Path="Status" />
+            <Binding Path="Status.Groups[4].Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+      <!-- The bar: whole cells, as wide as the row leaves (BoardMath.Bar). Groups are in DisplayGroups.Order:
+           Drifted, Missing, Can't check, Manual, Ok. -->
+      <TextBlock Foreground="{DynamicResource Hc.OkFg}">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardBar}" ConverterParameter="ok">
+            <Binding Path="Status" />
+            <Binding Path="Columns" />
+            <Binding Path="Status.Groups[0].Count" />
+            <Binding Path="Status.Groups[1].Count" />
+            <Binding Path="Status.Groups[4].Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Foreground="{DynamicResource Hc.DriftedFg}">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardBar}" ConverterParameter="drifted">
+            <Binding Path="Status" />
+            <Binding Path="Columns" />
+            <Binding Path="Status.Groups[0].Count" />
+            <Binding Path="Status.Groups[1].Count" />
+            <Binding Path="Status.Groups[4].Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Foreground="{DynamicResource Hc.MissingFg}">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardBar}" ConverterParameter="missing">
+            <Binding Path="Status" />
+            <Binding Path="Columns" />
+            <Binding Path="Status.Groups[0].Count" />
+            <Binding Path="Status.Groups[1].Count" />
+            <Binding Path="Status.Groups[4].Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+      <TextBlock Foreground="{DynamicResource Hc.Neutral900}">
+        <TextBlock.Text>
+          <MultiBinding Converter="{x:Static vb:LayoutMultiConverters.BoardBar}" ConverterParameter="track">
+            <Binding Path="Status" />
+            <Binding Path="Columns" />
+            <Binding Path="Status.Groups[0].Count" />
+            <Binding Path="Status.Groups[1].Count" />
+            <Binding Path="Status.Groups[4].Count" />
+          </MultiBinding>
+        </TextBlock.Text>
+      </TextBlock>
+    </StackPanel>
+
+    <!-- The view tabs, as the tab bar's (Views/Shell/TabBar): a click switches view (BoardHeader.axaml.cs). -->
+    <TabStrip Name="Views" Grid.Column="2" SelectedIndex="{Binding View, Converter={x:Static v:ViewTabs.Index}}">
+      <TabStripItem Content="Status" />
+      <TabStripItem Margin="2,0,0,0" Content="Spec" />
+      <TabStripItem Margin="2,0,0,0" Content="Log" />
+      <TabStripItem Margin="2,0,1,0" Content="Settings"
+                    IsEnabled="{Binding Settings, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <!-- Never drawn (the bar's width counts BoardMath.Views), but there: the strip's selection follows the view even
+           while this header is hidden, and a view with no tab here would leave the strip to select Status in its
+           place, which the handler then shows (] from Settings skipped Cleanup). -->
+      <TabStripItem Content="Cleanup" IsVisible="False" />
+    </TabStrip>
+  </Grid>
+</UserControl>

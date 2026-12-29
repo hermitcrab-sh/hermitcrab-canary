@@ -1,0 +1,166 @@
+# from	acceptable WinGet ids (comma-separated; "-" = nothing should be offered)	category	note
+cask:firefox	Mozilla.Firefox	app	locale variants Mozilla.Firefox.<lang> and .MSIX must not be picked
+cask:firefox@developer-edition	Mozilla.Firefox.DeveloperEdition	channel	
+cask:firefox@esr	Mozilla.Firefox.ESR	channel	
+cask:firefox@nightly	-	channel	only Mozilla.Firefox.Nightly.MSIX exists; MSIX needs a signed-in desktop
+cask:google-chrome	Google.Chrome,Google.Chrome.EXE	app	
+cask:google-chrome@beta	Google.Chrome.Beta,Google.Chrome.Beta.EXE	channel	
+cask:google-chrome@canary	Google.Chrome.Canary	channel	
+cask:visual-studio-code	Microsoft.VisualStudioCode	app	
+cask:visual-studio-code@insiders	Microsoft.VisualStudioCode.Insiders	channel	
+cask:microsoft-edge	Microsoft.Edge	app	
+cask:microsoft-edge@beta	Microsoft.Edge.Beta	channel	
+cask:docker-desktop	Docker.DockerDesktop	app	
+cask:postman	Postman.Postman	app	
+cask:libreoffice	TheDocumentFoundation.LibreOffice	app	
+cask:blender	BlenderFoundation.Blender	app	LTS ids share the name "blender"
+cask:discord	Discord.Discord	app	
+cask:obsidian	Obsidian.Obsidian	app	
+cask:spotify	Spotify.Spotify	app	
+cask:zed	ZedIndustries.Zed	app	
+cask:whatsapp	-	app	WhatsApp is Microsoft Store only (refused)
+cask:dbeaver-community	DBeaver.DBeaver.Community	edition	winget name is just "DBeaver"; Enterprise/Lite/Team/Ultimate exist
+cask:drawio	JGraph.Draw	app	
+cask:telegram	Telegram.TelegramDesktop	app	cask is the native macOS client; Windows has only Telegram Desktop (same service, other client)
+cask:telegram-desktop	Telegram.TelegramDesktop	app	
+cask:github	GitHub.GitHubDesktop	app	
+cask:notion	Notion.Notion	app	
+cask:slack	SlackTechnologies.Slack	app	
+cask:calibre	calibre.calibre	app	
+cask:wireshark-app	WiresharkFoundation.Wireshark	app	
+cask:localsend	LocalSend.LocalSend	app	
+cask:bitwarden	Bitwarden.Bitwarden	app	
+cask:1password	AgileBits.1Password	app	
+cask:1password-cli	AgileBits.1Password.CLI	edition	
+cask:signal	OpenWhisperSystems.Signal	app	
+cask:android-studio	Google.AndroidStudio	app	
+cask:android-platform-tools	Google.PlatformTools	app	
+cask:godot	GodotEngine.GodotEngine	edition	.Mono edition exists
+cask:vlc	VideoLAN.VLC	app	
+cask:zoom	Zoom.Zoom	app	winget name "Zoom Workplace"
+cask:figma	Figma.Figma	app	
+cask:etcher	Balena.Etcher	app	
+cask:google-drive	Google.GoogleDrive	app	
+cask:chatgpt	OpenAI.ChatGPT	app	third-party "ChatGPT by ..." apps exist
+cask:claude	Anthropic.Claude	app	
+cask:claude-code	Anthropic.ClaudeCode	cli	
+cask:codex	OpenAI.Codex	cli	jcv8000.Codex is an unrelated app named Codex
+cask:lm-studio	ElementLabs.LMStudio	app	
+cask:ollama-app	Ollama.Ollama	app	
+cask:tailscale-app	Tailscale.Tailscale	app	
+cask:warp	Warp.Warp	app	trap: Cloudflare.Warp has moniker "warp"
+cask:gimp	GIMP.GIMP.3,GIMP.GIMP	app	
+cask:inkscape	Inkscape.Inkscape	app	
+cask:audacity	Audacity.Audacity	app	
+cask:obs	OBSProject.OBSStudio	app	cask name is "OBS", winget "OBS Studio"
+cask:steam	Valve.Steam	app	
+cask:brave-browser	Brave.Brave	app	
+cask:thunderbird	Mozilla.Thunderbird	app	
+cask:sublime-text	SublimeHQ.SublimeText.4	app	winget ids carry the major version
+cask:jetbrains-toolbox	JetBrains.Toolbox	app	
+cask:intellij-idea	JetBrains.IntelliJIDEA,JetBrains.IntelliJIDEA.Ultimate	edition	
+cask:intellij-idea-ce	JetBrains.IntelliJIDEA.Community	edition	
+cask:pycharm-ce	JetBrains.PyCharm.Community	edition	
+cask:wezterm	wez.wezterm	app	
+cask:alacritty	Alacritty.Alacritty	app	
+cask:virtualbox	Oracle.VirtualBox	app	
+cask:dropbox	Dropbox.Dropbox	app	
+cask:handbrake-app	HandBrake.HandBrake	app	
+cask:qbittorrent	qBittorrent.qBittorrent	app	
+cask:keepassxc	KeePassXCTeam.KeePassXC	app	
+cask:microsoft-teams	Microsoft.Teams	app	Microsoft.Teams.Free has the same name
+cask:mullvad-vpn	MullvadVPN.MullvadVPN	app	
+cask:zen	Zen-Team.Zen-Browser	app	
+cask:mitmproxy	mitmproxy.mitmproxy	app	
+cask:temurin	EclipseAdoptium.Temurin.27.JDK	version	unversioned cask is JDK 27; JRE ids exist
+cask:temurin@17	EclipseAdoptium.Temurin.17.JDK	version	
+cask:temurin@21	EclipseAdoptium.Temurin.21.JDK	version	
+cask:zulu@17	Azul.Zulu.17.JDK	version	ZuluFX ids are another edition
+cask:dotnet-sdk	Microsoft.DotNet.SDK.11	version	unversioned cask is 11.0.101
+cask:gcloud-cli	Google.CloudSDK	cli	
+cask:git-credential-manager	Git.GCM	cli	
+cask:azure-cli	Microsoft.AzureCLI	cli	
+cask:rectangle	-	mac-only	
+cask:raycast	-	mac-only	
+cask:alfred	-	mac-only	
+cask:orbstack	-	mac-only	
+cask:iina	-	mac-only	
+cask:utm	-	mac-only	
+cask:ghostty	-	mac-only	
+cask:alt-tab	-	mac-only	
+cask:maccy	-	mac-only	
+cask:the-unarchiver	-	mac-only	
+cask:kitty	-	mac-only	trap: avborup.kitty is an unrelated CLI
+formula:git	Git.Git	cli	trap: Microsoft.Git is Microsoft's fork, also named "Git"
+formula:gh	GitHub.cli	cli	
+formula:node	OpenJS.NodeJS,OpenJS.NodeJS.LTS	version	
+formula:python@3.13	Python.Python.3.13	version	
+formula:go	GoLang.Go	cli	
+formula:rust	Rustlang.Rust.MSVC,Rustlang.Rust.GNU	cli	
+formula:rustup	Rustlang.Rustup	cli	
+formula:cmake	Kitware.CMake	cli	
+formula:ninja	Ninja-build.Ninja	cli	
+formula:llvm	LLVM.LLVM	cli	
+formula:ffmpeg	Gyan.FFmpeg,Gyan.FFmpeg.Essentials,BtbN.FFmpeg.GPL	cli	FFmpeg ships no Windows build; these are community builds
+formula:awscli	Amazon.AWSCLI	cli	
+formula:uv	astral-sh.uv	cli	
+formula:mise	-	cli	counterpart is jdx.mise, which RepoActions refuses; mise installs itself
+formula:yt-dlp	yt-dlp.yt-dlp	cli	
+formula:curl	cURL.cURL	cli	
+formula:wget	JernejSimoncic.Wget	cli	community build of GNU Wget
+formula:gnupg	GnuPG.GnuPG	cli	
+formula:glab	GLab.GLab	cli	
+formula:jq	jqlang.jq	cli	
+formula:ripgrep	BurntSushi.ripgrep.MSVC,BurntSushi.ripgrep.GNU	cli	
+formula:fd	sharkdp.fd	cli	
+formula:bat	sharkdp.bat	cli	
+formula:fzf	junegunn.fzf	cli	
+formula:neovim	Neovim.Neovim	cli	
+formula:vim	vim.vim	cli	
+formula:deno	DenoLand.Deno	cli	
+formula:kubernetes-cli	Kubernetes.kubectl	cli	
+formula:helm	Helm.Helm	cli	trap: MattTytel.Helm is a synthesizer named Helm
+formula:k9s	Derailed.k9s	cli	
+formula:lazygit	JesseDuffield.lazygit	cli	
+formula:starship	Starship.Starship	cli	
+formula:zoxide	ajeetdsouza.zoxide	cli	
+formula:eza	eza-community.eza	cli	
+formula:git-delta	dandavison.delta	cli	
+formula:git-lfs	GitHub.GitLFS	cli	
+formula:age	FiloSottile.age	cli	
+formula:sops	SecretsOPerationS.SOPS	cli	
+formula:pandoc	JohnMacFarlane.Pandoc	cli	
+formula:imagemagick	ImageMagick.ImageMagick,ImageMagick.Q16-HDRI	edition	Homebrew builds Q16-HDRI; Q8/Q16 are other builds
+formula:sevenzip	7zip.7zip	cli	7zip.7zr is a cut-down build
+formula:hugo	Hugo.Hugo.Extended,Hugo.Hugo	edition	
+formula:rclone	Rclone.Rclone	cli	
+formula:restic	restic.restic	cli	
+formula:make	ezwinports.make,GnuWin32.Make	cli	community builds of GNU make
+formula:go-task	Task.Task	cli	
+formula:task	-	same-name	trap: formula task is Taskwarrior; winget Task.Task is go-task
+formula:nvm	-	same-name	trap: CoreyButler.NVMforWindows is a different project
+formula:pyenv	-	same-name	pyenv-win isn't in winget
+formula:htop	-	same-name	trap: faratech.htop-win is a different program
+formula:watch	-	same-name	trap: echocat.watch is a different program
+formula:tmux	-	unix-only	
+formula:btop	aristocratos.btop4win	same-name	the same author's separate Windows port
+formula:fnm	Schniz.fnm	cli	
+formula:pnpm	pnpm.pnpm	cli	
+formula:yarn	Yarn.Yarn	cli	
+formula:zig	zig.zig	cli	
+formula:chezmoi	twpayne.chezmoi	cli	
+formula:fastfetch	Fastfetch-cli.Fastfetch	cli	
+formula:nmap	Insecure.Nmap	cli	
+formula:ollama	Ollama.Ollama	cli	
+formula:dotnet	Microsoft.DotNet.SDK.11	version	
+formula:openjdk	EclipseAdoptium.Temurin.27.JDK	version	any OpenJDK 27 build is defensible; Microsoft.OpenJDK.17 (moniker openjdk) is wrong
+formula:just	Casey.Just	cli	
+formula:direnv	direnv.direnv	cli	
+formula:act	nektos.act	cli	
+formula:tlrc	tldr-pages.tlrc	cli	
+formula:croc	schollz.croc	cli	
+formula:putty	PuTTY.PuTTY	cli	
+formula:powershell	Microsoft.PowerShell	cli	
+formula:opentofu	OpenTofu.Tofu	channel	trap: OpenTofu.Tofu.Alpha has the homepage, the name and the moniker
+formula:p7zip	-	same-name	p7zip is a separate POSIX port; 7-Zip itself is formula sevenzip
+formula:tree	-	same-name	GnuWin32.Tree is a 2004 build; Windows has its own tree

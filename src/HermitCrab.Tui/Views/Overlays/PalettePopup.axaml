@@ -1,0 +1,60 @@
+<!-- The ^p command palette (design 1a) as a Popup: an accent-framed box two rows below the tab bar, a TextBox for the
+     query (bound to CommandPaletteViewModel.Query, copied from Avalloy, which filters as it changes) with "6 of 41" at the
+     right, a rule (Consolonia's LineSeparator), a ListBox of the matching commands (bound to Results and
+     SelectedIndex) with their keys, and the footer. The query box has keyboard focus; ↑↓, ↵, ⇥ and esc are the
+     shell's (ShellViewModel), and a click on a row runs it. -->
+<ov:OverlayPopup xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:console="https://github.com/consolonia"
+                 xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+                 xmlns:cmd="clr-namespace:HermitCrab.Ui.Palette;assembly=HermitCrab.Ui"
+                 xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+                 xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+                 xmlns:ov="clr-namespace:HermitCrab.Tui.Views.Overlays"
+                 x:Class="HermitCrab.Tui.Views.Overlays.PalettePopup"
+                 x:DataType="sh:ShellViewModel">
+  <ov:OverlayPopup.Styles>
+    <StyleInclude Source="avares://HermitCrab.Tui/Views/Overlays/OverlayStyles.axaml" />
+  </ov:OverlayPopup.Styles>
+
+  <Popup Name="Popup" Placement="AnchorAndGravity" PlacementAnchor="TopLeft" PlacementGravity="BottomRight"
+         IsLightDismissEnabled="False">
+    <hc:Pane IsActive="True" Background="{DynamicResource Hc.Surface}">
+      <Grid RowDefinitions="1,1,*,1">
+        <DockPanel Grid.Row="0" Margin="1,0">
+          <TextBlock DockPanel.Dock="Left" Foreground="{DynamicResource Hc.Accent}" Text="› " />
+          <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="dim">
+            <TextBlock.Text>
+              <MultiBinding StringFormat="{}{0} of {1}">
+                <Binding Path="Palette.Results.Count" FallbackValue="0" />
+                <Binding Path="Commands.Count" Converter="{x:Static ov:OverlayConverters.LessOne}" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+          <TextBox Name="Query" Classes="line popup" Text="{Binding Palette.Query, Mode=TwoWay, FallbackValue=''}"
+                   PlaceholderText="{Binding Palette.Placeholder}" />
+        </DockPanel>
+        <console:LineSeparator Grid.Row="1" Orientation="Horizontal" Brush="{DynamicResource Hc.Neutral800}" />
+        <Panel Grid.Row="2">
+          <TextBlock Margin="1,0" Classes="dim" Text="No command matches."
+                     IsVisible="{Binding Palette.Results.Count, Converter={x:Static hs:ValueConverters.IsZero}, FallbackValue=False}" />
+          <ListBox Name="List" Classes="popup" ItemsSource="{Binding Palette.Results}"
+                   SelectedIndex="{Binding Palette.SelectedIndex, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="cmd:PaletteItem">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Margin="1,0,0,0" Classes="meta" Text="{Binding Hint}" />
+                  <TextBlock Classes="id" TextTrimming="CharacterEllipsis"
+                             ov:Highlight.Text="{Binding Label}"
+                             ov:Highlight.Query="{Binding $parent[ListBox].((sh:ShellViewModel)DataContext).Palette.Query}" />
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Panel>
+        <TextBlock Grid.Row="3" Margin="1,0" Classes="dim" TextTrimming="CharacterEllipsis"
+                   Text="Fixes run via chezmoi apply · ↵ run · ⇥ dry-run" />
+      </Grid>
+    </hc:Pane>
+  </Popup>
+</ov:OverlayPopup>

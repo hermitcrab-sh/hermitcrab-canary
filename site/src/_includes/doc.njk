@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Docs">
+    <ul>
+      {%- for doc in collections.docs | childrenOf(undefined) %}
+      {%- set children = collections.docs | childrenOf(doc.url) %}
+      <li><a href="{{ doc.url }}"{% if doc.url == page.url %} aria-current="page"{% endif %}>{{ doc.data.navTitle or doc.data.title }}</a>
+        {%- if children.length %}
+        <ul>
+          {%- for child in children %}
+          <li><a href="{{ child.url }}"{% if child.url == page.url %} aria-current="page"{% endif %}>{{ child.data.navTitle or child.data.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}</li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  <article class="prose">
+    <h1>{{ title }}</h1>
+    {{ content | safe }}
+
+    {%- set prev = collections.docs | getPreviousCollectionItem %}
+    {%- set next = collections.docs | getNextCollectionItem %}
+    {%- if prev or next %}
+    <nav class="page-nav" aria-label="Previous and next">
+      <span>{% if prev %}<a href="{{ prev.url }}" rel="prev">← {{ prev.data.navTitle or prev.data.title }}</a>{% endif %}</span>
+      <span>{% if next %}<a href="{{ next.url }}" rel="next">{{ next.data.navTitle or next.data.title }} →</a>{% endif %}</span>
+    </nav>
+    {%- endif %}
+  </article>
+</div>

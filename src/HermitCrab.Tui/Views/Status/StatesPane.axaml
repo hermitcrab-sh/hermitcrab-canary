@@ -1,0 +1,54 @@
+<!-- [1] States: a ListBox of the states in the design's order, glyph and label at the left and the count at the
+     right, all in the state's colour. Its selection is Status.SelectedGroup, both ways: moving to a state selects
+     that group's header in [3] Items. With "not in setup" on (StatusViewModel.NotInSetup.cs), its two lines follow the
+     five, and the pane is two lines taller (WideStatusView.axaml.cs). It's shaded only while the pane has focus. A ListBox rather than an
+     ItemsControl because the summary is also how you jump between groups. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             x:Class="HermitCrab.Tui.Views.Status.StatesPane"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Title="[1] States"
+           IsActive="{Binding Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=States}">
+    <ListBox Name="List" Classes="states" ItemsSource="{Binding Status.StateLines}"
+             SelectedItem="{Binding Status.SelectedStateLine, Mode=TwoWay}">
+      <ListBox.Styles>
+        <Style Selector="ListBox.states:not(:focus-within) ListBoxItem:selected">
+          <Setter Property="Background" Value="Transparent" />
+        </Style>
+      </ListBox.Styles>
+      <ListBox.DataTemplates>
+        <DataTemplate DataType="st:GroupViewModel">
+          <Grid ColumnDefinitions="2,*,Auto">
+            <TextBlock Grid.Column="0" Text="{Binding Group, Converter={x:Static hs:GroupConverter.Glyph}}"
+                       Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}" />
+            <TextBlock Grid.Column="1" Text="{Binding Group, Converter={x:Static hs:GroupConverter.Label}}"
+                       Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}" />
+            <TextBlock Grid.Column="2" Text="{Binding Count}"
+                       Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}" />
+          </Grid>
+        </DataTemplate>
+        <!-- Not a state: what's installed here but not in the setup, and what was left out of that on this machine;
+             … until the package managers have answered. -->
+        <DataTemplate DataType="st:NotInSetupGroupViewModel">
+          <Grid ColumnDefinitions="2,*,Auto" Classes.leftout="{Binding IsLeftOut}">
+            <Grid.Styles>
+              <Style Selector="Grid TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource Hc.Accent200}" />
+              </Style>
+              <Style Selector="Grid.leftout TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource Hc.Neutral500}" />
+              </Style>
+            </Grid.Styles>
+            <TextBlock Grid.Column="0" Text="{Binding Glyph}" />
+            <TextBlock Grid.Column="1" Text="{Binding Label}" />
+            <TextBlock Grid.Column="2" Text="{Binding CountText}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.DataTemplates>
+    </ListBox>
+  </hc:Pane>
+</UserControl>

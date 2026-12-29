@@ -1,0 +1,143 @@
+<!-- [4] <item>: the selected item's state (in its colour), a fix of it while it runs and how it ended, what its check
+     said, then the rest of its facts, its note and what a fix would do; or, for a selected group, what F would do to it. A ScrollViewer that takes focus and scrolls itself (↑↓ j/k PgUp/PgDn), with
+     where it is in the caption (Controls/ScrollCaption). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sh="clr-namespace:HermitCrab.Ui.Shell;assembly=HermitCrab.Ui"
+             xmlns:st="clr-namespace:HermitCrab.Ui.Status;assembly=HermitCrab.Ui"
+             xmlns:hc="clr-namespace:HermitCrab.Tui.Controls"
+             xmlns:hs="clr-namespace:HermitCrab.Tui.Styles"
+             xmlns:vs="clr-namespace:HermitCrab.Tui.Views.Status"
+             x:Class="HermitCrab.Tui.Views.Status.DetailPane"
+             x:DataType="sh:ShellViewModel">
+  <hc:Pane Name="Frame" Title="{Binding Status.Selected, Converter={x:Static hs:ValueConverters.DetailTitle}}"
+           IsActive="{Binding Focus, Converter={x:Static hs:ValueConverters.IsEqual}, ConverterParameter=Detail}">
+    <ScrollViewer Name="Scroller" Classes="pane" Theme="{DynamicResource HcPaneScroller}">
+      <Panel Margin="1,0">
+      <TextBlock Classes="dim" Text="Nothing selected."
+                 IsVisible="{Binding Status.Selected, Converter={x:Static ObjectConverters.IsNull}}" />
+      <ContentControl Content="{Binding Status.Selected}">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="st:CleanupViewModel">
+            <TextBlock Classes="value wrap" Text="{Binding Detail}" />
+          </DataTemplate>
+          <DataTemplate DataType="st:CleanupAppRow">
+            <TextBlock Classes="value wrap" Text="{Binding Detail}" />
+          </DataTemplate>
+          <DataTemplate DataType="st:GroupViewModel">
+            <StackPanel>
+              <TextBlock Foreground="{Binding Group, Converter={x:Static hs:GroupConverter.Brush}}">
+                <TextBlock.Text>
+                  <MultiBinding StringFormat="{}{0} {1}">
+                    <Binding Path="Group" Converter="{x:Static hs:GroupConverter.Glyph}" />
+                    <Binding Path="Header" />
+                  </MultiBinding>
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock Margin="0,1,0,0" Classes="value wrap">
+                <TextBlock.Text>
+                  <MultiBinding Converter="{x:Static hs:MultiConverters.GroupHint}">
+                    <Binding />
+                    <Binding Path="Count" />
+                  </MultiBinding>
+                </TextBlock.Text>
+              </TextBlock>
+            </StackPanel>
+          </DataTemplate>
+          <!-- The state, then what's most worth seeing without scrolling: a fix of it (Views/Status/FixProgressView) while
+               it runs and how it ended, and what its check said (why it needs attention), before the rest of its facts
+               and a setting's long check and apply. -->
+          <DataTemplate DataType="st:ItemViewModel">
+            <StackPanel>
+              <ItemsControl>
+                <ItemsControl.ItemsSource>
+                  <MultiBinding Converter="{x:Static hs:MultiConverters.StateFact}">
+                    <Binding Path="$parent[UserControl].((sh:ShellViewModel)DataContext).Status.Detail.Facts" />
+                    <Binding Path="Group" />
+                    <Binding Path="HasUpdate" />
+                  </MultiBinding>
+                </ItemsControl.ItemsSource>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="hs:FactLine">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" MinWidth="10" Classes="key" Text="{Binding Key}" />
+                      <TextBlock Classes="wrap" Text="{Binding Value}" Foreground="{Binding Foreground}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Panel IsVisible="{Binding Fix, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <vs:FixProgressView DataContext="{Binding Fix}" />
+              </Panel>
+              <TextBlock Classes="value wrap" Text="{Binding Summary}" />
+              <ItemsControl Margin="0,1,0,0">
+                <ItemsControl.ItemsSource>
+                  <MultiBinding Converter="{x:Static hs:MultiConverters.FactsAfterState}">
+                    <Binding Path="$parent[UserControl].((sh:ShellViewModel)DataContext).Status.Detail.Facts" />
+                    <Binding Path="Group" />
+                    <Binding Path="HasUpdate" />
+                  </MultiBinding>
+                </ItemsControl.ItemsSource>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="hs:FactLine">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" MinWidth="10" Classes="key" Text="{Binding Key}" />
+                      <TextBlock Classes="wrap" Text="{Binding Value}" Foreground="{Binding Foreground}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <DockPanel Margin="0,1,0,0" IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock DockPanel.Dock="Left" Classes="key" Text="# " />
+                <TextBlock Classes="note wrap" Text="{Binding Note}" />
+              </DockPanel>
+              <DockPanel Margin="0,1,0,0"
+                         IsVisible="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.Detail.FixPath, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <TextBlock DockPanel.Dock="Left" Classes="key" Text="fix: " />
+                <TextBlock Classes="value wrap" Text="{Binding $parent[UserControl].((sh:ShellViewModel)DataContext).Status.Detail.FixPath}" />
+              </DockPanel>
+            </StackPanel>
+          </DataTemplate>
+          <!-- Not in setup: its group says what it is and what's beside it; a package, the tool that installed it, its
+               version, its homepage when that tool's own output named one, and that the setup doesn't have it. -->
+          <DataTemplate DataType="st:NotInSetupGroupViewModel">
+            <StackPanel>
+              <TextBlock Foreground="{DynamicResource Hc.Accent200}">
+                <TextBlock.Text>
+                  <MultiBinding StringFormat="{}{0} {1}">
+                    <Binding Path="Glyph" />
+                    <Binding Path="Header" />
+                  </MultiBinding>
+                </TextBlock.Text>
+              </TextBlock>
+              <TextBlock Margin="0,1,0,0" Classes="value wrap" Text="{Binding Hint}" />
+            </StackPanel>
+          </DataTemplate>
+          <DataTemplate DataType="st:NotInSetupItemViewModel">
+            <StackPanel>
+              <ItemsControl ItemsSource="{Binding Facts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="st:NotInSetupFact">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" MinWidth="14" Classes="key" Text="{Binding Key}" />
+                      <TextBlock Classes="value wrap" Text="{Binding Value}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Margin="0,1,0,0" Classes="value wrap" Text="{Binding Summary}" />
+              <TextBlock Margin="0,1,0,0" Classes="dim wrap" Text="↵ adds it to the setup, leaves it out here, opens its homepage or uninstalls it." />
+            </StackPanel>
+          </DataTemplate>
+          <DataTemplate DataType="st:NotInSetupNoteViewModel">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Left" Classes="dim" Text="{Binding Glyph, Converter={x:Static hs:ValueConverters.GlyphText}, StringFormat='{}{0} '}" />
+              <TextBlock Classes="value wrap" Text="{Binding Text}" />
+            </DockPanel>
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+      </Panel>
+    </ScrollViewer>
+  </hc:Pane>
+</UserControl>
