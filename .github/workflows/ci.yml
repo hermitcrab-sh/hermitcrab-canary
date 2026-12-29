@@ -16,7 +16,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ["main", "owlwatch-queue/**"]
 
 permissions:
   contents: read
